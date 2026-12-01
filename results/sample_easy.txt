@@ -1,0 +1,464 @@
+PUZZLE
+. 7 2 | 5 . 3 | . 4 .
+3 . 6 | 8 2 1 | 7 . .
+1 . . | 4 . 6 | 2 8 .
+------+-------+------
+2 8 . | 1 . . | 4 3 .
+. . 3 | 7 . . | 5 9 .
+4 5 7 | . . . | . . 2
+------+-------+------
+5 2 . | . 3 . | . . .
+. . 8 | 6 . 4 | . . 1
+9 . . | . . 8 | . 7 5
+
+STATS
+  arcs revised: 1620
+  values pruned: 328
+  singletons found: 41
+  guesses: 0
+  backtracks: 0
+  solved by AC-3 alone: True
+  solver time (ms): 0.172
+
+SOLUTION
+8 7 2 | 5 9 3 | 1 4 6
+3 4 6 | 8 2 1 | 7 5 9
+1 9 5 | 4 7 6 | 2 8 3
+------+-------+------
+2 8 9 | 1 6 5 | 4 3 7
+6 1 3 | 7 4 2 | 5 9 8
+4 5 7 | 3 8 9 | 6 1 2
+------+-------+------
+5 2 1 | 9 3 7 | 8 6 4
+7 3 8 | 6 5 4 | 9 2 1
+9 6 4 | 2 1 8 | 3 7 5
+
+ARC CONSISTENCY TREE (AC-3 phase)
+roots = 40 given cells, nodes = 328 domain reductions
+
+R1C2 = 7  (given)
+|-- #1 R1C1 loses 7 via R1C2
+|-- #2 R1C5 loses 7 via R1C2
+|-- #3 R1C7 loses 7 via R1C2
+|-- #4 R1C9 loses 7 via R1C2
+|-- #5 R2C2 loses 7 via R1C2
+|-- #6 R3C2 loses 7 via R1C2
+|-- #7 R3C3 loses 7 via R1C2
+|-- #8 R5C2 loses 7 via R1C2
+|-- #9 R8C2 loses 7 via R1C2
+`-- #10 R9C2 loses 7 via R1C2
+R1C3 = 2  (given)
+|-- #11 R1C1 loses 2 via R1C3
+|-- #12 R1C5 loses 2 via R1C3
+|-- #13 R1C7 loses 2 via R1C3
+|-- #14 R1C9 loses 2 via R1C3
+|-- #15 R2C2 loses 2 via R1C3
+|-- #16 R3C2 loses 2 via R1C3
+|-- #17 R3C3 loses 2 via R1C3
+|-- #18 R4C3 loses 2 via R1C3
+|-- #19 R7C3 loses 2 via R1C3
+`-- #20 R9C3 loses 2 via R1C3
+R1C4 = 5  (given)
+|-- #21 R1C1 loses 5 via R1C4
+|-- #22 R1C5 loses 5 via R1C4
+|-- #23 R1C7 loses 5 via R1C4
+|-- #24 R1C9 loses 5 via R1C4
+|-- #25 R3C5 loses 5 via R1C4
+|-- #26 R6C4 loses 5 via R1C4
+|-- #27 R7C4 loses 5 via R1C4
+`-- #28 R9C4 loses 5 via R1C4
+R1C6 = 3  (given)
+|-- #29 R1C1 loses 3 via R1C6
+|-- #30 R1C5 loses 3 via R1C6
+|-- #31 R1C7 loses 3 via R1C6
+|-- #32 R1C9 loses 3 via R1C6
+|-- #33 R3C5 loses 3 via R1C6
+|-- #34 R4C6 loses 3 via R1C6
+|-- #35 R5C6 loses 3 via R1C6
+|-- #36 R6C6 loses 3 via R1C6
+`-- #37 R7C6 loses 3 via R1C6
+R1C8 = 4  (given)
+|-- #38 R1C1 loses 4 via R1C8
+|-- #39 R1C5 loses 4 via R1C8
+|-- #40 R1C7 loses 4 via R1C8
+|-- #41 R1C9 loses 4 via R1C8
+|-- #42 R2C8 loses 4 via R1C8
+|-- #43 R2C9 loses 4 via R1C8
+|-- #44 R3C9 loses 4 via R1C8
+|-- #45 R6C8 loses 4 via R1C8
+|-- #46 R7C8 loses 4 via R1C8
+`-- #47 R8C8 loses 4 via R1C8
+R2C1 = 3  (given)
+|-- #48 R2C2 loses 3 via R2C1
+|-- #49 R2C8 loses 3 via R2C1
+|-- #50 R2C9 loses 3 via R2C1
+|-- #51 R3C2 loses 3 via R2C1
+|-- #52 R3C3 loses 3 via R2C1
+|-- #53 R5C1 loses 3 via R2C1
+`-- #54 R8C1 loses 3 via R2C1
+R2C3 = 6  (given)
+|-- #55 R1C1 loses 6 via R2C3
+|-- #56 R2C2 loses 6 via R2C3
+|-- #57 R2C8 loses 6 via R2C3
+|-- #58 R2C9 loses 6 via R2C3
+|-- #59 R3C2 loses 6 via R2C3
+|-- #60 R3C3 loses 6 via R2C3
+|-- #61 R4C3 loses 6 via R2C3
+|-- #62 R7C3 loses 6 via R2C3
+`-- #63 R9C3 loses 6 via R2C3
+R2C4 = 8  (given)
+|-- #64 R1C5 loses 8 via R2C4
+|-- #65 R2C2 loses 8 via R2C4
+|-- #66 R2C8 loses 8 via R2C4
+|-- #67 R2C9 loses 8 via R2C4
+|-- #68 R3C5 loses 8 via R2C4
+|-- #69 R6C4 loses 8 via R2C4
+|-- #70 R7C4 loses 8 via R2C4
+`-- #71 R9C4 loses 8 via R2C4
+R2C5 = 2  (given)
+|-- #72 R2C8 loses 2 via R2C5
+|-- #73 R2C9 loses 2 via R2C5
+|-- #74 R3C5 loses 2 via R2C5
+|-- #75 R4C5 loses 2 via R2C5
+|-- #76 R5C5 loses 2 via R2C5
+|-- #77 R6C5 loses 2 via R2C5
+|-- #78 R8C5 loses 2 via R2C5
+`-- #79 R9C5 loses 2 via R2C5
+R2C6 = 1  (given)
+|-- #80 R1C5 loses 1 via R2C6
+|-- #81 R2C2 loses 1 via R2C6
+|-- #82 R2C8 loses 1 via R2C6
+|-- #83 R2C9 loses 1 via R2C6
+|-- #84 R3C5 loses 1 via R2C6
+|-- #85 R4C6 loses 1 via R2C6
+|-- #86 R5C6 loses 1 via R2C6
+|-- #87 R6C6 loses 1 via R2C6
+`-- #88 R7C6 loses 1 via R2C6
+R2C7 = 7  (given)
+|-- #89 R2C8 loses 7 via R2C7
+|-- #90 R2C9 loses 7 via R2C7
+|-- #91 R3C9 loses 7 via R2C7
+|-- #92 R6C7 loses 7 via R2C7
+|-- #93 R7C7 loses 7 via R2C7
+|-- #94 R8C7 loses 7 via R2C7
+`-- #95 R9C7 loses 7 via R2C7
+R3C1 = 1  (given)
+|-- #96 R1C1 loses 1 via R3C1
+|-- #97 R3C2 loses 1 via R3C1
+|-- #98 R3C3 loses 1 via R3C1
+|-- #99 R3C9 loses 1 via R3C1
+|-- #100 R5C1 loses 1 via R3C1
+`-- #101 R8C1 loses 1 via R3C1
+R3C4 = 4  (given)
+|-- #102 R3C2 loses 4 via R3C4
+|-- #103 R3C3 loses 4 via R3C4
+|-- #104 R3C5 loses 4 via R3C4
+|-- #105 R6C4 loses 4 via R3C4
+|-- #106 R7C4 loses 4 via R3C4
+`-- #107 R9C4 loses 4 via R3C4
+R3C6 = 6  (given)
+|-- #108 R1C5 loses 6 via R3C6  => R1C5 = 9
+|   |-- #293 R1C7 loses 9 via R1C5
+|   |-- #294 R1C9 loses 9 via R1C5  => R1C9 = 6
+|   |   |-- #319 R1C7 loses 6 via R1C9  => R1C7 = 1
+|   |   `-- #320 R4C9 loses 6 via R1C9  => R4C9 = 7
+|   |-- #295 R3C5 loses 9 via R1C5  => R3C5 = 7
+|   |-- #296 R4C5 loses 9 via R1C5
+|   |-- #297 R6C5 loses 9 via R1C5
+|   `-- #298 R8C5 loses 9 via R1C5
+|-- #109 R3C5 loses 6 via R3C6
+|-- #110 R3C9 loses 6 via R3C6
+|-- #111 R4C6 loses 6 via R3C6
+|-- #112 R5C6 loses 6 via R3C6
+|-- #113 R6C6 loses 6 via R3C6
+`-- #114 R7C6 loses 6 via R3C6
+R3C7 = 2  (given)
+|-- #115 R3C9 loses 2 via R3C7
+|-- #116 R6C7 loses 2 via R3C7
+|-- #117 R7C7 loses 2 via R3C7
+|-- #118 R8C7 loses 2 via R3C7
+`-- #119 R9C7 loses 2 via R3C7
+R3C8 = 8  (given)
+|-- #120 R1C7 loses 8 via R3C8
+|-- #121 R1C9 loses 8 via R3C8
+|-- #122 R3C2 loses 8 via R3C8
+|-- #123 R3C3 loses 8 via R3C8
+|-- #124 R3C9 loses 8 via R3C8
+|-- #125 R6C8 loses 8 via R3C8
+|-- #126 R7C8 loses 8 via R3C8
+`-- #127 R8C8 loses 8 via R3C8
+R4C1 = 2  (given)
+|-- #128 R4C6 loses 2 via R4C1
+|-- #129 R4C9 loses 2 via R4C1
+|-- #130 R5C1 loses 2 via R4C1
+|-- #131 R5C2 loses 2 via R4C1
+`-- #132 R8C1 loses 2 via R4C1
+R4C2 = 8  (given)
+|-- #133 R4C3 loses 8 via R4C2
+|-- #134 R4C5 loses 8 via R4C2
+|-- #135 R4C6 loses 8 via R4C2
+|-- #136 R4C9 loses 8 via R4C2
+|-- #137 R5C1 loses 8 via R4C2
+|-- #138 R5C2 loses 8 via R4C2
+|-- #139 R8C2 loses 8 via R4C2
+`-- #140 R9C2 loses 8 via R4C2
+R4C4 = 1  (given)
+|-- #141 R4C3 loses 1 via R4C4
+|-- #142 R4C5 loses 1 via R4C4
+|-- #143 R4C9 loses 1 via R4C4
+|-- #144 R5C5 loses 1 via R4C4
+|-- #145 R6C4 loses 1 via R4C4
+|-- #146 R6C5 loses 1 via R4C4
+|-- #147 R7C4 loses 1 via R4C4
+`-- #148 R9C4 loses 1 via R4C4
+R4C7 = 4  (given)
+|-- #149 R4C3 loses 4 via R4C7
+|-- #150 R4C5 loses 4 via R4C7
+|-- #151 R4C6 loses 4 via R4C7
+|-- #152 R4C9 loses 4 via R4C7
+|-- #153 R5C9 loses 4 via R4C7
+|-- #154 R6C7 loses 4 via R4C7
+|-- #155 R7C7 loses 4 via R4C7
+|-- #156 R8C7 loses 4 via R4C7
+`-- #157 R9C7 loses 4 via R4C7
+R4C8 = 3  (given)
+|-- #158 R4C3 loses 3 via R4C8
+|-- #159 R4C5 loses 3 via R4C8
+|-- #160 R4C9 loses 3 via R4C8
+|-- #161 R5C9 loses 3 via R4C8
+|-- #162 R6C7 loses 3 via R4C8
+|-- #163 R6C8 loses 3 via R4C8
+|-- #164 R7C8 loses 3 via R4C8
+`-- #165 R8C8 loses 3 via R4C8
+R5C3 = 3  (given)
+|-- #166 R5C2 loses 3 via R5C3
+|-- #167 R5C5 loses 3 via R5C3
+|-- #168 R7C3 loses 3 via R5C3
+`-- #169 R9C3 loses 3 via R5C3
+R5C4 = 7  (given)
+|-- #170 R4C5 loses 7 via R5C4
+|-- #171 R4C6 loses 7 via R5C4
+|-- #172 R5C1 loses 7 via R5C4
+|-- #173 R5C5 loses 7 via R5C4
+|-- #174 R5C6 loses 7 via R5C4
+|-- #175 R5C9 loses 7 via R5C4
+|-- #176 R6C4 loses 7 via R5C4
+|-- #177 R6C5 loses 7 via R5C4
+|-- #178 R6C6 loses 7 via R5C4
+|-- #179 R7C4 loses 7 via R5C4
+`-- #180 R9C4 loses 7 via R5C4
+R5C7 = 5  (given)
+|-- #181 R4C9 loses 5 via R5C7
+|-- #182 R5C1 loses 5 via R5C7
+|-- #183 R5C2 loses 5 via R5C7
+|-- #184 R5C5 loses 5 via R5C7
+|-- #185 R5C6 loses 5 via R5C7
+|-- #186 R5C9 loses 5 via R5C7
+|-- #187 R6C7 loses 5 via R5C7
+|-- #188 R6C8 loses 5 via R5C7
+|-- #189 R7C7 loses 5 via R5C7
+|-- #190 R8C7 loses 5 via R5C7
+`-- #191 R9C7 loses 5 via R5C7
+R5C8 = 9  (given)
+|-- #192 R2C8 loses 9 via R5C8  => R2C8 = 5
+|-- #193 R4C9 loses 9 via R5C8
+|-- #194 R5C1 loses 9 via R5C8
+|-- #195 R5C2 loses 9 via R5C8
+|-- #196 R5C5 loses 9 via R5C8
+|-- #197 R5C6 loses 9 via R5C8
+|-- #198 R5C9 loses 9 via R5C8
+|-- #199 R6C7 loses 9 via R5C8
+|-- #200 R6C8 loses 9 via R5C8
+|-- #201 R7C8 loses 9 via R5C8
+`-- #202 R8C8 loses 9 via R5C8
+R6C1 = 4  (given)
+|-- #203 R5C1 loses 4 via R6C1  => R5C1 = 6
+|   |-- #299 R5C2 loses 6 via R5C1  => R5C2 = 1
+|   |-- #300 R5C5 loses 6 via R5C1
+|   `-- #301 R5C9 loses 6 via R5C1  => R5C9 = 8
+|       |-- #321 R5C5 loses 8 via R5C9  => R5C5 = 4
+|       |-- #322 R6C7 loses 8 via R5C9
+|       `-- #323 R7C9 loses 8 via R5C9  => R7C9 = 4
+|-- #204 R5C2 loses 4 via R6C1
+|-- #205 R6C5 loses 4 via R6C1
+|-- #206 R6C6 loses 4 via R6C1
+`-- #207 R8C1 loses 4 via R6C1
+R6C2 = 5  (given)
+|-- #208 R2C2 loses 5 via R6C2
+|-- #209 R3C2 loses 5 via R6C2  => R3C2 = 9
+|   |-- #302 R2C2 loses 9 via R3C2  => R2C2 = 4
+|   |   `-- #324 R9C2 loses 4 via R2C2  => R9C2 = 6
+|   |-- #303 R3C3 loses 9 via R3C2  => R3C3 = 5
+|   `-- #304 R3C9 loses 9 via R3C2  => R3C9 = 3
+|-- #210 R4C3 loses 5 via R6C2
+|-- #211 R6C5 loses 5 via R6C2
+|-- #212 R6C6 loses 5 via R6C2
+|-- #213 R8C2 loses 5 via R6C2
+`-- #214 R9C2 loses 5 via R6C2
+R6C3 = 7  (given)
+|-- #215 R4C3 loses 7 via R6C3  => R4C3 = 9
+|   `-- #305 R4C6 loses 9 via R4C3  => R4C6 = 5
+|       `-- #325 R4C5 loses 5 via R4C6  => R4C5 = 6
+|           `-- #328 R6C5 loses 6 via R4C5  => R6C5 = 8
+|-- #216 R6C8 loses 7 via R6C3
+|-- #217 R7C3 loses 7 via R6C3
+`-- #218 R9C3 loses 7 via R6C3
+R6C9 = 2  (given)
+|-- #219 R5C9 loses 2 via R6C9
+|-- #220 R6C4 loses 2 via R6C9
+|-- #221 R6C6 loses 2 via R6C9
+|-- #222 R6C8 loses 2 via R6C9
+`-- #223 R7C9 loses 2 via R6C9
+R7C1 = 5  (given)
+|-- #224 R7C3 loses 5 via R7C1
+|-- #225 R7C6 loses 5 via R7C1
+|-- #226 R7C8 loses 5 via R7C1
+|-- #227 R7C9 loses 5 via R7C1
+|-- #228 R8C1 loses 5 via R7C1
+`-- #229 R9C3 loses 5 via R7C1
+R7C2 = 2  (given)
+|-- #230 R7C4 loses 2 via R7C2
+|-- #231 R7C6 loses 2 via R7C2
+|-- #232 R7C8 loses 2 via R7C2
+|-- #233 R8C2 loses 2 via R7C2
+`-- #234 R9C2 loses 2 via R7C2
+R7C5 = 3  (given)
+|-- #235 R6C5 loses 3 via R7C5
+|-- #236 R7C4 loses 3 via R7C5
+|-- #237 R7C7 loses 3 via R7C5
+|-- #238 R7C9 loses 3 via R7C5
+|-- #239 R8C5 loses 3 via R7C5
+|-- #240 R9C4 loses 3 via R7C5
+`-- #241 R9C5 loses 3 via R7C5
+R8C3 = 8  (given)
+|-- #242 R7C3 loses 8 via R8C3
+|-- #243 R8C1 loses 8 via R8C3
+|-- #244 R8C5 loses 8 via R8C3
+|-- #245 R8C7 loses 8 via R8C3
+`-- #246 R9C3 loses 8 via R8C3
+R8C4 = 6  (given)
+|-- #247 R6C4 loses 6 via R8C4
+|-- #248 R7C4 loses 6 via R8C4  => R7C4 = 9
+|   |-- #306 R6C4 loses 9 via R7C4  => R6C4 = 3
+|   |-- #307 R7C6 loses 9 via R7C4  => R7C6 = 7
+|   |-- #308 R7C7 loses 9 via R7C4
+|   `-- #309 R7C9 loses 9 via R7C4
+|-- #249 R8C1 loses 6 via R8C4
+|-- #250 R8C2 loses 6 via R8C4
+|-- #251 R8C5 loses 6 via R8C4
+|-- #252 R8C7 loses 6 via R8C4
+|-- #253 R8C8 loses 6 via R8C4
+|-- #254 R9C4 loses 6 via R8C4
+`-- #255 R9C5 loses 6 via R8C4
+R8C6 = 4  (given)
+|-- #256 R5C6 loses 4 via R8C6
+|-- #257 R7C6 loses 4 via R8C6
+|-- #258 R8C2 loses 4 via R8C6
+|-- #259 R8C5 loses 4 via R8C6
+`-- #260 R9C5 loses 4 via R8C6
+R8C9 = 1  (given)
+|-- #261 R1C9 loses 1 via R8C9
+|-- #262 R5C9 loses 1 via R8C9
+|-- #263 R7C7 loses 1 via R8C9
+|-- #264 R7C8 loses 1 via R8C9
+|-- #265 R7C9 loses 1 via R8C9
+|-- #266 R8C2 loses 1 via R8C9
+|-- #267 R8C5 loses 1 via R8C9
+|-- #268 R8C7 loses 1 via R8C9
+|-- #269 R8C8 loses 1 via R8C9
+`-- #270 R9C7 loses 1 via R8C9
+R9C1 = 9  (given)
+|-- #271 R1C1 loses 9 via R9C1  => R1C1 = 8
+|-- #272 R7C3 loses 9 via R9C1
+|-- #273 R8C1 loses 9 via R9C1  => R8C1 = 7
+|   `-- #310 R8C5 loses 7 via R8C1  => R8C5 = 5
+|-- #274 R8C2 loses 9 via R9C1  => R8C2 = 3
+|   |-- #311 R8C7 loses 3 via R8C2  => R8C7 = 9
+|   `-- #312 R9C2 loses 3 via R8C2
+|-- #275 R9C2 loses 9 via R9C1
+|-- #276 R9C3 loses 9 via R9C1
+|-- #277 R9C4 loses 9 via R9C1  => R9C4 = 2
+|-- #278 R9C5 loses 9 via R9C1
+`-- #279 R9C7 loses 9 via R9C1
+R9C6 = 8  (given)
+|-- #280 R5C6 loses 8 via R9C6  => R5C6 = 2
+|-- #281 R6C6 loses 8 via R9C6  => R6C6 = 9
+|-- #282 R7C6 loses 8 via R9C6
+|-- #283 R9C5 loses 8 via R9C6
+`-- #284 R9C7 loses 8 via R9C6
+R9C8 = 7  (given)
+|-- #285 R7C8 loses 7 via R9C8  => R7C8 = 6
+|   |-- #313 R6C8 loses 6 via R7C8  => R6C8 = 1
+|   |   `-- #326 R6C7 loses 1 via R6C8  => R6C7 = 6
+|   |-- #314 R7C7 loses 6 via R7C8  => R7C7 = 8
+|   |-- #315 R7C9 loses 6 via R7C8
+|   `-- #316 R9C7 loses 6 via R7C8  => R9C7 = 3
+|-- #286 R7C9 loses 7 via R9C8
+|-- #287 R8C8 loses 7 via R9C8
+`-- #288 R9C5 loses 7 via R9C8
+R9C9 = 5  (given)
+|-- #289 R2C9 loses 5 via R9C9  => R2C9 = 9
+|-- #290 R3C9 loses 5 via R9C9
+|-- #291 R8C8 loses 5 via R9C9  => R8C8 = 2
+`-- #292 R9C5 loses 5 via R9C9  => R9C5 = 1
+    |-- #317 R9C2 loses 1 via R9C5
+    `-- #318 R9C3 loses 1 via R9C5  => R9C3 = 4
+        `-- #327 R7C3 loses 4 via R9C3  => R7C3 = 1
+
+CELL TREE (compact view: the parent's arc finished the child's domain)
+41 cells solved by arc consistency
+
+R3C6 = 6  (given)
+`-- R1C5 = 9
+    |-- R1C9 = 6
+    |   |-- R1C7 = 1
+    |   `-- R4C9 = 7
+    `-- R3C5 = 7
+R5C8 = 9  (given)
+`-- R2C8 = 5
+R6C1 = 4  (given)
+`-- R5C1 = 6
+    |-- R5C2 = 1
+    `-- R5C9 = 8
+        |-- R5C5 = 4
+        `-- R7C9 = 4
+R6C2 = 5  (given)
+`-- R3C2 = 9
+    |-- R2C2 = 4
+    |   `-- R9C2 = 6
+    |-- R3C3 = 5
+    `-- R3C9 = 3
+R6C3 = 7  (given)
+`-- R4C3 = 9
+    `-- R4C6 = 5
+        `-- R4C5 = 6
+            `-- R6C5 = 8
+R8C4 = 6  (given)
+`-- R7C4 = 9
+    |-- R6C4 = 3
+    `-- R7C6 = 7
+R9C1 = 9  (given)
+|-- R1C1 = 8
+|-- R8C1 = 7
+|   `-- R8C5 = 5
+|-- R8C2 = 3
+|   `-- R8C7 = 9
+`-- R9C4 = 2
+R9C6 = 8  (given)
+|-- R5C6 = 2
+`-- R6C6 = 9
+R9C8 = 7  (given)
+`-- R7C8 = 6
+    |-- R6C8 = 1
+    |   `-- R6C7 = 6
+    |-- R7C7 = 8
+    `-- R9C7 = 3
+R9C9 = 5  (given)
+|-- R2C9 = 9
+|-- R8C8 = 2
+`-- R9C5 = 1
+    `-- R9C3 = 4
+        `-- R7C3 = 1
+
+SEARCH PHASE
+not needed: arc consistency filled the board
