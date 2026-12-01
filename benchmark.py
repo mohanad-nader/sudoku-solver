@@ -1,7 +1,7 @@
 """
-benchmark.py - easy / medium / hard comparison + sample runs with arc consistency trees.
+benchmark.py - times the solvers on easy / medium / hard puzzles and saves sample runs
 
-Run:  python benchmark.py            (about 1 minute, naive solver is capped at 5 s per puzzle)
+Run:  python benchmark.py            (about 1 minute, the naive solver is stopped after 5 s per puzzle)
       python benchmark.py --quick    (fewer puzzles)
 Writes results/benchmark.md and results/sample_<level>.txt / .dot
 """
@@ -16,7 +16,7 @@ import generator
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
 SAMPLE = core.parse("79..136.. 4...7.3.. 1..24.975 5..6..2.7 .7...18.. 8.692.5.. 6.1..2.53 3.....4.9 .24.35...")
-CAP = 5.0                                           # seconds for the naive solver
+CAP = 5.0                                           # time limit in seconds for the naive solver
 
 
 def timeit(fn, reps):
@@ -31,7 +31,7 @@ def timeit(fn, reps):
 
 def measure(p):
     row = {"clues": sum(1 for v in p if v)}
-    # AC-3 phase only: textbook vs singleton-queue version
+    # AC-3 only: the textbook version against the singleton queue version
     def tb():
         d, _ = core.build(p)
         core.ac3_textbook(d)
@@ -40,15 +40,15 @@ def measure(p):
         d, t = core.build(p)
         core.propagate(d, t)
     row["ac_textbook"], row["ac_fast"] = timeit(tb, 20), timeit(fast, 200)
-    # naive backtracking (single run, capped)
+    # naive backtracking, one run only because it can be very slow
     t = time.perf_counter()
     g, nodes, to = core.solve_naive(p, node_cap=10**9, time_cap=CAP)
     row["naive_ms"], row["naive_nodes"], row["naive_to"] = (time.perf_counter() - t) * 1000, nodes, to
-    # MRV + forward checking
+    # backtracking with MRV and forward checking
     t = time.perf_counter()
     g, nodes, to = core.solve_fc(p, node_cap=10**9, time_cap=CAP)
     row["fc_ms"], row["fc_nodes"], row["fc_to"] = (time.perf_counter() - t) * 1000, nodes, to
-    # AC-3 + MAC + MRV (the project solver)
+    # AC-3 + MAC + MRV, the solver the project actually uses
     row["mac_ms"] = timeit(lambda: core.solve(p), 50)
     T = core.solve_traced(p)
     row["guesses"], row["back"], row["ac_only"] = T.guesses, T.backtracks, T.ac_only
@@ -100,7 +100,7 @@ def main():
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
-    # sample runs with trees (the first puzzle of each level and the PDF board)
+    # sample runs: the first puzzle of each level and the pdf board
     for lv, ps in boards.items():
         T = core.solve_traced(ps[0])
         stem = "sample_" + lv.replace(" ", "_")

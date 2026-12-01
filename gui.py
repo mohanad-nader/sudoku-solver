@@ -1,12 +1,10 @@
 """
-gui.py - pygame front end.
+gui.py - pygame window for the Sudoku CSP solver
 
 Mode 1: generate a random puzzle (backtracking) and watch the AI solve it.
-Mode 2: type your own board, validate it (backtracking), then let the AI solve it.
-Both modes are playable: every number you enter is checked for rule violations and for
-solvability, and the AI replay shows the AC-3 domain reductions step by step.
+Mode 2: type your own board, validate it, then let the AI solve it or play it yourself.
 
-Run:  python gui.py
+Run with:  python gui.py
 """
 import os
 import random
@@ -18,67 +16,77 @@ import pygame
 import core
 import generator
 
-W, H = 1200, 780
-BX, BY, CELL = 40, 112, 64                 # board origin and cell size
-PX, PW = 656, 504                          # right panel
+# ---------- sizes ----------
+W, H = 1180, 700
+BX, BY, CELL = 32, 96, 56                  # board top-left corner and cell size
+PX, PW = 592, 556                          # right column
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "results")
 
-# Board from the assignment PDF
+# the board from the assignment pdf
 SAMPLE = core.parse("79..136.. 4...7.3.. 1..24.975 5..6..2.7 .7...18.. 8.692.5.. 6.1..2.53 3.....4.9 .24.35...")
 
-SPEEDS = [1, 3, 10, 30, 100, 300, 1000, 5000, 0]       # events per second, 0 = instant
-GIVEN, SINGLE, GUESS = 1, 2, 3                          # kinds of settled cells in the replay
+SPEEDS = [1, 3, 10, 30, 100, 300, 1000, 5000, 0]       # steps per second, 0 means instant
+GIVEN, SINGLE, GUESS = 1, 2, 3                          # what kind of digit a cell shows in the replay
 
-# ======[ Themes ]=========
-THEMES = {
-    "light": dict(bg=(243, 245, 248), panel=(255, 255, 255), ink=(28, 32, 38), sub=(112, 120, 132),
-                  thin=(206, 211, 219), thick=(30, 34, 40), cell=(255, 255, 255), peer=(238, 242, 250),
-                  sel=(255, 233, 160), same=(214, 227, 255), given=(28, 32, 38), user=(36, 99, 235),
-                  single=(20, 140, 80), guess=(140, 66, 200), bad=(214, 48, 48), bad_bg=(255, 222, 222),
-                  cur=(255, 226, 120), via=(255, 192, 140), btn=(232, 236, 242), hover=(220, 226, 235),
-                  accent=(36, 99, 235), on_accent=(255, 255, 255), ok=(20, 140, 80), warn=(206, 112, 16)),
-    "dark": dict(bg=(19, 21, 26), panel=(30, 33, 40), ink=(230, 233, 238), sub=(138, 146, 158),
-                 thin=(58, 63, 74), thick=(196, 202, 214), cell=(37, 40, 48), peer=(45, 50, 62),
-                 sel=(104, 86, 22), same=(44, 66, 116), given=(238, 240, 245), user=(112, 162, 255),
-                 single=(84, 204, 134), guess=(192, 142, 242), bad=(255, 112, 112), bad_bg=(84, 36, 40),
-                 cur=(112, 94, 24), via=(124, 74, 30), btn=(46, 50, 60), hover=(60, 65, 78),
-                 accent=(72, 122, 242), on_accent=(255, 255, 255), ok=(84, 204, 134), warn=(240, 160, 70)),
-}
+# ---------- colors ----------
+C = dict(bg=(243, 245, 248), card=(255, 255, 255), line=(218, 222, 229),
+         ink=(28, 32, 38), sub=(112, 120, 132),
+         thin=(206, 211, 219), thick=(30, 34, 40), cell=(255, 255, 255),
+         peer=(238, 242, 250), sel=(255, 233, 160), same=(214, 227, 255),
+         given=(28, 32, 38), user=(36, 99, 235), single=(20, 140, 80), guess=(140, 66, 200),
+         bad=(214, 48, 48), bad_bg=(255, 222, 222), cur=(255, 226, 120), via=(255, 192, 140),
+         btn=(232, 236, 242), hover=(220, 226, 235), accent=(36, 99, 235), on_accent=(255, 255, 255),
+         ok=(20, 140, 80), warn=(206, 112, 16))
 
 
-# ======[ Replay of a traced solve ]=========
+# ---------- replay of a traced solve ----------
+
 class Replay:
-    """Applies solver events one by one to a display copy of the domains."""
+    """Applies the solver's events one step at a time to a copy of the domains."""
 
     def __init__(self, T, grid):
         self.T, self.grid = T, grid
-        self.idx = 0
+        self.idx = 0                           # next event to apply
         self.dom = [core.ALL] * 81
-        self.kind = [0] * 81
-        self.stack = []
-        self.cur = self.via = None
+        self.kind = [0] * 81                   # GIVEN / SINGLE / GUESS for settled cells
+        self.stack = []                        # saved (dom, kind) before each guess
+        self.cur = self.via = None             # the two cells of the arc being shown
         self.wipe = False
         self.depth = 0
-        self.cnt = {"remove": 0, "guess": 0, "backtrack": 0}
-        self.log = deque(maxlen=14)
+        self.cnt = {"arc": 0, "remove": 0, "guess": 0, "backtrack": 0}
+        self.log = deque(maxlen=30)            # (step number or None, event)
         self.playing = False
-        self.budget = 0.0
+        self.budget = 0.0                      # leftover steps between frames
         self.searching = False
+        # the givens are on the board from the start, so the first step is the first arc
+        while not self.done and self.T.events[self.idx][0] == "given":
+            self.apply(self.T.events[self.idx], grouped=True)
+            self.idx += 1
 
     @property
     def done(self):
         return self.idx >= len(self.T.events)
 
     def apply_next(self):
+        """One step. For an arc that is the arc plus the change it caused."""
         ev = self.T.events[self.idx]
         self.idx += 1
-        self.log.append(ev)
+        self.apply(ev, grouped=False)
+        if ev[0] == "arc":
+            while not self.done and self.T.events[self.idx][0] in ("remove", "single", "wipe"):
+                self.apply(self.T.events[self.idx], grouped=True)
+                self.idx += 1
+
+    def apply(self, ev, grouped):
         t = ev[0]
         self.wipe = False
         if t == "given":
             self.dom[ev[1]] = 1 << (ev[2] - 1)
             self.kind[ev[1]] = GIVEN
+        elif t == "arc":
+            self.cur, self.via = ev[1], ev[2]
+            self.cnt["arc"] += 1
         elif t == "remove":
             self.dom[ev[1]] &= ~(1 << (ev[2] - 1))
             self.cur, self.via = ev[1], ev[3]
@@ -100,16 +108,21 @@ class Replay:
             self.cnt["backtrack"] += 1
         else:
             self.cur = self.via = None
+        # givens are not logged, and a removal that belongs to an arc is already in that arc's line
+        if t == "given" or (t == "remove" and grouped):
+            return
+        self.log.append((self.cnt["arc"] if t == "arc" else None, ev))
 
     def phase(self):
         if self.done:
             return "Solved" if self.T.solution else "No solution"
         if self.searching:
-            return f"Search: guess depth {self.depth}"
+            return f"Search, guess depth {self.depth}"
         return "Arc consistency (AC-3)"
 
 
-# ======[ Small button widget ]=========
+# ---------- button ----------
+
 class Button:
     def __init__(self, rect, label, fn, show=None, active=None, enabled=None, primary=False):
         self.rect, self.label, self.fn = rect, label, fn
@@ -122,24 +135,24 @@ class Button:
         return self.label() if callable(self.label) else self.label
 
 
+# ---------- the app ----------
+
 class App:
     def __init__(self):
         pygame.init()
-        pygame.display.set_caption("Sudoku CSP Solver  |  AC-3 + backtracking")
+        pygame.display.set_caption("Sudoku CSP Solver")
         self.screen = pygame.display.set_mode((W, H))
         self.clock = pygame.time.Clock()
         self.fonts = {}
         self.glyphs = {}
-        self.theme_name = "light"
-        self.th = THEMES["light"]
         self.mode, self.level = 1, "medium"
-        self.givens, self.user = [0] * 81, [0] * 81
-        self.editing = False
-        self.sel = None
-        self.ai = None
+        self.givens, self.user = [0] * 81, [0] * 81     # puzzle digits / digits typed by the player
+        self.editing = False                            # True while typing the givens (mode 2)
+        self.sel = None                                 # selected cell
+        self.ai = None                                  # Replay while the AI run is shown
         self.show_cands = False
-        self.speed_i = 4
-        self.sol = None
+        self.speed_i = 5
+        self.sol = None                                 # one known solution, used for hints
         self.unique = False
         self.conflicts, self.wrong, self.cdom = set(), set(), None
         self.status = ("Ready", "info")
@@ -147,17 +160,18 @@ class App:
         self.make_buttons()
         self.new_puzzle()
 
-    # ======[ Fonts and text ]=========
+    # ---------- fonts and text ----------
+
     def font(self, size, bold=False):
         k = (size, bold)
         if k not in self.fonts:
-            f = pygame.font.SysFont("segoeui,helveticaneue,arial,dejavusans,liberationsans", size, bold=bold)
-            self.fonts[k] = f
+            self.fonts[k] = pygame.font.SysFont("segoeui,helveticaneue,arial,dejavusans,liberationsans",
+                                                size, bold=bold)
         return self.fonts[k]
 
     def text(self, s, size, color, x, y, bold=False, center=False, maxw=None):
         f = self.font(size, bold)
-        if maxw:
+        if maxw:                                        # cut the text with ... if it is too wide
             while len(s) > 3 and f.size(s)[0] > maxw:
                 s = s[:-4] + "..."
         img = f.render(s, True, color)
@@ -170,55 +184,60 @@ class App:
         return r
 
     def glyph(self, d, size, color, bold=False):
+        """Digits are rendered once and reused, drawing 81 cells every frame needs it."""
         k = (d, size, color, bold)
         if k not in self.glyphs:
             self.glyphs[k] = self.font(size, bold).render(str(d), True, color)
         return self.glyphs[k]
 
-    # ======[ Buttons ]=========
+    # ---------- buttons ----------
+
     def make_buttons(self):
         self.buttons = []
-
-        def row(y, specs):
-            gap = 8
-            w = (PW - gap * (len(specs) - 1)) // len(specs)
-            for k, (label, fn, kw) in enumerate(specs):
-                self.buttons.append(Button(pygame.Rect(PX + k * (w + gap), y, w, 38), label, fn, **kw))
-
         m1, m2 = (lambda: self.mode == 1), (lambda: self.mode == 2)
-        row(112, [("1  Generate and watch", lambda: self.set_mode(1), dict(active=m1)),
-                  ("2  Enter your own board", lambda: self.set_mode(2), dict(active=m2))])
-        row(160, [("Easy", lambda: self.set_level("easy"), dict(show=m1, active=lambda: self.level == "easy")),
-                  ("Medium", lambda: self.set_level("medium"), dict(show=m1, active=lambda: self.level == "medium")),
-                  ("Hard", lambda: self.set_level("hard"), dict(show=m1, active=lambda: self.level == "hard")),
-                  ("New puzzle", self.new_puzzle, dict(show=m1, primary=True)),
-                  ("Clear", self.clear_board, dict(show=m2)),
-                  ("PDF sample", self.load_sample, dict(show=m2)),
-                  ("Validate", self.do_validate, dict(show=m2)),
-                  ("Lock and play", self.lock_play, dict(show=m2))])
-        row(208, [("Solve (AI)", self.start_solve, dict(primary=True)),
-                  (lambda: "Pause" if self.ai and self.ai.playing else "Play", self.toggle_play,
-                   dict(enabled=lambda: self.ai is not None and not self.ai.done)),
-                  ("Step", self.step, {}),
-                  ("Reset", self.reset_view, dict(enabled=lambda: self.ai is not None))])
-        self.buttons.append(Button(pygame.Rect(PX, 256, 110, 38), "Slower", lambda: self.speed(-1)))
-        self.buttons.append(Button(pygame.Rect(PX + 118, 256, 110, 38), "Faster", lambda: self.speed(1)))
-        row(304, [("Hint", self.hint, {}),
-                  (lambda: "Candidates: " + ("on" if self.show_cands else "off"), self.toggle_cands, {}),
-                  ("Export run", self.export, {})])
-        # the two mode rows share y=160, show() decides which set is visible; fix the width per mode
-        self.fix_row160()
+        x0, inner = PX + 14, PW - 28                    # left edge and width inside a card
 
-    def fix_row160(self):
-        gap = 8
-        for group in ([b for b in self.buttons if b.rect.y == 160 and b.text() in ("Easy", "Medium", "Hard", "New puzzle")],
-                      [b for b in self.buttons if b.rect.y == 160 and b.text() in ("Clear", "PDF sample", "Validate", "Lock and play")]):
-            w = (PW - gap * (len(group) - 1)) // len(group)
-            for k, b in enumerate(group):
-                b.rect = pygame.Rect(PX + k * (w + gap), 160, w, 38)
+        def row(x, y, w, h, specs):
+            """Puts the buttons side by side, all the same width, inside w."""
+            gap = 8
+            bw = (w - gap * (len(specs) - 1)) // len(specs)
+            for k, (label, fn, kw) in enumerate(specs):
+                self.buttons.append(Button(pygame.Rect(x + k * (bw + gap), y, bw, h), label, fn, **kw))
 
-    # ======[ State changes ]=========
+        # mode tabs
+        row(PX, 24, PW, 40, [("1   Generate and watch", lambda: self.set_mode(1), dict(active=m1)),
+                             ("2   Enter your own board", lambda: self.set_mode(2), dict(active=m2))])
+
+        # puzzle card (first row depends on the mode, both rows sit at the same place)
+        y = 76 + 32
+        row(x0, y, inner, 34, [("Easy", lambda: self.set_level("easy"), dict(show=m1, active=lambda: self.level == "easy")),
+                               ("Medium", lambda: self.set_level("medium"), dict(show=m1, active=lambda: self.level == "medium")),
+                               ("Hard", lambda: self.set_level("hard"), dict(show=m1, active=lambda: self.level == "hard")),
+                               ("New puzzle", self.new_puzzle, dict(show=m1, primary=True))])
+        row(x0, y, inner, 34, [("Clear", self.clear_board, dict(show=m2)),
+                               ("PDF sample", self.load_sample, dict(show=m2)),
+                               ("Validate", self.do_validate, dict(show=m2)),
+                               ("Lock and play", self.lock_play, dict(show=m2))])
+        row(x0, y + 42, inner, 34, [("Hint", self.hint, {}),
+                                    (lambda: "Candidates: " + ("on" if self.show_cands else "off"),
+                                     self.toggle_cands, {})])
+
+        # solver card
+        y = 208 + 32
+        row(x0, y, inner, 34, [("Solve (AI)", self.start_solve, dict(primary=True)),
+                               (lambda: "Pause" if self.ai and self.ai.playing else "Play", self.toggle_play,
+                                dict(enabled=lambda: self.ai is not None and not self.ai.done)),
+                               ("Step", self.step, {}),
+                               ("Reset", self.reset_view, dict(enabled=lambda: self.ai is not None))])
+        y += 42
+        self.buttons.append(Button(pygame.Rect(x0, y, 84, 34), "Slower", lambda: self.speed(-1)))
+        self.buttons.append(Button(pygame.Rect(x0 + 92, y, 84, 34), "Faster", lambda: self.speed(1)))
+        self.buttons.append(Button(pygame.Rect(x0 + inner - 140, y, 140, 34), "Export steps", self.export))
+
+    # ---------- state changes ----------
+
     def grid(self):
+        """Givens plus whatever the player typed."""
         return [self.givens[i] or self.user[i] for i in range(81)]
 
     def set_status(self, msg, kind="info"):
@@ -236,10 +255,10 @@ class App:
 
     def set_level(self, lv):
         self.level = lv
-        self.set_status(f"Level: {lv} (about {generator.CLUES[lv]} givens). Press New puzzle.", "info")
+        self.set_status(f"{lv.capitalize()} selected (about {generator.CLUES[lv]} givens). Press New puzzle.")
 
     def new_puzzle(self):
-        self.set_status("Generating...", "info")
+        self.set_status("Generating...")
         self.draw()
         pygame.display.flip()
         t = time.perf_counter()
@@ -248,20 +267,20 @@ class App:
         self.user, self.ai, self.editing, self.unique = [0] * 81, None, False, True
         self.t0, self.t_done = time.time(), None
         self.refresh()
-        self.set_status(f"New {self.level} puzzle, {sum(1 for v in self.givens if v)} givens, "
-                        f"generated by backtracking in {ms:.0f} ms. Fill it or press Solve.", "info")
+        self.set_status(f"New {self.level} puzzle: {sum(1 for v in self.givens if v)} givens, "
+                        f"generated in {ms:.0f} ms.")
 
     def clear_board(self):
         self.givens, self.user, self.ai = [0] * 81, [0] * 81, None
         self.editing, self.sol, self.sel = True, None, 0
         self.t_done = None
         self.refresh()
-        self.set_status("Type the givens (1-9, Backspace clears), then Validate or Solve.", "info")
+        self.set_status("Click a cell and type a digit (1-9). Backspace clears it.")
 
     def load_sample(self):
         self.givens, self.user, self.ai, self.editing = SAMPLE[:], [0] * 81, None, True
         self.refresh()
-        self.set_status("Board from the assignment PDF loaded.", "info")
+        self.set_status("Board from the assignment loaded.")
 
     def do_validate(self):
         g = self.givens if self.editing else self.grid()
@@ -280,9 +299,10 @@ class App:
         self.unique = len(core.solve(self.givens, limit=2)[0]) == 1
         self.t0, self.t_done = time.time(), None
         self.refresh()
-        self.set_status("Board locked. Enter numbers: each one is checked live.", "ok")
+        self.set_status("Board locked. Every number you type is checked.", "ok")
 
     def refresh(self):
+        """Recompute what depends on the board: conflicts and the candidates."""
         g = self.grid()
         self.conflicts, _ = core.find_conflicts(g)
         self.wrong = set()
@@ -311,18 +331,19 @@ class App:
         self.live_check(i, v)
 
     def live_check(self, i, v):
+        """Checks the number just typed: rules first, then whether the board can still be finished."""
         g = self.grid()
         if self.conflicts:
             _, msg = core.find_conflicts(g)
             self.set_status(f"{core.name(i)} = {v}: rule violation, {msg}", "bad")
         elif not core.solve(g)[0]:
             self.wrong = {c for c in range(81) if self.user[c] and self.sol and self.unique and self.user[c] != self.sol[c]}
-            self.set_status("No rule is broken, but the board can no longer be completed: an entry is wrong.", "warn")
+            self.set_status("No rule is broken, but the board can no longer be completed.", "warn")
         elif all(g):
             self.t_done = self.t_done or time.time()
             self.set_status(f"Solved! Time {int(self.t_done - self.t0)} s", "ok")
         elif v:
-            self.set_status(f"{core.name(i)} = {v}: no violation, board is still solvable.", "ok")
+            self.set_status(f"{core.name(i)} = {v}: no violation, still solvable.", "ok")
 
     def hint(self):
         if self.ai or self.editing:
@@ -346,18 +367,14 @@ class App:
         self.show_cands = not self.show_cands
         self.refresh()
 
-    def toggle_theme(self):
-        self.theme_name = "dark" if self.theme_name == "light" else "light"
-        self.th = THEMES[self.theme_name]
-        self.glyphs.clear()
+    # ---------- the AI run ----------
 
-    # ======[ AI run ]=========
     def start_solve(self, autoplay=True):
-        if self.ai and autoplay:
+        if self.ai and autoplay:                        # already solving, the button just resumes
             self.ai.playing = not self.ai.done
             return True
         grid = self.givens[:]
-        st, msg, bad = core.validate(grid)
+        st, msg, bad = core.validate(grid)              # validate with backtracking before solving
         if st not in ("unique", "multiple"):
             self.conflicts = bad
             self.set_status(msg, "bad")
@@ -366,7 +383,7 @@ class App:
         self.ai = Replay(T, grid)
         self.ai.playing = autoplay
         self.sel = None
-        self.set_status(msg + ". Replaying the solver.", "info")
+        self.set_status(msg + ".")
         return True
 
     def toggle_play(self):
@@ -384,7 +401,7 @@ class App:
     def reset_view(self):
         self.ai = None
         self.refresh()
-        self.set_status("Back to the puzzle.", "info")
+        self.set_status("Back to the puzzle.")
 
     def speed(self, d):
         self.speed_i = max(0, min(len(SPEEDS) - 1, self.speed_i + d))
@@ -401,17 +418,17 @@ class App:
                 self.set_status("No solution.", "bad")
 
     def export(self):
+        """Saves the full step log of the current board to results/."""
         os.makedirs(RESULTS, exist_ok=True)
         T = self.ai.T if self.ai else core.solve_traced(self.givens)
         grid = self.ai.grid if self.ai else self.givens
-        base = os.path.join(RESULTS, time.strftime("run_%Y%m%d_%H%M%S"))
-        with open(base + ".txt", "w", encoding="utf-8") as f:
+        path = os.path.join(RESULTS, time.strftime("run_%Y%m%d_%H%M%S.txt"))
+        with open(path, "w", encoding="utf-8") as f:
             f.write(core.report_text(grid, T))
-        with open(base + ".dot", "w", encoding="utf-8") as f:
-            f.write(core.cell_tree_dot(T))
-        self.set_status("Saved " + os.path.relpath(base, HERE) + ".txt and .dot (arc consistency trees)", "ok")
+        self.set_status("Saved " + os.path.relpath(path, HERE), "ok")
 
-    # ======[ Input ]=========
+    # ---------- input ----------
+
     def on_key(self, e):
         if e.key == pygame.K_ESCAPE:
             self.sel = None
@@ -419,8 +436,6 @@ class App:
             self.toggle_play()
         elif e.key == pygame.K_RETURN:
             self.step()
-        elif e.key == pygame.K_t:
-            self.toggle_theme()
         elif e.key == pygame.K_c:
             self.toggle_cands()
         elif e.key == pygame.K_n and self.mode == 1:
@@ -444,21 +459,20 @@ class App:
             if b.show() and b.enabled() and b.rect.collidepoint(pos):
                 b.fn()
                 return
-        if pygame.Rect(W - 60, 18, 40, 40).collidepoint(pos):
-            self.toggle_theme()
-            return
         x, y = pos[0] - BX, pos[1] - BY
         if 0 <= x < 9 * CELL and 0 <= y < 9 * CELL:
             self.sel = (y // CELL) * 9 + x // CELL
         else:
             self.sel = None
 
-    # ======[ Frame update ]=========
+    # ---------- every frame ----------
+
     def update(self, dt):
         a = self.ai
         if a and a.playing and not a.done:
-            n = len(a.T.events) if SPEEDS[self.speed_i] == 0 else None
-            if n is None:
+            if SPEEDS[self.speed_i] == 0:
+                n = len(a.T.events)                      # instant: run everything
+            else:
                 a.budget += SPEEDS[self.speed_i] * dt
                 n = int(a.budget)
                 a.budget -= n
@@ -467,74 +481,78 @@ class App:
                 n -= 1
             self.after_replay()
 
-    # ======[ Drawing ]=========
+    # ---------- drawing ----------
+
     def draw(self):
-        th, s = self.th, self.screen
-        s.fill(th["bg"])
-        self.text("Sudoku CSP Solver", 30, th["ink"], 40, 22, bold=True)
-        self.text("Variables: 81 cells   Domains: 1-9   Constraints: row / column / box all-different   "
-                  "Arcs: %d" % core.NUM_ARCS, 15, th["sub"], 40, 66)
-        self.text(f"Mode {self.mode}: " + ("generate and watch" if self.mode == 1 else "enter your own board"),
-                  17, th["accent"], 40, 86)
-        pygame.draw.circle(s, th["ink"], (W - 40, 38), 16, 2)
-        pygame.draw.circle(s, th["ink"], (W - 40, 38), 16, draw_top_right=True, draw_bottom_right=True, width=0) \
-            if False else pygame.draw.polygon(s, th["ink"], [(W - 40, 22), (W - 40, 54), (W - 28, 49), (W - 24, 38), (W - 28, 27)])
+        s = self.screen
+        s.fill(C["bg"])
+        self.text("Sudoku CSP Solver", 28, C["ink"], BX, 20, bold=True)
+        self.text("Mode %d: %s" % (self.mode, "generate and watch" if self.mode == 1 else "enter your own board"),
+                  16, C["accent"], BX, 58)
         self.draw_board()
         self.draw_status()
-        self.draw_panel()
+        self.draw_cards()
         mouse = pygame.mouse.get_pos()
         for b in self.buttons:
             if b.show():
                 self.draw_button(b, mouse)
 
+    def card(self, rect, title):
+        pygame.draw.rect(self.screen, C["card"], rect, border_radius=10)
+        pygame.draw.rect(self.screen, C["line"], rect, 1, border_radius=10)
+        self.text(title, 14, C["sub"], rect.x + 14, rect.y + 10, bold=True)
+
     def draw_button(self, b, mouse):
-        th, s = self.th, self.screen
         en = b.enabled()
-        col = th["btn"]
-        txt = th["ink"] if en else th["sub"]
+        col = C["btn"]
+        txt = C["ink"] if en else C["sub"]
         if b.active() or b.primary:
-            col, txt = th["accent"], th["on_accent"]
+            col, txt = C["accent"], C["on_accent"]
             if not b.active() and b.primary and b.rect.collidepoint(mouse) and en:
                 col = tuple(min(255, c + 22) for c in col)
         elif b.rect.collidepoint(mouse) and en:
-            col = th["hover"]
-        pygame.draw.rect(s, col, b.rect, border_radius=8)
-        self.text(b.text(), 16, txt, b.rect.centerx, b.rect.centery, bold=b.active() or b.primary, center=True,
-                  maxw=b.rect.w - 8)
+            col = C["hover"]
+        pygame.draw.rect(self.screen, col, b.rect, border_radius=8)
+        self.text(b.text(), 16, txt, b.rect.centerx, b.rect.centery, bold=b.active() or b.primary,
+                  center=True, maxw=b.rect.w - 8)
 
     def draw_board(self):
-        th, s = self.th, self.screen
+        s = self.screen
         a = self.ai
+        g = self.grid()
         sel_val = None
         if a is None and self.sel is not None:
-            sel_val = self.grid()[self.sel]
-        g = self.grid()
+            sel_val = g[self.sel]
+
+        # cell backgrounds
         for i in range(81):
             r, c = divmod(i, 9)
             rect = pygame.Rect(BX + c * CELL, BY + r * CELL, CELL, CELL)
-            bg = th["cell"]
+            bg = C["cell"]
             if a is None and self.sel is not None:
                 if i == self.sel:
-                    bg = th["sel"]
+                    bg = C["sel"]
                 elif i in core.PEERS[self.sel]:
-                    bg = th["peer"]
+                    bg = C["peer"]
                 elif sel_val and g[i] == sel_val:
-                    bg = th["same"]
+                    bg = C["same"]
             if a is None and i in self.conflicts:
-                bg = th["bad_bg"]
+                bg = C["bad_bg"]
             if a is not None:
                 if i == a.cur:
-                    bg = th["bad_bg"] if a.wipe else th["cur"]
+                    bg = C["bad_bg"] if a.wipe else C["cur"]
                 elif i == a.via:
-                    bg = th["via"]
+                    bg = C["via"]
             pygame.draw.rect(s, bg, rect)
-        # grid lines
+
+        # grid lines, thick every 3 cells
         for k in range(10):
             w = 3 if k % 3 == 0 else 1
-            col = th["thick"] if k % 3 == 0 else th["thin"]
+            col = C["thick"] if k % 3 == 0 else C["thin"]
             pygame.draw.line(s, col, (BX, BY + k * CELL), (BX + 9 * CELL, BY + k * CELL), w)
             pygame.draw.line(s, col, (BX + k * CELL, BY), (BX + k * CELL, BY + 9 * CELL), w)
-        # contents
+
+        # digits or candidates
         for i in range(81):
             r, c = divmod(i, 9)
             x, y = BX + c * CELL, BY + r * CELL
@@ -542,111 +560,140 @@ class App:
                 d = a.dom[i]
                 if core.POP[d] == 1:
                     k = a.kind[i]
-                    col = th["given"] if k == GIVEN else th["guess"] if k == GUESS else th["single"]
+                    col = C["given"] if k == GIVEN else C["guess"] if k == GUESS else C["single"]
                     self.blit_big(core.VAL[d], x, y, col, k == GIVEN)
                 else:
                     self.blit_cands(d, x, y, a.cur == i)
             else:
                 v = g[i]
                 if v:
-                    col = th["given"] if self.givens[i] else th["user"]
+                    col = C["given"] if self.givens[i] else C["user"]
                     if i in self.conflicts:
-                        col = th["bad"]
+                        col = C["bad"]
                     elif i in self.wrong:
-                        col = th["warn"]
+                        col = C["warn"]
                     self.blit_big(v, x, y, col, bool(self.givens[i]))
                 elif self.cdom is not None:
                     self.blit_cands(self.cdom[i], x, y, False)
 
     def blit_big(self, d, x, y, color, bold):
-        img = self.glyph(d, 40, color, bold)
+        img = self.glyph(d, 34, color, bold)
         self.screen.blit(img, img.get_rect(center=(x + CELL // 2, y + CELL // 2 + 1)))
 
     def blit_cands(self, dom, x, y, hot):
-        col = self.th["ink"] if hot else self.th["sub"]
+        """Small candidate digits in a 3x3 pattern inside the cell."""
+        col = C["ink"] if hot else C["sub"]
         for k in range(9):
             if dom >> k & 1:
-                img = self.glyph(k + 1, 15, col)
-                cx = x + 11 + (k % 3) * 21
-                cy = y + 11 + (k // 3) * 21
+                img = self.glyph(k + 1, 13, col)
+                cx = x + 10 + (k % 3) * 18
+                cy = y + 10 + (k // 3) * 18
                 self.screen.blit(img, img.get_rect(center=(cx, cy)))
 
     def draw_status(self):
-        th, s = self.th, self.screen
+        s = self.screen
         msg, kind = self.status
-        col = {"ok": th["ok"], "bad": th["bad"], "warn": th["warn"]}.get(kind, th["ink"])
-        r = pygame.Rect(BX, BY + 9 * CELL + 16, 9 * CELL, 52)
-        pygame.draw.rect(s, th["panel"], r, border_radius=8)
-        pygame.draw.rect(s, col, (r.x, r.y, 4, r.h), border_top_left_radius=8, border_bottom_left_radius=8)
+        col = {"ok": C["ok"], "bad": C["bad"], "warn": C["warn"]}.get(kind, C["ink"])
+        r = pygame.Rect(BX, 616, 9 * CELL, 60)
+        pygame.draw.rect(s, C["card"], r, border_radius=10)
+        pygame.draw.rect(s, C["line"], r, 1, border_radius=10)
+        pygame.draw.rect(s, col, (r.x, r.y + 6, 4, r.h - 12), border_radius=2)
+        # wrap the message into at most two lines
         f, lines, cur = self.font(15, True), [], ""
         for word in msg.split():
-            if f.size((cur + " " + word).strip())[0] > r.w - 32 and cur:
+            if f.size((cur + " " + word).strip())[0] > r.w - 36 and cur:
                 lines.append(cur)
                 cur = word
             else:
                 cur = (cur + " " + word).strip()
         lines.append(cur)
         for k, ln in enumerate(lines[:2]):
-            self.text(ln, 15, col, r.x + 16, r.y + 7 + k * 21, bold=True, maxw=r.w - 28)
+            self.text(ln, 15, col, r.x + 18, r.y + 10 + k * 22, bold=True, maxw=r.w - 32)
 
-    def draw_panel(self):
-        th, s = self.th, self.screen
-        self.text("Speed", 16, th["sub"], PX + 252, 267)
-        lv = SPEEDS[self.speed_i]
-        self.text("instant" if lv == 0 else f"{lv} events/s", 16, th["ink"], PX + 306, 267, bold=True)
-        box = pygame.Rect(PX, 352, PW, 132)
-        pygame.draw.rect(s, th["panel"], box, border_radius=10)
+    def draw_cards(self):
+        s = self.screen
         a = self.ai
-        x, y = box.x + 16, box.y + 10
+        self.card(pygame.Rect(PX, 76, PW, 120), "PUZZLE")
+        self.card(pygame.Rect(PX, 208, PW, 120), "AI SOLVER")
+
+        # speed label sits between the Faster and Export buttons
+        lv = SPEEDS[self.speed_i]
+        self.text("instant" if lv == 0 else f"{lv} steps/s", 15, C["ink"], PX + 14 + 192, 208 + 32 + 42 + 8, bold=True)
+
+        # info card
+        box = pygame.Rect(PX, 340, PW, 116)
+        x, y = box.x + 14, box.y + 10
         if a:
             T = a.T
-            self.text(a.phase(), 18, th["accent"], x, y, bold=True)
-            rows = [("Values pruned", f"{a.cnt['remove']} / {T.removed}"),
+            self.card(box, "SOLVER  -  " + a.phase().upper())
+            rows = [("Arcs revised", f"{a.cnt['arc']} / {T.ac_arcs}"),
+                    ("Values pruned", f"{a.cnt['remove']} / {T.removed}"),
                     ("Guesses", f"{a.cnt['guess']} / {T.guesses}"),
                     ("Backtracks", f"{a.cnt['backtrack']} / {T.backtracks}"),
-                    ("Arcs revised", f"{T.arcs}"),
                     ("Solver time", f"{T.seconds * 1000:.2f} ms")]
-            for k, (lab, val) in enumerate(rows):
-                self.text(lab, 15, th["sub"], x + (k % 2) * 240, y + 30 + (k // 2) * 24)
-                self.text(val, 15, th["ink"], x + 118 + (k % 2) * 240, y + 30 + (k // 2) * 24, bold=True)
+            self.draw_rows(rows, x, y + 26)
             frac = a.idx / max(1, len(T.events))
-            bar = pygame.Rect(x, box.bottom - 22, PW - 32, 8)
-            pygame.draw.rect(s, th["btn"], bar, border_radius=4)
-            pygame.draw.rect(s, th["accent"], (bar.x, bar.y, int(bar.w * frac), bar.h), border_radius=4)
+            bar = pygame.Rect(x, box.bottom - 18, PW - 28, 6)
+            pygame.draw.rect(s, C["btn"], bar, border_radius=3)
+            pygame.draw.rect(s, C["accent"], (bar.x, bar.y, int(bar.w * frac), bar.h), border_radius=3)
         else:
             g = self.grid()
-            self.text("Board" if self.editing else "Puzzle", 18, th["accent"], x, y, bold=True)
+            self.card(box, "BOARD" if self.editing else "GAME")
             given = sum(1 for v in self.givens if v)
             filled = sum(1 for i in range(81) if self.user[i])
             el = int((self.t_done or time.time()) - self.t0)
-            rows = [("Givens", str(given)), ("Your entries", str(filled)), ("Empty", str(81 - sum(1 for v in g if v))),
-                    ("Violations", str(len(self.conflicts))), ("Play time", "-" if self.editing else f"{el // 60}:{el % 60:02d}")]
-            for k, (lab, val) in enumerate(rows):
-                self.text(lab, 15, th["sub"], x + (k % 2) * 240, y + 30 + (k // 2) * 24)
-                self.text(val, 15, th["ink"], x + 118 + (k % 2) * 240, y + 30 + (k // 2) * 24, bold=True)
-        # event log
-        log = pygame.Rect(PX, 498, PW, H - 498 - 24)
-        pygame.draw.rect(s, th["panel"], log, border_radius=10)
-        self.text("Solver log", 16, th["sub"], log.x + 16, log.y + 10, bold=True)
-        if a:
-            col = {"given": th["given"], "remove": th["ink"], "single": th["single"], "wipe": th["bad"],
-                   "guess": th["guess"], "backtrack": th["warn"], "solved": th["ok"], "unsolvable": th["bad"]}
-            for k, ev in enumerate(list(a.log)[-11:]):
-                self.text(core.event_text(ev), 15, col.get(ev[0], th["ink"]), log.x + 16, log.y + 36 + k * 19,
-                          maxw=log.w - 32)
-        else:
-            tips = ["Press Solve (AI) to watch arc consistency work:",
-                    "  white cells show their remaining candidates (the domain)",
-                    "  yellow = cell being revised, orange = the arc's other cell",
-                    "  green = singleton found, purple = guess, red = wipe-out",
-                    "Candidates button shows live pencil marks on your own board.",
-                    "",
-                    "Keys: 1-9 enter, Backspace clear, arrows move, Space play/pause,",
-                    "Enter step, S solve, N new puzzle, C candidates, T theme"]
-            for k, t in enumerate(tips):
-                self.text(t, 15, th["sub"], log.x + 16, log.y + 36 + k * 20, maxw=log.w - 32)
+            rows = [("Givens", str(given)), ("Your entries", str(filled)),
+                    ("Empty", str(81 - sum(1 for v in g if v))), ("Violations", str(len(self.conflicts))),
+                    ("Play time", "-" if self.editing else f"{el // 60}:{el % 60:02d}")]
+            self.draw_rows(rows, x, y + 26)
 
-    # ======[ Main loop ]=========
+        # step log card
+        log = pygame.Rect(PX, 468, PW, 208)
+        self.card(log, "AC-3 STEPS")
+        if a:
+            col = {"given": C["given"], "single": C["single"], "wipe": C["bad"], "guess": C["guess"],
+                   "backtrack": C["warn"], "solved": C["ok"], "unsolvable": C["bad"]}
+            for k, (n, ev) in enumerate(list(a.log)[-9:]):
+                if ev[0] == "arc":
+                    line = f"{n}. " + core.event_text(ev, short=True)
+                    c = C["ink"] if ev[3] != ev[4] else C["sub"]
+                else:
+                    line = core.event_text(ev, short=True)
+                    c = col.get(ev[0], C["ink"])
+                self.text(line, 15, c, log.x + 14, log.y + 34 + k * 18, maxw=log.w - 28)
+        else:
+            self.draw_legend(log)
+
+    def draw_rows(self, rows, x, y):
+        """Label / value pairs in two columns."""
+        for k, (lab, val) in enumerate(rows):
+            cx = x + (k % 2) * 270
+            cy = y + (k // 2) * 22
+            self.text(lab, 15, C["sub"], cx, cy)
+            self.text(val, 15, C["ink"], cx + 118, cy, bold=True)
+
+    def draw_legend(self, log):
+        """What the colors mean, shown while no run is on screen."""
+        s = self.screen
+        items = [(C["cur"], "cell whose domain is being revised"),
+                 (C["via"], "other cell of the arc"),
+                 (C["bad_bg"], "wipe-out (empty domain)")]
+        for k, (col, label) in enumerate(items):
+            r = pygame.Rect(log.x + 14, log.y + 36 + k * 22, 16, 16)
+            pygame.draw.rect(s, col, r, border_radius=3)
+            pygame.draw.rect(s, C["line"], r, 1, border_radius=3)
+            self.text(label, 15, C["ink"], r.right + 10, r.y - 1)
+        items = [(C["single"], "digit found by arc consistency"), (C["guess"], "digit guessed by the search")]
+        for k, (col, label) in enumerate(items):
+            r = pygame.Rect(log.x + 290, log.y + 36 + k * 22, 16, 16)
+            pygame.draw.rect(s, col, r, border_radius=3)
+            self.text(label, 15, C["ink"], r.right + 10, r.y - 1, maxw=log.right - r.right - 24)
+        self.text("Keys:  1-9 enter   Backspace clear   arrows move   Space play/pause", 14, C["sub"],
+                  log.x + 14, log.y + 124)
+        self.text("Enter step   S solve   N new puzzle   C candidates", 14, C["sub"], log.x + 14, log.y + 146)
+
+    # ---------- main loop ----------
+
     def run(self):
         running = True
         while running:

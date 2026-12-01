@@ -7,7 +7,7 @@ Sudoku solved as a Constraint Satisfaction Problem. Arc consistency (AC-3) does 
 ```
 pip install -r requirements.txt     # only pygame
 python main.py                      # GUI (same as python gui.py)
-python tests.py                     # 9 tests, no window needed
+python tests.py                     # 12 tests, no window needed
 python benchmark.py                 # timing table + sample runs with trees -> results/
 ```
 
@@ -33,9 +33,9 @@ Python 3.8 or newer. Nothing else is needed for the solver itself, pygame is onl
 | Mode 2: user inputs a board, agent solves it | GUI tab 2, type givens, Solve (AI) |
 | Backtracking validates the input | `core.validate`, GUI Validate button, also runs before every Solve |
 | Backtracking generates a solvable random puzzle | `generator.generate` |
-| Show arc consistency | Candidate sets per cell in the replay, solver log, Export run (trees) |
+| Show arc consistency | Candidate sets per cell in the replay, the AC-3 step log panel, Export steps |
 | CSP representation, arcs, initial domain reduction, revise, singleton assignment, repeat | See "How it works" |
-| Sample runs and arc consistency trees | `results/sample_*.txt` and `.dot`, GUI Export run |
+| Sample runs and arc consistency steps | `results/sample_*.txt`, GUI Export steps |
 | Easy / intermediate / hard comparison with times | `results/benchmark.md` |
 | Bonus: interactive board with per-number checking | Lock and play, Hint, Candidates (see below) |
 
@@ -45,7 +45,7 @@ Python 3.8 or newer. Nothing else is needed for the solver itself, pygame is onl
 
 **Mode 2 (Enter your own board).** Click a cell, type 1 to 9 (Backspace clears). Typed digits are givens. PDF sample loads the board from the assignment. Validate runs backtracking and reports one of: rule violation, no solution, solvable with several solutions, solvable with exactly one. Lock and play freezes the givens so you can play the board yourself.
 
-**Replay controls.** Solve (AI) starts the replay. Play/Pause, Step (one solver event), Reset (back to your board), Slower/Faster (1 event/s up to instant).
+**Replay controls.** Solve (AI) starts the replay. Play/Pause, Step (one solver event), Reset (back to your board), Slower/Faster (1 step/s up to instant). One step is one arc..
 
 **Reading the board during a replay**
 
@@ -59,11 +59,11 @@ Python 3.8 or newer. Nothing else is needed for the solver itself, pygame is onl
 | Green digit | Singleton found by arc consistency |
 | Purple digit | Value tried by the search (a guess) |
 
-The side panel shows the phase (arc consistency or search with depth), values pruned, guesses and backtracks so far against the totals, arcs revised, solver time and a progress bar. The log lists the last events in plain text.
+The side panel shows the phase (arc consistency or search with depth), values pruned, guesses and backtracks so far against the totals, arcs revised, solver time and a progress bar. The AC-3 steps panel lists the last arcs: which arc was revised, whether the domain changed, the new domain and how many arcs were added to the queue.
 
 **Bonus: playing the board yourself.** Every number you enter is checked twice. First against the rules (conflicting cells turn red and the message names the row, column or box). Then against solvability with backtracking, so a number that breaks nothing but makes the board unfinishable is reported too, and wrong entries are marked in orange when the puzzle has a single solution. Hint fills one correct cell. Candidates shows live pencil marks computed by arc consistency on your current board. Completing the board stops the timer.
 
-**Keys:** 1-9 enter, Backspace/Delete clear, arrows move, Space play/pause, Enter step, S solve, N new puzzle, C candidates, T theme. The circle at the top right also toggles light and dark.
+**Keys:** 1-9 enter, Backspace/Delete clear, arrows move, Space play/pause, Enter step, S solve, N new puzzle, C candidates.
 
 ## How it works
 
@@ -93,14 +93,19 @@ Arc consistency alone solves every easy board and some medium ones. It never sol
 - `validate`: direct rule check first (names the offending row, column or box), then backtracking asks for up to two solutions. Zero means unsolvable, one means unique, two means several.
 - `generate`: backtracking with random value order fills a complete grid. Cells are then blanked in random order and a cell only stays blank if the puzzle still has exactly one solution. Targets are 40 givens (easy), 32 (medium) and 22 (hard). Hard ends at 23 to 26 givens in practice because removal stops when no cell can go without creating a second solution.
 
-### Arc consistency trees
+### Arc consistency steps
 
-Every domain change is logged as an event. Two tree views are written by Export run and by `benchmark.py`:
+The lab asks for the steps of arc consistency (a log, not a tree). `core._ac3_traced` is plain AC-3 with a queue of arcs. It starts with all 1620 arcs, and for every arc it pops it records one numbered line:
 
-- **Arc consistency tree** (`ARC CONSISTENCY TREE` in the `.txt`): roots are the given cells. A node `#12 R1C3 loses 7 via R1C1` means arc (R1C3, R1C1) removed 7 from R1C3. It hangs under the event that made R1C1 a singleton, so each branch read top-down is the full cause chain. A `=> R1C3 = 4` tag marks nodes where the domain became a singleton.
-- **Cell tree** (`CELL TREE` and the `.dot` file): one node per cell, edge parent to child when the parent's arc finished the child's domain. About 30 to 50 nodes, readable on one page. Render with Graphviz: `dot -Tpng results/sample_medium.dot -o tree.png`.
+```
+  41. arc (R1C3, R1C1): D(R1C3) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R1C2,R1C3)
+  42. arc (R1C3, R1C2): D(R1C3) {1,2,3,4,5,6,8,9} -> {1,2,3,4,5,6,8}   arcs added: (R1C1,R1C3)
+  43. arc (R1C3, R1C4): no change, D(R1C3) = {1,2,3,4,5,6,8}
+```
 
-The `.txt` also has the search outline (guess, wipe-out, backtrack, indented by depth) for boards that needed it.
+When the domain changed, the arcs (Xk, Xi) for the other neighbours are added to the queue unless they are already waiting there. The same log is shown live in the GUI and saved by Export steps and by `benchmark.py` (`results/sample_*.txt`, section `ARC CONSISTENCY STEPS`). After the AC-3 phase the search phase is listed as guess / wipe-out / backtrack lines.
+
+Two extra views are still in `core.py` (not needed for the lab): `arc_tree_text` (cause tree of the removals) and `cell_tree_text` / `cell_tree_dot` (Graphviz).
 
 ## Speed notes
 
@@ -130,7 +135,7 @@ Read it honestly: on easy boards the naive solver is as fast as anything, becaus
 
 ## Report checklist (PDF section 3.1)
 
-- **Sample runs and arc consistency trees:** use `results/sample_easy.txt`, `sample_medium.txt`, `sample_hard.txt`, `sample_pdf_sample.txt`. Put the cell tree image (Graphviz) in the report and the full event tree in an appendix. GUI screenshots of the yellow/orange revision highlights go well next to it.
+- **Sample runs and arc consistency steps:** use `results/sample_easy.txt`, `sample_medium.txt`, `sample_hard.txt`, `sample_pdf_sample.txt`. Put the first lines of the step log in the report and the full log in an appendix. GUI screenshots of the yellow/orange revision highlights go well next to it.
 - **Easy / intermediate / hard comparison:** `results/benchmark.md`.
 - **Data structures:** 81-int list of 9-bit domains, precomputed `PEERS` (81 tuples of 20), `UNITS` (27 lists of 9), singleton work stack (list) and BFS deque in the traced path, popcount table, event list of tuples, per-cell `cause` list for the tree.
 - **Algorithms:** AC-3 (textbook and singleton-queue form), backtracking with MAC and MRV, forward-checking and naive backtracking as baselines, backtracking generator with uniqueness check.
@@ -140,7 +145,7 @@ Read it honestly: on easy boards the naive solver is as fast as anything, becaus
   - Generated puzzles have exactly one solution. Boards typed in Mode 2 may have several, and are accepted.
   - Difficulty is defined by number of givens and confirmed by the guesses column.
   - The board in the PDF, as read from the figure, is solvable but has more than one solution (the GUI reports this). If your copy differs in a digit, the validator will say so.
-- **Extra work:** both baselines, the textbook-vs-fast AC comparison, the live solvability check, hints, pencil marks, tree export to Graphviz, tests.
+- **Extra work:** both baselines, the textbook-vs-fast AC comparison, the live solvability check, hints, pencil marks, optional tree export to Graphviz, tests.
 
 ## Questions you may get in the discussion
 

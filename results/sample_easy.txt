@@ -12,13 +12,13 @@ PUZZLE
 9 . . | . . 8 | . 7 5
 
 STATS
-  arcs revised: 1620
+  arcs revised: 2285
   values pruned: 328
   singletons found: 41
   guesses: 0
   backtracks: 0
   solved by AC-3 alone: True
-  solver time (ms): 0.172
+  solver time (ms): 1.725
 
 SOLUTION
 8 7 2 | 5 9 3 | 1 4 6
@@ -33,432 +33,2337 @@ SOLUTION
 7 3 8 | 6 5 4 | 9 2 1
 9 6 4 | 2 1 8 | 3 7 5
 
-ARC CONSISTENCY TREE (AC-3 phase)
-roots = 40 given cells, nodes = 328 domain reductions
+ARC CONSISTENCY STEPS (AC-3)
+2285 arcs revised, 328 changed a domain, 1957 changed nothing
 
-R1C2 = 7  (given)
-|-- #1 R1C1 loses 7 via R1C2
-|-- #2 R1C5 loses 7 via R1C2
-|-- #3 R1C7 loses 7 via R1C2
-|-- #4 R1C9 loses 7 via R1C2
-|-- #5 R2C2 loses 7 via R1C2
-|-- #6 R3C2 loses 7 via R1C2
-|-- #7 R3C3 loses 7 via R1C2
-|-- #8 R5C2 loses 7 via R1C2
-|-- #9 R8C2 loses 7 via R1C2
-`-- #10 R9C2 loses 7 via R1C2
-R1C3 = 2  (given)
-|-- #11 R1C1 loses 2 via R1C3
-|-- #12 R1C5 loses 2 via R1C3
-|-- #13 R1C7 loses 2 via R1C3
-|-- #14 R1C9 loses 2 via R1C3
-|-- #15 R2C2 loses 2 via R1C3
-|-- #16 R3C2 loses 2 via R1C3
-|-- #17 R3C3 loses 2 via R1C3
-|-- #18 R4C3 loses 2 via R1C3
-|-- #19 R7C3 loses 2 via R1C3
-`-- #20 R9C3 loses 2 via R1C3
-R1C4 = 5  (given)
-|-- #21 R1C1 loses 5 via R1C4
-|-- #22 R1C5 loses 5 via R1C4
-|-- #23 R1C7 loses 5 via R1C4
-|-- #24 R1C9 loses 5 via R1C4
-|-- #25 R3C5 loses 5 via R1C4
-|-- #26 R6C4 loses 5 via R1C4
-|-- #27 R7C4 loses 5 via R1C4
-`-- #28 R9C4 loses 5 via R1C4
-R1C6 = 3  (given)
-|-- #29 R1C1 loses 3 via R1C6
-|-- #30 R1C5 loses 3 via R1C6
-|-- #31 R1C7 loses 3 via R1C6
-|-- #32 R1C9 loses 3 via R1C6
-|-- #33 R3C5 loses 3 via R1C6
-|-- #34 R4C6 loses 3 via R1C6
-|-- #35 R5C6 loses 3 via R1C6
-|-- #36 R6C6 loses 3 via R1C6
-`-- #37 R7C6 loses 3 via R1C6
-R1C8 = 4  (given)
-|-- #38 R1C1 loses 4 via R1C8
-|-- #39 R1C5 loses 4 via R1C8
-|-- #40 R1C7 loses 4 via R1C8
-|-- #41 R1C9 loses 4 via R1C8
-|-- #42 R2C8 loses 4 via R1C8
-|-- #43 R2C9 loses 4 via R1C8
-|-- #44 R3C9 loses 4 via R1C8
-|-- #45 R6C8 loses 4 via R1C8
-|-- #46 R7C8 loses 4 via R1C8
-`-- #47 R8C8 loses 4 via R1C8
-R2C1 = 3  (given)
-|-- #48 R2C2 loses 3 via R2C1
-|-- #49 R2C8 loses 3 via R2C1
-|-- #50 R2C9 loses 3 via R2C1
-|-- #51 R3C2 loses 3 via R2C1
-|-- #52 R3C3 loses 3 via R2C1
-|-- #53 R5C1 loses 3 via R2C1
-`-- #54 R8C1 loses 3 via R2C1
-R2C3 = 6  (given)
-|-- #55 R1C1 loses 6 via R2C3
-|-- #56 R2C2 loses 6 via R2C3
-|-- #57 R2C8 loses 6 via R2C3
-|-- #58 R2C9 loses 6 via R2C3
-|-- #59 R3C2 loses 6 via R2C3
-|-- #60 R3C3 loses 6 via R2C3
-|-- #61 R4C3 loses 6 via R2C3
-|-- #62 R7C3 loses 6 via R2C3
-`-- #63 R9C3 loses 6 via R2C3
-R2C4 = 8  (given)
-|-- #64 R1C5 loses 8 via R2C4
-|-- #65 R2C2 loses 8 via R2C4
-|-- #66 R2C8 loses 8 via R2C4
-|-- #67 R2C9 loses 8 via R2C4
-|-- #68 R3C5 loses 8 via R2C4
-|-- #69 R6C4 loses 8 via R2C4
-|-- #70 R7C4 loses 8 via R2C4
-`-- #71 R9C4 loses 8 via R2C4
-R2C5 = 2  (given)
-|-- #72 R2C8 loses 2 via R2C5
-|-- #73 R2C9 loses 2 via R2C5
-|-- #74 R3C5 loses 2 via R2C5
-|-- #75 R4C5 loses 2 via R2C5
-|-- #76 R5C5 loses 2 via R2C5
-|-- #77 R6C5 loses 2 via R2C5
-|-- #78 R8C5 loses 2 via R2C5
-`-- #79 R9C5 loses 2 via R2C5
-R2C6 = 1  (given)
-|-- #80 R1C5 loses 1 via R2C6
-|-- #81 R2C2 loses 1 via R2C6
-|-- #82 R2C8 loses 1 via R2C6
-|-- #83 R2C9 loses 1 via R2C6
-|-- #84 R3C5 loses 1 via R2C6
-|-- #85 R4C6 loses 1 via R2C6
-|-- #86 R5C6 loses 1 via R2C6
-|-- #87 R6C6 loses 1 via R2C6
-`-- #88 R7C6 loses 1 via R2C6
-R2C7 = 7  (given)
-|-- #89 R2C8 loses 7 via R2C7
-|-- #90 R2C9 loses 7 via R2C7
-|-- #91 R3C9 loses 7 via R2C7
-|-- #92 R6C7 loses 7 via R2C7
-|-- #93 R7C7 loses 7 via R2C7
-|-- #94 R8C7 loses 7 via R2C7
-`-- #95 R9C7 loses 7 via R2C7
-R3C1 = 1  (given)
-|-- #96 R1C1 loses 1 via R3C1
-|-- #97 R3C2 loses 1 via R3C1
-|-- #98 R3C3 loses 1 via R3C1
-|-- #99 R3C9 loses 1 via R3C1
-|-- #100 R5C1 loses 1 via R3C1
-`-- #101 R8C1 loses 1 via R3C1
-R3C4 = 4  (given)
-|-- #102 R3C2 loses 4 via R3C4
-|-- #103 R3C3 loses 4 via R3C4
-|-- #104 R3C5 loses 4 via R3C4
-|-- #105 R6C4 loses 4 via R3C4
-|-- #106 R7C4 loses 4 via R3C4
-`-- #107 R9C4 loses 4 via R3C4
-R3C6 = 6  (given)
-|-- #108 R1C5 loses 6 via R3C6  => R1C5 = 9
-|   |-- #293 R1C7 loses 9 via R1C5
-|   |-- #294 R1C9 loses 9 via R1C5  => R1C9 = 6
-|   |   |-- #319 R1C7 loses 6 via R1C9  => R1C7 = 1
-|   |   `-- #320 R4C9 loses 6 via R1C9  => R4C9 = 7
-|   |-- #295 R3C5 loses 9 via R1C5  => R3C5 = 7
-|   |-- #296 R4C5 loses 9 via R1C5
-|   |-- #297 R6C5 loses 9 via R1C5
-|   `-- #298 R8C5 loses 9 via R1C5
-|-- #109 R3C5 loses 6 via R3C6
-|-- #110 R3C9 loses 6 via R3C6
-|-- #111 R4C6 loses 6 via R3C6
-|-- #112 R5C6 loses 6 via R3C6
-|-- #113 R6C6 loses 6 via R3C6
-`-- #114 R7C6 loses 6 via R3C6
-R3C7 = 2  (given)
-|-- #115 R3C9 loses 2 via R3C7
-|-- #116 R6C7 loses 2 via R3C7
-|-- #117 R7C7 loses 2 via R3C7
-|-- #118 R8C7 loses 2 via R3C7
-`-- #119 R9C7 loses 2 via R3C7
-R3C8 = 8  (given)
-|-- #120 R1C7 loses 8 via R3C8
-|-- #121 R1C9 loses 8 via R3C8
-|-- #122 R3C2 loses 8 via R3C8
-|-- #123 R3C3 loses 8 via R3C8
-|-- #124 R3C9 loses 8 via R3C8
-|-- #125 R6C8 loses 8 via R3C8
-|-- #126 R7C8 loses 8 via R3C8
-`-- #127 R8C8 loses 8 via R3C8
-R4C1 = 2  (given)
-|-- #128 R4C6 loses 2 via R4C1
-|-- #129 R4C9 loses 2 via R4C1
-|-- #130 R5C1 loses 2 via R4C1
-|-- #131 R5C2 loses 2 via R4C1
-`-- #132 R8C1 loses 2 via R4C1
-R4C2 = 8  (given)
-|-- #133 R4C3 loses 8 via R4C2
-|-- #134 R4C5 loses 8 via R4C2
-|-- #135 R4C6 loses 8 via R4C2
-|-- #136 R4C9 loses 8 via R4C2
-|-- #137 R5C1 loses 8 via R4C2
-|-- #138 R5C2 loses 8 via R4C2
-|-- #139 R8C2 loses 8 via R4C2
-`-- #140 R9C2 loses 8 via R4C2
-R4C4 = 1  (given)
-|-- #141 R4C3 loses 1 via R4C4
-|-- #142 R4C5 loses 1 via R4C4
-|-- #143 R4C9 loses 1 via R4C4
-|-- #144 R5C5 loses 1 via R4C4
-|-- #145 R6C4 loses 1 via R4C4
-|-- #146 R6C5 loses 1 via R4C4
-|-- #147 R7C4 loses 1 via R4C4
-`-- #148 R9C4 loses 1 via R4C4
-R4C7 = 4  (given)
-|-- #149 R4C3 loses 4 via R4C7
-|-- #150 R4C5 loses 4 via R4C7
-|-- #151 R4C6 loses 4 via R4C7
-|-- #152 R4C9 loses 4 via R4C7
-|-- #153 R5C9 loses 4 via R4C7
-|-- #154 R6C7 loses 4 via R4C7
-|-- #155 R7C7 loses 4 via R4C7
-|-- #156 R8C7 loses 4 via R4C7
-`-- #157 R9C7 loses 4 via R4C7
-R4C8 = 3  (given)
-|-- #158 R4C3 loses 3 via R4C8
-|-- #159 R4C5 loses 3 via R4C8
-|-- #160 R4C9 loses 3 via R4C8
-|-- #161 R5C9 loses 3 via R4C8
-|-- #162 R6C7 loses 3 via R4C8
-|-- #163 R6C8 loses 3 via R4C8
-|-- #164 R7C8 loses 3 via R4C8
-`-- #165 R8C8 loses 3 via R4C8
-R5C3 = 3  (given)
-|-- #166 R5C2 loses 3 via R5C3
-|-- #167 R5C5 loses 3 via R5C3
-|-- #168 R7C3 loses 3 via R5C3
-`-- #169 R9C3 loses 3 via R5C3
-R5C4 = 7  (given)
-|-- #170 R4C5 loses 7 via R5C4
-|-- #171 R4C6 loses 7 via R5C4
-|-- #172 R5C1 loses 7 via R5C4
-|-- #173 R5C5 loses 7 via R5C4
-|-- #174 R5C6 loses 7 via R5C4
-|-- #175 R5C9 loses 7 via R5C4
-|-- #176 R6C4 loses 7 via R5C4
-|-- #177 R6C5 loses 7 via R5C4
-|-- #178 R6C6 loses 7 via R5C4
-|-- #179 R7C4 loses 7 via R5C4
-`-- #180 R9C4 loses 7 via R5C4
-R5C7 = 5  (given)
-|-- #181 R4C9 loses 5 via R5C7
-|-- #182 R5C1 loses 5 via R5C7
-|-- #183 R5C2 loses 5 via R5C7
-|-- #184 R5C5 loses 5 via R5C7
-|-- #185 R5C6 loses 5 via R5C7
-|-- #186 R5C9 loses 5 via R5C7
-|-- #187 R6C7 loses 5 via R5C7
-|-- #188 R6C8 loses 5 via R5C7
-|-- #189 R7C7 loses 5 via R5C7
-|-- #190 R8C7 loses 5 via R5C7
-`-- #191 R9C7 loses 5 via R5C7
-R5C8 = 9  (given)
-|-- #192 R2C8 loses 9 via R5C8  => R2C8 = 5
-|-- #193 R4C9 loses 9 via R5C8
-|-- #194 R5C1 loses 9 via R5C8
-|-- #195 R5C2 loses 9 via R5C8
-|-- #196 R5C5 loses 9 via R5C8
-|-- #197 R5C6 loses 9 via R5C8
-|-- #198 R5C9 loses 9 via R5C8
-|-- #199 R6C7 loses 9 via R5C8
-|-- #200 R6C8 loses 9 via R5C8
-|-- #201 R7C8 loses 9 via R5C8
-`-- #202 R8C8 loses 9 via R5C8
-R6C1 = 4  (given)
-|-- #203 R5C1 loses 4 via R6C1  => R5C1 = 6
-|   |-- #299 R5C2 loses 6 via R5C1  => R5C2 = 1
-|   |-- #300 R5C5 loses 6 via R5C1
-|   `-- #301 R5C9 loses 6 via R5C1  => R5C9 = 8
-|       |-- #321 R5C5 loses 8 via R5C9  => R5C5 = 4
-|       |-- #322 R6C7 loses 8 via R5C9
-|       `-- #323 R7C9 loses 8 via R5C9  => R7C9 = 4
-|-- #204 R5C2 loses 4 via R6C1
-|-- #205 R6C5 loses 4 via R6C1
-|-- #206 R6C6 loses 4 via R6C1
-`-- #207 R8C1 loses 4 via R6C1
-R6C2 = 5  (given)
-|-- #208 R2C2 loses 5 via R6C2
-|-- #209 R3C2 loses 5 via R6C2  => R3C2 = 9
-|   |-- #302 R2C2 loses 9 via R3C2  => R2C2 = 4
-|   |   `-- #324 R9C2 loses 4 via R2C2  => R9C2 = 6
-|   |-- #303 R3C3 loses 9 via R3C2  => R3C3 = 5
-|   `-- #304 R3C9 loses 9 via R3C2  => R3C9 = 3
-|-- #210 R4C3 loses 5 via R6C2
-|-- #211 R6C5 loses 5 via R6C2
-|-- #212 R6C6 loses 5 via R6C2
-|-- #213 R8C2 loses 5 via R6C2
-`-- #214 R9C2 loses 5 via R6C2
-R6C3 = 7  (given)
-|-- #215 R4C3 loses 7 via R6C3  => R4C3 = 9
-|   `-- #305 R4C6 loses 9 via R4C3  => R4C6 = 5
-|       `-- #325 R4C5 loses 5 via R4C6  => R4C5 = 6
-|           `-- #328 R6C5 loses 6 via R4C5  => R6C5 = 8
-|-- #216 R6C8 loses 7 via R6C3
-|-- #217 R7C3 loses 7 via R6C3
-`-- #218 R9C3 loses 7 via R6C3
-R6C9 = 2  (given)
-|-- #219 R5C9 loses 2 via R6C9
-|-- #220 R6C4 loses 2 via R6C9
-|-- #221 R6C6 loses 2 via R6C9
-|-- #222 R6C8 loses 2 via R6C9
-`-- #223 R7C9 loses 2 via R6C9
-R7C1 = 5  (given)
-|-- #224 R7C3 loses 5 via R7C1
-|-- #225 R7C6 loses 5 via R7C1
-|-- #226 R7C8 loses 5 via R7C1
-|-- #227 R7C9 loses 5 via R7C1
-|-- #228 R8C1 loses 5 via R7C1
-`-- #229 R9C3 loses 5 via R7C1
-R7C2 = 2  (given)
-|-- #230 R7C4 loses 2 via R7C2
-|-- #231 R7C6 loses 2 via R7C2
-|-- #232 R7C8 loses 2 via R7C2
-|-- #233 R8C2 loses 2 via R7C2
-`-- #234 R9C2 loses 2 via R7C2
-R7C5 = 3  (given)
-|-- #235 R6C5 loses 3 via R7C5
-|-- #236 R7C4 loses 3 via R7C5
-|-- #237 R7C7 loses 3 via R7C5
-|-- #238 R7C9 loses 3 via R7C5
-|-- #239 R8C5 loses 3 via R7C5
-|-- #240 R9C4 loses 3 via R7C5
-`-- #241 R9C5 loses 3 via R7C5
-R8C3 = 8  (given)
-|-- #242 R7C3 loses 8 via R8C3
-|-- #243 R8C1 loses 8 via R8C3
-|-- #244 R8C5 loses 8 via R8C3
-|-- #245 R8C7 loses 8 via R8C3
-`-- #246 R9C3 loses 8 via R8C3
-R8C4 = 6  (given)
-|-- #247 R6C4 loses 6 via R8C4
-|-- #248 R7C4 loses 6 via R8C4  => R7C4 = 9
-|   |-- #306 R6C4 loses 9 via R7C4  => R6C4 = 3
-|   |-- #307 R7C6 loses 9 via R7C4  => R7C6 = 7
-|   |-- #308 R7C7 loses 9 via R7C4
-|   `-- #309 R7C9 loses 9 via R7C4
-|-- #249 R8C1 loses 6 via R8C4
-|-- #250 R8C2 loses 6 via R8C4
-|-- #251 R8C5 loses 6 via R8C4
-|-- #252 R8C7 loses 6 via R8C4
-|-- #253 R8C8 loses 6 via R8C4
-|-- #254 R9C4 loses 6 via R8C4
-`-- #255 R9C5 loses 6 via R8C4
-R8C6 = 4  (given)
-|-- #256 R5C6 loses 4 via R8C6
-|-- #257 R7C6 loses 4 via R8C6
-|-- #258 R8C2 loses 4 via R8C6
-|-- #259 R8C5 loses 4 via R8C6
-`-- #260 R9C5 loses 4 via R8C6
-R8C9 = 1  (given)
-|-- #261 R1C9 loses 1 via R8C9
-|-- #262 R5C9 loses 1 via R8C9
-|-- #263 R7C7 loses 1 via R8C9
-|-- #264 R7C8 loses 1 via R8C9
-|-- #265 R7C9 loses 1 via R8C9
-|-- #266 R8C2 loses 1 via R8C9
-|-- #267 R8C5 loses 1 via R8C9
-|-- #268 R8C7 loses 1 via R8C9
-|-- #269 R8C8 loses 1 via R8C9
-`-- #270 R9C7 loses 1 via R8C9
-R9C1 = 9  (given)
-|-- #271 R1C1 loses 9 via R9C1  => R1C1 = 8
-|-- #272 R7C3 loses 9 via R9C1
-|-- #273 R8C1 loses 9 via R9C1  => R8C1 = 7
-|   `-- #310 R8C5 loses 7 via R8C1  => R8C5 = 5
-|-- #274 R8C2 loses 9 via R9C1  => R8C2 = 3
-|   |-- #311 R8C7 loses 3 via R8C2  => R8C7 = 9
-|   `-- #312 R9C2 loses 3 via R8C2
-|-- #275 R9C2 loses 9 via R9C1
-|-- #276 R9C3 loses 9 via R9C1
-|-- #277 R9C4 loses 9 via R9C1  => R9C4 = 2
-|-- #278 R9C5 loses 9 via R9C1
-`-- #279 R9C7 loses 9 via R9C1
-R9C6 = 8  (given)
-|-- #280 R5C6 loses 8 via R9C6  => R5C6 = 2
-|-- #281 R6C6 loses 8 via R9C6  => R6C6 = 9
-|-- #282 R7C6 loses 8 via R9C6
-|-- #283 R9C5 loses 8 via R9C6
-`-- #284 R9C7 loses 8 via R9C6
-R9C8 = 7  (given)
-|-- #285 R7C8 loses 7 via R9C8  => R7C8 = 6
-|   |-- #313 R6C8 loses 6 via R7C8  => R6C8 = 1
-|   |   `-- #326 R6C7 loses 1 via R6C8  => R6C7 = 6
-|   |-- #314 R7C7 loses 6 via R7C8  => R7C7 = 8
-|   |-- #315 R7C9 loses 6 via R7C8
-|   `-- #316 R9C7 loses 6 via R7C8  => R9C7 = 3
-|-- #286 R7C9 loses 7 via R9C8
-|-- #287 R8C8 loses 7 via R9C8
-`-- #288 R9C5 loses 7 via R9C8
-R9C9 = 5  (given)
-|-- #289 R2C9 loses 5 via R9C9  => R2C9 = 9
-|-- #290 R3C9 loses 5 via R9C9
-|-- #291 R8C8 loses 5 via R9C9  => R8C8 = 2
-`-- #292 R9C5 loses 5 via R9C9  => R9C5 = 1
-    |-- #317 R9C2 loses 1 via R9C5
-    `-- #318 R9C3 loses 1 via R9C5  => R9C3 = 4
-        `-- #327 R7C3 loses 4 via R9C3  => R7C3 = 1
+givens: R1C2=7, R1C3=2, R1C4=5, R1C6=3, R1C8=4, R2C1=3, R2C3=6, R2C4=8, R2C5=2, R2C6=1, R2C7=7, R3C1=1, R3C4=4, R3C6=6, R3C7=2, R3C8=8, R4C1=2, R4C2=8, R4C4=1, R4C7=4, R4C8=3, R5C3=3, R5C4=7, R5C7=5, R5C8=9, R6C1=4, R6C2=5, R6C3=7, R6C9=2, R7C1=5, R7C2=2, R7C5=3, R8C3=8, R8C4=6, R8C6=4, R8C9=1, R9C1=9, R9C6=8, R9C8=7, R9C9=5
 
-CELL TREE (compact view: the parent's arc finished the child's domain)
-41 cells solved by arc consistency
-
-R3C6 = 6  (given)
-`-- R1C5 = 9
-    |-- R1C9 = 6
-    |   |-- R1C7 = 1
-    |   `-- R4C9 = 7
-    `-- R3C5 = 7
-R5C8 = 9  (given)
-`-- R2C8 = 5
-R6C1 = 4  (given)
-`-- R5C1 = 6
-    |-- R5C2 = 1
-    `-- R5C9 = 8
-        |-- R5C5 = 4
-        `-- R7C9 = 4
-R6C2 = 5  (given)
-`-- R3C2 = 9
-    |-- R2C2 = 4
-    |   `-- R9C2 = 6
-    |-- R3C3 = 5
-    `-- R3C9 = 3
-R6C3 = 7  (given)
-`-- R4C3 = 9
-    `-- R4C6 = 5
-        `-- R4C5 = 6
-            `-- R6C5 = 8
-R8C4 = 6  (given)
-`-- R7C4 = 9
-    |-- R6C4 = 3
-    `-- R7C6 = 7
-R9C1 = 9  (given)
-|-- R1C1 = 8
-|-- R8C1 = 7
-|   `-- R8C5 = 5
-|-- R8C2 = 3
-|   `-- R8C7 = 9
-`-- R9C4 = 2
-R9C6 = 8  (given)
-|-- R5C6 = 2
-`-- R6C6 = 9
-R9C8 = 7  (given)
-`-- R7C8 = 6
-    |-- R6C8 = 1
-    |   `-- R6C7 = 6
-    |-- R7C7 = 8
-    `-- R9C7 = 3
-R9C9 = 5  (given)
-|-- R2C9 = 9
-|-- R8C8 = 2
-`-- R9C5 = 1
-    `-- R9C3 = 4
-        `-- R7C3 = 1
+    1. arc (R1C1, R1C2): D(R1C1) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: none
+    2. arc (R1C1, R1C3): D(R1C1) {1,2,3,4,5,6,8,9} -> {1,3,4,5,6,8,9}   arcs added: none
+    3. arc (R1C1, R1C4): D(R1C1) {1,3,4,5,6,8,9} -> {1,3,4,6,8,9}   arcs added: none
+    4. arc (R1C1, R1C5): no change, D(R1C1) = {1,3,4,6,8,9}
+    5. arc (R1C1, R1C6): D(R1C1) {1,3,4,6,8,9} -> {1,4,6,8,9}   arcs added: none
+    6. arc (R1C1, R1C7): no change, D(R1C1) = {1,4,6,8,9}
+    7. arc (R1C1, R1C8): D(R1C1) {1,4,6,8,9} -> {1,6,8,9}   arcs added: none
+    8. arc (R1C1, R1C9): no change, D(R1C1) = {1,6,8,9}
+    9. arc (R1C1, R2C1): no change, D(R1C1) = {1,6,8,9}
+   10. arc (R1C1, R2C2): no change, D(R1C1) = {1,6,8,9}
+   11. arc (R1C1, R2C3): D(R1C1) {1,6,8,9} -> {1,8,9}   arcs added: none
+   12. arc (R1C1, R3C1): D(R1C1) {1,8,9} -> {8,9}   arcs added: none
+   13. arc (R1C1, R3C2): no change, D(R1C1) = {8,9}
+   14. arc (R1C1, R3C3): no change, D(R1C1) = {8,9}
+   15. arc (R1C1, R4C1): no change, D(R1C1) = {8,9}
+   16. arc (R1C1, R5C1): no change, D(R1C1) = {8,9}
+   17. arc (R1C1, R6C1): no change, D(R1C1) = {8,9}
+   18. arc (R1C1, R7C1): no change, D(R1C1) = {8,9}
+   19. arc (R1C1, R8C1): no change, D(R1C1) = {8,9}
+   20. arc (R1C1, R9C1): D(R1C1) {8,9} -> {8}   arcs added: none
+       R1C1 -> 8  (only one value left)
+   21. arc (R1C2, R1C1): no change, D(R1C2) = {7}
+   22. arc (R1C2, R1C3): no change, D(R1C2) = {7}
+   23. arc (R1C2, R1C4): no change, D(R1C2) = {7}
+   24. arc (R1C2, R1C5): no change, D(R1C2) = {7}
+   25. arc (R1C2, R1C6): no change, D(R1C2) = {7}
+   26. arc (R1C2, R1C7): no change, D(R1C2) = {7}
+   27. arc (R1C2, R1C8): no change, D(R1C2) = {7}
+   28. arc (R1C2, R1C9): no change, D(R1C2) = {7}
+   29. arc (R1C2, R2C1): no change, D(R1C2) = {7}
+   30. arc (R1C2, R2C2): no change, D(R1C2) = {7}
+   31. arc (R1C2, R2C3): no change, D(R1C2) = {7}
+   32. arc (R1C2, R3C1): no change, D(R1C2) = {7}
+   33. arc (R1C2, R3C2): no change, D(R1C2) = {7}
+   34. arc (R1C2, R3C3): no change, D(R1C2) = {7}
+   35. arc (R1C2, R4C2): no change, D(R1C2) = {7}
+   36. arc (R1C2, R5C2): no change, D(R1C2) = {7}
+   37. arc (R1C2, R6C2): no change, D(R1C2) = {7}
+   38. arc (R1C2, R7C2): no change, D(R1C2) = {7}
+   39. arc (R1C2, R8C2): no change, D(R1C2) = {7}
+   40. arc (R1C2, R9C2): no change, D(R1C2) = {7}
+   41. arc (R1C3, R1C1): no change, D(R1C3) = {2}
+   42. arc (R1C3, R1C2): no change, D(R1C3) = {2}
+   43. arc (R1C3, R1C4): no change, D(R1C3) = {2}
+   44. arc (R1C3, R1C5): no change, D(R1C3) = {2}
+   45. arc (R1C3, R1C6): no change, D(R1C3) = {2}
+   46. arc (R1C3, R1C7): no change, D(R1C3) = {2}
+   47. arc (R1C3, R1C8): no change, D(R1C3) = {2}
+   48. arc (R1C3, R1C9): no change, D(R1C3) = {2}
+   49. arc (R1C3, R2C1): no change, D(R1C3) = {2}
+   50. arc (R1C3, R2C2): no change, D(R1C3) = {2}
+   51. arc (R1C3, R2C3): no change, D(R1C3) = {2}
+   52. arc (R1C3, R3C1): no change, D(R1C3) = {2}
+   53. arc (R1C3, R3C2): no change, D(R1C3) = {2}
+   54. arc (R1C3, R3C3): no change, D(R1C3) = {2}
+   55. arc (R1C3, R4C3): no change, D(R1C3) = {2}
+   56. arc (R1C3, R5C3): no change, D(R1C3) = {2}
+   57. arc (R1C3, R6C3): no change, D(R1C3) = {2}
+   58. arc (R1C3, R7C3): no change, D(R1C3) = {2}
+   59. arc (R1C3, R8C3): no change, D(R1C3) = {2}
+   60. arc (R1C3, R9C3): no change, D(R1C3) = {2}
+   61. arc (R1C4, R1C1): no change, D(R1C4) = {5}
+   62. arc (R1C4, R1C2): no change, D(R1C4) = {5}
+   63. arc (R1C4, R1C3): no change, D(R1C4) = {5}
+   64. arc (R1C4, R1C5): no change, D(R1C4) = {5}
+   65. arc (R1C4, R1C6): no change, D(R1C4) = {5}
+   66. arc (R1C4, R1C7): no change, D(R1C4) = {5}
+   67. arc (R1C4, R1C8): no change, D(R1C4) = {5}
+   68. arc (R1C4, R1C9): no change, D(R1C4) = {5}
+   69. arc (R1C4, R2C4): no change, D(R1C4) = {5}
+   70. arc (R1C4, R2C5): no change, D(R1C4) = {5}
+   71. arc (R1C4, R2C6): no change, D(R1C4) = {5}
+   72. arc (R1C4, R3C4): no change, D(R1C4) = {5}
+   73. arc (R1C4, R3C5): no change, D(R1C4) = {5}
+   74. arc (R1C4, R3C6): no change, D(R1C4) = {5}
+   75. arc (R1C4, R4C4): no change, D(R1C4) = {5}
+   76. arc (R1C4, R5C4): no change, D(R1C4) = {5}
+   77. arc (R1C4, R6C4): no change, D(R1C4) = {5}
+   78. arc (R1C4, R7C4): no change, D(R1C4) = {5}
+   79. arc (R1C4, R8C4): no change, D(R1C4) = {5}
+   80. arc (R1C4, R9C4): no change, D(R1C4) = {5}
+   81. arc (R1C5, R1C1): D(R1C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R1C5) (R1C3,R1C5) (R1C4,R1C5)
+   82. arc (R1C5, R1C2): D(R1C5) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R1C5)
+   83. arc (R1C5, R1C3): D(R1C5) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+   84. arc (R1C5, R1C4): D(R1C5) {1,3,4,5,6,9} -> {1,3,4,6,9}   arcs added: none
+   85. arc (R1C5, R1C6): D(R1C5) {1,3,4,6,9} -> {1,4,6,9}   arcs added: none
+   86. arc (R1C5, R1C7): no change, D(R1C5) = {1,4,6,9}
+   87. arc (R1C5, R1C8): D(R1C5) {1,4,6,9} -> {1,6,9}   arcs added: none
+   88. arc (R1C5, R1C9): no change, D(R1C5) = {1,6,9}
+   89. arc (R1C5, R2C4): no change, D(R1C5) = {1,6,9}
+   90. arc (R1C5, R2C5): no change, D(R1C5) = {1,6,9}
+   91. arc (R1C5, R2C6): D(R1C5) {1,6,9} -> {6,9}   arcs added: none
+   92. arc (R1C5, R3C4): no change, D(R1C5) = {6,9}
+   93. arc (R1C5, R3C5): no change, D(R1C5) = {6,9}
+   94. arc (R1C5, R3C6): D(R1C5) {6,9} -> {9}   arcs added: none
+       R1C5 -> 9  (only one value left)
+   95. arc (R1C5, R4C5): no change, D(R1C5) = {9}
+   96. arc (R1C5, R5C5): no change, D(R1C5) = {9}
+   97. arc (R1C5, R6C5): no change, D(R1C5) = {9}
+   98. arc (R1C5, R7C5): no change, D(R1C5) = {9}
+   99. arc (R1C5, R8C5): no change, D(R1C5) = {9}
+  100. arc (R1C5, R9C5): no change, D(R1C5) = {9}
+  101. arc (R1C6, R1C1): no change, D(R1C6) = {3}
+  102. arc (R1C6, R1C2): no change, D(R1C6) = {3}
+  103. arc (R1C6, R1C3): no change, D(R1C6) = {3}
+  104. arc (R1C6, R1C4): no change, D(R1C6) = {3}
+  105. arc (R1C6, R1C5): no change, D(R1C6) = {3}
+  106. arc (R1C6, R1C7): no change, D(R1C6) = {3}
+  107. arc (R1C6, R1C8): no change, D(R1C6) = {3}
+  108. arc (R1C6, R1C9): no change, D(R1C6) = {3}
+  109. arc (R1C6, R2C4): no change, D(R1C6) = {3}
+  110. arc (R1C6, R2C5): no change, D(R1C6) = {3}
+  111. arc (R1C6, R2C6): no change, D(R1C6) = {3}
+  112. arc (R1C6, R3C4): no change, D(R1C6) = {3}
+  113. arc (R1C6, R3C5): no change, D(R1C6) = {3}
+  114. arc (R1C6, R3C6): no change, D(R1C6) = {3}
+  115. arc (R1C6, R4C6): no change, D(R1C6) = {3}
+  116. arc (R1C6, R5C6): no change, D(R1C6) = {3}
+  117. arc (R1C6, R6C6): no change, D(R1C6) = {3}
+  118. arc (R1C6, R7C6): no change, D(R1C6) = {3}
+  119. arc (R1C6, R8C6): no change, D(R1C6) = {3}
+  120. arc (R1C6, R9C6): no change, D(R1C6) = {3}
+  121. arc (R1C7, R1C1): D(R1C7) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R1C7) (R1C3,R1C7) (R1C4,R1C7) (R1C5,R1C7) (R1C6,R1C7)
+  122. arc (R1C7, R1C2): D(R1C7) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R1C7)
+  123. arc (R1C7, R1C3): D(R1C7) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+  124. arc (R1C7, R1C4): D(R1C7) {1,3,4,5,6,9} -> {1,3,4,6,9}   arcs added: none
+  125. arc (R1C7, R1C5): D(R1C7) {1,3,4,6,9} -> {1,3,4,6}   arcs added: none
+  126. arc (R1C7, R1C6): D(R1C7) {1,3,4,6} -> {1,4,6}   arcs added: none
+  127. arc (R1C7, R1C8): D(R1C7) {1,4,6} -> {1,6}   arcs added: none
+  128. arc (R1C7, R1C9): no change, D(R1C7) = {1,6}
+  129. arc (R1C7, R2C7): no change, D(R1C7) = {1,6}
+  130. arc (R1C7, R2C8): no change, D(R1C7) = {1,6}
+  131. arc (R1C7, R2C9): no change, D(R1C7) = {1,6}
+  132. arc (R1C7, R3C7): no change, D(R1C7) = {1,6}
+  133. arc (R1C7, R3C8): no change, D(R1C7) = {1,6}
+  134. arc (R1C7, R3C9): no change, D(R1C7) = {1,6}
+  135. arc (R1C7, R4C7): no change, D(R1C7) = {1,6}
+  136. arc (R1C7, R5C7): no change, D(R1C7) = {1,6}
+  137. arc (R1C7, R6C7): no change, D(R1C7) = {1,6}
+  138. arc (R1C7, R7C7): no change, D(R1C7) = {1,6}
+  139. arc (R1C7, R8C7): no change, D(R1C7) = {1,6}
+  140. arc (R1C7, R9C7): no change, D(R1C7) = {1,6}
+  141. arc (R1C8, R1C1): no change, D(R1C8) = {4}
+  142. arc (R1C8, R1C2): no change, D(R1C8) = {4}
+  143. arc (R1C8, R1C3): no change, D(R1C8) = {4}
+  144. arc (R1C8, R1C4): no change, D(R1C8) = {4}
+  145. arc (R1C8, R1C5): no change, D(R1C8) = {4}
+  146. arc (R1C8, R1C6): no change, D(R1C8) = {4}
+  147. arc (R1C8, R1C7): no change, D(R1C8) = {4}
+  148. arc (R1C8, R1C9): no change, D(R1C8) = {4}
+  149. arc (R1C8, R2C7): no change, D(R1C8) = {4}
+  150. arc (R1C8, R2C8): no change, D(R1C8) = {4}
+  151. arc (R1C8, R2C9): no change, D(R1C8) = {4}
+  152. arc (R1C8, R3C7): no change, D(R1C8) = {4}
+  153. arc (R1C8, R3C8): no change, D(R1C8) = {4}
+  154. arc (R1C8, R3C9): no change, D(R1C8) = {4}
+  155. arc (R1C8, R4C8): no change, D(R1C8) = {4}
+  156. arc (R1C8, R5C8): no change, D(R1C8) = {4}
+  157. arc (R1C8, R6C8): no change, D(R1C8) = {4}
+  158. arc (R1C8, R7C8): no change, D(R1C8) = {4}
+  159. arc (R1C8, R8C8): no change, D(R1C8) = {4}
+  160. arc (R1C8, R9C8): no change, D(R1C8) = {4}
+  161. arc (R1C9, R1C1): D(R1C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R1C9) (R1C3,R1C9) (R1C4,R1C9) (R1C5,R1C9) (R1C6,R1C9) (R1C7,R1C9) (R1C8,R1C9)
+  162. arc (R1C9, R1C2): D(R1C9) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R1C9)
+  163. arc (R1C9, R1C3): D(R1C9) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+  164. arc (R1C9, R1C4): D(R1C9) {1,3,4,5,6,9} -> {1,3,4,6,9}   arcs added: none
+  165. arc (R1C9, R1C5): D(R1C9) {1,3,4,6,9} -> {1,3,4,6}   arcs added: none
+  166. arc (R1C9, R1C6): D(R1C9) {1,3,4,6} -> {1,4,6}   arcs added: none
+  167. arc (R1C9, R1C7): no change, D(R1C9) = {1,4,6}
+  168. arc (R1C9, R1C8): D(R1C9) {1,4,6} -> {1,6}   arcs added: none
+  169. arc (R1C9, R2C7): no change, D(R1C9) = {1,6}
+  170. arc (R1C9, R2C8): no change, D(R1C9) = {1,6}
+  171. arc (R1C9, R2C9): no change, D(R1C9) = {1,6}
+  172. arc (R1C9, R3C7): no change, D(R1C9) = {1,6}
+  173. arc (R1C9, R3C8): no change, D(R1C9) = {1,6}
+  174. arc (R1C9, R3C9): no change, D(R1C9) = {1,6}
+  175. arc (R1C9, R4C9): no change, D(R1C9) = {1,6}
+  176. arc (R1C9, R5C9): no change, D(R1C9) = {1,6}
+  177. arc (R1C9, R6C9): no change, D(R1C9) = {1,6}
+  178. arc (R1C9, R7C9): no change, D(R1C9) = {1,6}
+  179. arc (R1C9, R8C9): D(R1C9) {1,6} -> {6}   arcs added: none
+       R1C9 -> 6  (only one value left)
+  180. arc (R1C9, R9C9): no change, D(R1C9) = {6}
+  181. arc (R2C1, R1C1): no change, D(R2C1) = {3}
+  182. arc (R2C1, R1C2): no change, D(R2C1) = {3}
+  183. arc (R2C1, R1C3): no change, D(R2C1) = {3}
+  184. arc (R2C1, R2C2): no change, D(R2C1) = {3}
+  185. arc (R2C1, R2C3): no change, D(R2C1) = {3}
+  186. arc (R2C1, R2C4): no change, D(R2C1) = {3}
+  187. arc (R2C1, R2C5): no change, D(R2C1) = {3}
+  188. arc (R2C1, R2C6): no change, D(R2C1) = {3}
+  189. arc (R2C1, R2C7): no change, D(R2C1) = {3}
+  190. arc (R2C1, R2C8): no change, D(R2C1) = {3}
+  191. arc (R2C1, R2C9): no change, D(R2C1) = {3}
+  192. arc (R2C1, R3C1): no change, D(R2C1) = {3}
+  193. arc (R2C1, R3C2): no change, D(R2C1) = {3}
+  194. arc (R2C1, R3C3): no change, D(R2C1) = {3}
+  195. arc (R2C1, R4C1): no change, D(R2C1) = {3}
+  196. arc (R2C1, R5C1): no change, D(R2C1) = {3}
+  197. arc (R2C1, R6C1): no change, D(R2C1) = {3}
+  198. arc (R2C1, R7C1): no change, D(R2C1) = {3}
+  199. arc (R2C1, R8C1): no change, D(R2C1) = {3}
+  200. arc (R2C1, R9C1): no change, D(R2C1) = {3}
+  201. arc (R2C2, R1C1): D(R2C2) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R2C2) (R1C3,R2C2) (R2C1,R2C2)
+  202. arc (R2C2, R1C2): D(R2C2) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R2C2)
+  203. arc (R2C2, R1C3): D(R2C2) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+  204. arc (R2C2, R2C1): D(R2C2) {1,3,4,5,6,9} -> {1,4,5,6,9}   arcs added: none
+  205. arc (R2C2, R2C3): D(R2C2) {1,4,5,6,9} -> {1,4,5,9}   arcs added: none
+  206. arc (R2C2, R2C4): no change, D(R2C2) = {1,4,5,9}
+  207. arc (R2C2, R2C5): no change, D(R2C2) = {1,4,5,9}
+  208. arc (R2C2, R2C6): D(R2C2) {1,4,5,9} -> {4,5,9}   arcs added: none
+  209. arc (R2C2, R2C7): no change, D(R2C2) = {4,5,9}
+  210. arc (R2C2, R2C8): no change, D(R2C2) = {4,5,9}
+  211. arc (R2C2, R2C9): no change, D(R2C2) = {4,5,9}
+  212. arc (R2C2, R3C1): no change, D(R2C2) = {4,5,9}
+  213. arc (R2C2, R3C2): no change, D(R2C2) = {4,5,9}
+  214. arc (R2C2, R3C3): no change, D(R2C2) = {4,5,9}
+  215. arc (R2C2, R4C2): no change, D(R2C2) = {4,5,9}
+  216. arc (R2C2, R5C2): no change, D(R2C2) = {4,5,9}
+  217. arc (R2C2, R6C2): D(R2C2) {4,5,9} -> {4,9}   arcs added: none
+  218. arc (R2C2, R7C2): no change, D(R2C2) = {4,9}
+  219. arc (R2C2, R8C2): no change, D(R2C2) = {4,9}
+  220. arc (R2C2, R9C2): no change, D(R2C2) = {4,9}
+  221. arc (R2C3, R1C1): no change, D(R2C3) = {6}
+  222. arc (R2C3, R1C2): no change, D(R2C3) = {6}
+  223. arc (R2C3, R1C3): no change, D(R2C3) = {6}
+  224. arc (R2C3, R2C1): no change, D(R2C3) = {6}
+  225. arc (R2C3, R2C2): no change, D(R2C3) = {6}
+  226. arc (R2C3, R2C4): no change, D(R2C3) = {6}
+  227. arc (R2C3, R2C5): no change, D(R2C3) = {6}
+  228. arc (R2C3, R2C6): no change, D(R2C3) = {6}
+  229. arc (R2C3, R2C7): no change, D(R2C3) = {6}
+  230. arc (R2C3, R2C8): no change, D(R2C3) = {6}
+  231. arc (R2C3, R2C9): no change, D(R2C3) = {6}
+  232. arc (R2C3, R3C1): no change, D(R2C3) = {6}
+  233. arc (R2C3, R3C2): no change, D(R2C3) = {6}
+  234. arc (R2C3, R3C3): no change, D(R2C3) = {6}
+  235. arc (R2C3, R4C3): no change, D(R2C3) = {6}
+  236. arc (R2C3, R5C3): no change, D(R2C3) = {6}
+  237. arc (R2C3, R6C3): no change, D(R2C3) = {6}
+  238. arc (R2C3, R7C3): no change, D(R2C3) = {6}
+  239. arc (R2C3, R8C3): no change, D(R2C3) = {6}
+  240. arc (R2C3, R9C3): no change, D(R2C3) = {6}
+  241. arc (R2C4, R1C4): no change, D(R2C4) = {8}
+  242. arc (R2C4, R1C5): no change, D(R2C4) = {8}
+  243. arc (R2C4, R1C6): no change, D(R2C4) = {8}
+  244. arc (R2C4, R2C1): no change, D(R2C4) = {8}
+  245. arc (R2C4, R2C2): no change, D(R2C4) = {8}
+  246. arc (R2C4, R2C3): no change, D(R2C4) = {8}
+  247. arc (R2C4, R2C5): no change, D(R2C4) = {8}
+  248. arc (R2C4, R2C6): no change, D(R2C4) = {8}
+  249. arc (R2C4, R2C7): no change, D(R2C4) = {8}
+  250. arc (R2C4, R2C8): no change, D(R2C4) = {8}
+  251. arc (R2C4, R2C9): no change, D(R2C4) = {8}
+  252. arc (R2C4, R3C4): no change, D(R2C4) = {8}
+  253. arc (R2C4, R3C5): no change, D(R2C4) = {8}
+  254. arc (R2C4, R3C6): no change, D(R2C4) = {8}
+  255. arc (R2C4, R4C4): no change, D(R2C4) = {8}
+  256. arc (R2C4, R5C4): no change, D(R2C4) = {8}
+  257. arc (R2C4, R6C4): no change, D(R2C4) = {8}
+  258. arc (R2C4, R7C4): no change, D(R2C4) = {8}
+  259. arc (R2C4, R8C4): no change, D(R2C4) = {8}
+  260. arc (R2C4, R9C4): no change, D(R2C4) = {8}
+  261. arc (R2C5, R1C4): no change, D(R2C5) = {2}
+  262. arc (R2C5, R1C5): no change, D(R2C5) = {2}
+  263. arc (R2C5, R1C6): no change, D(R2C5) = {2}
+  264. arc (R2C5, R2C1): no change, D(R2C5) = {2}
+  265. arc (R2C5, R2C2): no change, D(R2C5) = {2}
+  266. arc (R2C5, R2C3): no change, D(R2C5) = {2}
+  267. arc (R2C5, R2C4): no change, D(R2C5) = {2}
+  268. arc (R2C5, R2C6): no change, D(R2C5) = {2}
+  269. arc (R2C5, R2C7): no change, D(R2C5) = {2}
+  270. arc (R2C5, R2C8): no change, D(R2C5) = {2}
+  271. arc (R2C5, R2C9): no change, D(R2C5) = {2}
+  272. arc (R2C5, R3C4): no change, D(R2C5) = {2}
+  273. arc (R2C5, R3C5): no change, D(R2C5) = {2}
+  274. arc (R2C5, R3C6): no change, D(R2C5) = {2}
+  275. arc (R2C5, R4C5): no change, D(R2C5) = {2}
+  276. arc (R2C5, R5C5): no change, D(R2C5) = {2}
+  277. arc (R2C5, R6C5): no change, D(R2C5) = {2}
+  278. arc (R2C5, R7C5): no change, D(R2C5) = {2}
+  279. arc (R2C5, R8C5): no change, D(R2C5) = {2}
+  280. arc (R2C5, R9C5): no change, D(R2C5) = {2}
+  281. arc (R2C6, R1C4): no change, D(R2C6) = {1}
+  282. arc (R2C6, R1C5): no change, D(R2C6) = {1}
+  283. arc (R2C6, R1C6): no change, D(R2C6) = {1}
+  284. arc (R2C6, R2C1): no change, D(R2C6) = {1}
+  285. arc (R2C6, R2C2): no change, D(R2C6) = {1}
+  286. arc (R2C6, R2C3): no change, D(R2C6) = {1}
+  287. arc (R2C6, R2C4): no change, D(R2C6) = {1}
+  288. arc (R2C6, R2C5): no change, D(R2C6) = {1}
+  289. arc (R2C6, R2C7): no change, D(R2C6) = {1}
+  290. arc (R2C6, R2C8): no change, D(R2C6) = {1}
+  291. arc (R2C6, R2C9): no change, D(R2C6) = {1}
+  292. arc (R2C6, R3C4): no change, D(R2C6) = {1}
+  293. arc (R2C6, R3C5): no change, D(R2C6) = {1}
+  294. arc (R2C6, R3C6): no change, D(R2C6) = {1}
+  295. arc (R2C6, R4C6): no change, D(R2C6) = {1}
+  296. arc (R2C6, R5C6): no change, D(R2C6) = {1}
+  297. arc (R2C6, R6C6): no change, D(R2C6) = {1}
+  298. arc (R2C6, R7C6): no change, D(R2C6) = {1}
+  299. arc (R2C6, R8C6): no change, D(R2C6) = {1}
+  300. arc (R2C6, R9C6): no change, D(R2C6) = {1}
+  301. arc (R2C7, R1C7): no change, D(R2C7) = {7}
+  302. arc (R2C7, R1C8): no change, D(R2C7) = {7}
+  303. arc (R2C7, R1C9): no change, D(R2C7) = {7}
+  304. arc (R2C7, R2C1): no change, D(R2C7) = {7}
+  305. arc (R2C7, R2C2): no change, D(R2C7) = {7}
+  306. arc (R2C7, R2C3): no change, D(R2C7) = {7}
+  307. arc (R2C7, R2C4): no change, D(R2C7) = {7}
+  308. arc (R2C7, R2C5): no change, D(R2C7) = {7}
+  309. arc (R2C7, R2C6): no change, D(R2C7) = {7}
+  310. arc (R2C7, R2C8): no change, D(R2C7) = {7}
+  311. arc (R2C7, R2C9): no change, D(R2C7) = {7}
+  312. arc (R2C7, R3C7): no change, D(R2C7) = {7}
+  313. arc (R2C7, R3C8): no change, D(R2C7) = {7}
+  314. arc (R2C7, R3C9): no change, D(R2C7) = {7}
+  315. arc (R2C7, R4C7): no change, D(R2C7) = {7}
+  316. arc (R2C7, R5C7): no change, D(R2C7) = {7}
+  317. arc (R2C7, R6C7): no change, D(R2C7) = {7}
+  318. arc (R2C7, R7C7): no change, D(R2C7) = {7}
+  319. arc (R2C7, R8C7): no change, D(R2C7) = {7}
+  320. arc (R2C7, R9C7): no change, D(R2C7) = {7}
+  321. arc (R2C8, R1C7): no change, D(R2C8) = {1,2,3,4,5,6,7,8,9}
+  322. arc (R2C8, R1C8): D(R2C8) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R1C7,R2C8) (R1C9,R2C8) (R2C1,R2C8) (R2C2,R2C8) (R2C3,R2C8) (R2C4,R2C8) (R2C5,R2C8) (R2C6,R2C8) (R2C7,R2C8)
+  323. arc (R2C8, R1C9): D(R2C8) {1,2,3,5,6,7,8,9} -> {1,2,3,5,7,8,9}   arcs added: (R1C8,R2C8)
+  324. arc (R2C8, R2C1): D(R2C8) {1,2,3,5,7,8,9} -> {1,2,5,7,8,9}   arcs added: none
+  325. arc (R2C8, R2C2): no change, D(R2C8) = {1,2,5,7,8,9}
+  326. arc (R2C8, R2C3): no change, D(R2C8) = {1,2,5,7,8,9}
+  327. arc (R2C8, R2C4): D(R2C8) {1,2,5,7,8,9} -> {1,2,5,7,9}   arcs added: none
+  328. arc (R2C8, R2C5): D(R2C8) {1,2,5,7,9} -> {1,5,7,9}   arcs added: none
+  329. arc (R2C8, R2C6): D(R2C8) {1,5,7,9} -> {5,7,9}   arcs added: none
+  330. arc (R2C8, R2C7): D(R2C8) {5,7,9} -> {5,9}   arcs added: none
+  331. arc (R2C8, R2C9): no change, D(R2C8) = {5,9}
+  332. arc (R2C8, R3C7): no change, D(R2C8) = {5,9}
+  333. arc (R2C8, R3C8): no change, D(R2C8) = {5,9}
+  334. arc (R2C8, R3C9): no change, D(R2C8) = {5,9}
+  335. arc (R2C8, R4C8): no change, D(R2C8) = {5,9}
+  336. arc (R2C8, R5C8): D(R2C8) {5,9} -> {5}   arcs added: none
+       R2C8 -> 5  (only one value left)
+  337. arc (R2C8, R6C8): no change, D(R2C8) = {5}
+  338. arc (R2C8, R7C8): no change, D(R2C8) = {5}
+  339. arc (R2C8, R8C8): no change, D(R2C8) = {5}
+  340. arc (R2C8, R9C8): no change, D(R2C8) = {5}
+  341. arc (R2C9, R1C7): no change, D(R2C9) = {1,2,3,4,5,6,7,8,9}
+  342. arc (R2C9, R1C8): D(R2C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R1C7,R2C9) (R1C9,R2C9) (R2C1,R2C9) (R2C2,R2C9) (R2C3,R2C9) (R2C4,R2C9) (R2C5,R2C9) (R2C6,R2C9) (R2C7,R2C9) (R2C8,R2C9)
+  343. arc (R2C9, R1C9): D(R2C9) {1,2,3,5,6,7,8,9} -> {1,2,3,5,7,8,9}   arcs added: (R1C8,R2C9)
+  344. arc (R2C9, R2C1): D(R2C9) {1,2,3,5,7,8,9} -> {1,2,5,7,8,9}   arcs added: none
+  345. arc (R2C9, R2C2): no change, D(R2C9) = {1,2,5,7,8,9}
+  346. arc (R2C9, R2C3): no change, D(R2C9) = {1,2,5,7,8,9}
+  347. arc (R2C9, R2C4): D(R2C9) {1,2,5,7,8,9} -> {1,2,5,7,9}   arcs added: none
+  348. arc (R2C9, R2C5): D(R2C9) {1,2,5,7,9} -> {1,5,7,9}   arcs added: none
+  349. arc (R2C9, R2C6): D(R2C9) {1,5,7,9} -> {5,7,9}   arcs added: none
+  350. arc (R2C9, R2C7): D(R2C9) {5,7,9} -> {5,9}   arcs added: none
+  351. arc (R2C9, R2C8): D(R2C9) {5,9} -> {9}   arcs added: none
+       R2C9 -> 9  (only one value left)
+  352. arc (R2C9, R3C7): no change, D(R2C9) = {9}
+  353. arc (R2C9, R3C8): no change, D(R2C9) = {9}
+  354. arc (R2C9, R3C9): no change, D(R2C9) = {9}
+  355. arc (R2C9, R4C9): no change, D(R2C9) = {9}
+  356. arc (R2C9, R5C9): no change, D(R2C9) = {9}
+  357. arc (R2C9, R6C9): no change, D(R2C9) = {9}
+  358. arc (R2C9, R7C9): no change, D(R2C9) = {9}
+  359. arc (R2C9, R8C9): no change, D(R2C9) = {9}
+  360. arc (R2C9, R9C9): no change, D(R2C9) = {9}
+  361. arc (R3C1, R1C1): no change, D(R3C1) = {1}
+  362. arc (R3C1, R1C2): no change, D(R3C1) = {1}
+  363. arc (R3C1, R1C3): no change, D(R3C1) = {1}
+  364. arc (R3C1, R2C1): no change, D(R3C1) = {1}
+  365. arc (R3C1, R2C2): no change, D(R3C1) = {1}
+  366. arc (R3C1, R2C3): no change, D(R3C1) = {1}
+  367. arc (R3C1, R3C2): no change, D(R3C1) = {1}
+  368. arc (R3C1, R3C3): no change, D(R3C1) = {1}
+  369. arc (R3C1, R3C4): no change, D(R3C1) = {1}
+  370. arc (R3C1, R3C5): no change, D(R3C1) = {1}
+  371. arc (R3C1, R3C6): no change, D(R3C1) = {1}
+  372. arc (R3C1, R3C7): no change, D(R3C1) = {1}
+  373. arc (R3C1, R3C8): no change, D(R3C1) = {1}
+  374. arc (R3C1, R3C9): no change, D(R3C1) = {1}
+  375. arc (R3C1, R4C1): no change, D(R3C1) = {1}
+  376. arc (R3C1, R5C1): no change, D(R3C1) = {1}
+  377. arc (R3C1, R6C1): no change, D(R3C1) = {1}
+  378. arc (R3C1, R7C1): no change, D(R3C1) = {1}
+  379. arc (R3C1, R8C1): no change, D(R3C1) = {1}
+  380. arc (R3C1, R9C1): no change, D(R3C1) = {1}
+  381. arc (R3C2, R1C1): D(R3C2) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R3C2) (R1C3,R3C2) (R2C1,R3C2) (R2C2,R3C2) (R2C3,R3C2) (R3C1,R3C2)
+  382. arc (R3C2, R1C2): D(R3C2) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R3C2)
+  383. arc (R3C2, R1C3): D(R3C2) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+  384. arc (R3C2, R2C1): D(R3C2) {1,3,4,5,6,9} -> {1,4,5,6,9}   arcs added: none
+  385. arc (R3C2, R2C2): no change, D(R3C2) = {1,4,5,6,9}
+  386. arc (R3C2, R2C3): D(R3C2) {1,4,5,6,9} -> {1,4,5,9}   arcs added: none
+  387. arc (R3C2, R3C1): D(R3C2) {1,4,5,9} -> {4,5,9}   arcs added: none
+  388. arc (R3C2, R3C3): no change, D(R3C2) = {4,5,9}
+  389. arc (R3C2, R3C4): D(R3C2) {4,5,9} -> {5,9}   arcs added: none
+  390. arc (R3C2, R3C5): no change, D(R3C2) = {5,9}
+  391. arc (R3C2, R3C6): no change, D(R3C2) = {5,9}
+  392. arc (R3C2, R3C7): no change, D(R3C2) = {5,9}
+  393. arc (R3C2, R3C8): no change, D(R3C2) = {5,9}
+  394. arc (R3C2, R3C9): no change, D(R3C2) = {5,9}
+  395. arc (R3C2, R4C2): no change, D(R3C2) = {5,9}
+  396. arc (R3C2, R5C2): no change, D(R3C2) = {5,9}
+  397. arc (R3C2, R6C2): D(R3C2) {5,9} -> {9}   arcs added: none
+       R3C2 -> 9  (only one value left)
+  398. arc (R3C2, R7C2): no change, D(R3C2) = {9}
+  399. arc (R3C2, R8C2): no change, D(R3C2) = {9}
+  400. arc (R3C2, R9C2): no change, D(R3C2) = {9}
+  401. arc (R3C3, R1C1): D(R3C3) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R1C2,R3C3) (R1C3,R3C3) (R2C1,R3C3) (R2C2,R3C3) (R2C3,R3C3) (R3C1,R3C3) (R3C2,R3C3)
+  402. arc (R3C3, R1C2): D(R3C3) {1,2,3,4,5,6,7,9} -> {1,2,3,4,5,6,9}   arcs added: (R1C1,R3C3)
+  403. arc (R3C3, R1C3): D(R3C3) {1,2,3,4,5,6,9} -> {1,3,4,5,6,9}   arcs added: none
+  404. arc (R3C3, R2C1): D(R3C3) {1,3,4,5,6,9} -> {1,4,5,6,9}   arcs added: none
+  405. arc (R3C3, R2C2): no change, D(R3C3) = {1,4,5,6,9}
+  406. arc (R3C3, R2C3): D(R3C3) {1,4,5,6,9} -> {1,4,5,9}   arcs added: none
+  407. arc (R3C3, R3C1): D(R3C3) {1,4,5,9} -> {4,5,9}   arcs added: none
+  408. arc (R3C3, R3C2): D(R3C3) {4,5,9} -> {4,5}   arcs added: none
+  409. arc (R3C3, R3C4): D(R3C3) {4,5} -> {5}   arcs added: none
+       R3C3 -> 5  (only one value left)
+  410. arc (R3C3, R3C5): no change, D(R3C3) = {5}
+  411. arc (R3C3, R3C6): no change, D(R3C3) = {5}
+  412. arc (R3C3, R3C7): no change, D(R3C3) = {5}
+  413. arc (R3C3, R3C8): no change, D(R3C3) = {5}
+  414. arc (R3C3, R3C9): no change, D(R3C3) = {5}
+  415. arc (R3C3, R4C3): no change, D(R3C3) = {5}
+  416. arc (R3C3, R5C3): no change, D(R3C3) = {5}
+  417. arc (R3C3, R6C3): no change, D(R3C3) = {5}
+  418. arc (R3C3, R7C3): no change, D(R3C3) = {5}
+  419. arc (R3C3, R8C3): no change, D(R3C3) = {5}
+  420. arc (R3C3, R9C3): no change, D(R3C3) = {5}
+  421. arc (R3C4, R1C4): no change, D(R3C4) = {4}
+  422. arc (R3C4, R1C5): no change, D(R3C4) = {4}
+  423. arc (R3C4, R1C6): no change, D(R3C4) = {4}
+  424. arc (R3C4, R2C4): no change, D(R3C4) = {4}
+  425. arc (R3C4, R2C5): no change, D(R3C4) = {4}
+  426. arc (R3C4, R2C6): no change, D(R3C4) = {4}
+  427. arc (R3C4, R3C1): no change, D(R3C4) = {4}
+  428. arc (R3C4, R3C2): no change, D(R3C4) = {4}
+  429. arc (R3C4, R3C3): no change, D(R3C4) = {4}
+  430. arc (R3C4, R3C5): no change, D(R3C4) = {4}
+  431. arc (R3C4, R3C6): no change, D(R3C4) = {4}
+  432. arc (R3C4, R3C7): no change, D(R3C4) = {4}
+  433. arc (R3C4, R3C8): no change, D(R3C4) = {4}
+  434. arc (R3C4, R3C9): no change, D(R3C4) = {4}
+  435. arc (R3C4, R4C4): no change, D(R3C4) = {4}
+  436. arc (R3C4, R5C4): no change, D(R3C4) = {4}
+  437. arc (R3C4, R6C4): no change, D(R3C4) = {4}
+  438. arc (R3C4, R7C4): no change, D(R3C4) = {4}
+  439. arc (R3C4, R8C4): no change, D(R3C4) = {4}
+  440. arc (R3C4, R9C4): no change, D(R3C4) = {4}
+  441. arc (R3C5, R1C4): D(R3C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,6,7,8,9}   arcs added: (R1C5,R3C5) (R1C6,R3C5) (R2C4,R3C5) (R2C5,R3C5) (R2C6,R3C5) (R3C1,R3C5) (R3C2,R3C5) (R3C3,R3C5) (R3C4,R3C5)
+  442. arc (R3C5, R1C5): D(R3C5) {1,2,3,4,6,7,8,9} -> {1,2,3,4,6,7,8}   arcs added: (R1C4,R3C5)
+  443. arc (R3C5, R1C6): D(R3C5) {1,2,3,4,6,7,8} -> {1,2,4,6,7,8}   arcs added: none
+  444. arc (R3C5, R2C4): D(R3C5) {1,2,4,6,7,8} -> {1,2,4,6,7}   arcs added: none
+  445. arc (R3C5, R2C5): D(R3C5) {1,2,4,6,7} -> {1,4,6,7}   arcs added: none
+  446. arc (R3C5, R2C6): D(R3C5) {1,4,6,7} -> {4,6,7}   arcs added: none
+  447. arc (R3C5, R3C1): no change, D(R3C5) = {4,6,7}
+  448. arc (R3C5, R3C2): no change, D(R3C5) = {4,6,7}
+  449. arc (R3C5, R3C3): no change, D(R3C5) = {4,6,7}
+  450. arc (R3C5, R3C4): D(R3C5) {4,6,7} -> {6,7}   arcs added: none
+  451. arc (R3C5, R3C6): D(R3C5) {6,7} -> {7}   arcs added: none
+       R3C5 -> 7  (only one value left)
+  452. arc (R3C5, R3C7): no change, D(R3C5) = {7}
+  453. arc (R3C5, R3C8): no change, D(R3C5) = {7}
+  454. arc (R3C5, R3C9): no change, D(R3C5) = {7}
+  455. arc (R3C5, R4C5): no change, D(R3C5) = {7}
+  456. arc (R3C5, R5C5): no change, D(R3C5) = {7}
+  457. arc (R3C5, R6C5): no change, D(R3C5) = {7}
+  458. arc (R3C5, R7C5): no change, D(R3C5) = {7}
+  459. arc (R3C5, R8C5): no change, D(R3C5) = {7}
+  460. arc (R3C5, R9C5): no change, D(R3C5) = {7}
+  461. arc (R3C6, R1C4): no change, D(R3C6) = {6}
+  462. arc (R3C6, R1C5): no change, D(R3C6) = {6}
+  463. arc (R3C6, R1C6): no change, D(R3C6) = {6}
+  464. arc (R3C6, R2C4): no change, D(R3C6) = {6}
+  465. arc (R3C6, R2C5): no change, D(R3C6) = {6}
+  466. arc (R3C6, R2C6): no change, D(R3C6) = {6}
+  467. arc (R3C6, R3C1): no change, D(R3C6) = {6}
+  468. arc (R3C6, R3C2): no change, D(R3C6) = {6}
+  469. arc (R3C6, R3C3): no change, D(R3C6) = {6}
+  470. arc (R3C6, R3C4): no change, D(R3C6) = {6}
+  471. arc (R3C6, R3C5): no change, D(R3C6) = {6}
+  472. arc (R3C6, R3C7): no change, D(R3C6) = {6}
+  473. arc (R3C6, R3C8): no change, D(R3C6) = {6}
+  474. arc (R3C6, R3C9): no change, D(R3C6) = {6}
+  475. arc (R3C6, R4C6): no change, D(R3C6) = {6}
+  476. arc (R3C6, R5C6): no change, D(R3C6) = {6}
+  477. arc (R3C6, R6C6): no change, D(R3C6) = {6}
+  478. arc (R3C6, R7C6): no change, D(R3C6) = {6}
+  479. arc (R3C6, R8C6): no change, D(R3C6) = {6}
+  480. arc (R3C6, R9C6): no change, D(R3C6) = {6}
+  481. arc (R3C7, R1C7): no change, D(R3C7) = {2}
+  482. arc (R3C7, R1C8): no change, D(R3C7) = {2}
+  483. arc (R3C7, R1C9): no change, D(R3C7) = {2}
+  484. arc (R3C7, R2C7): no change, D(R3C7) = {2}
+  485. arc (R3C7, R2C8): no change, D(R3C7) = {2}
+  486. arc (R3C7, R2C9): no change, D(R3C7) = {2}
+  487. arc (R3C7, R3C1): no change, D(R3C7) = {2}
+  488. arc (R3C7, R3C2): no change, D(R3C7) = {2}
+  489. arc (R3C7, R3C3): no change, D(R3C7) = {2}
+  490. arc (R3C7, R3C4): no change, D(R3C7) = {2}
+  491. arc (R3C7, R3C5): no change, D(R3C7) = {2}
+  492. arc (R3C7, R3C6): no change, D(R3C7) = {2}
+  493. arc (R3C7, R3C8): no change, D(R3C7) = {2}
+  494. arc (R3C7, R3C9): no change, D(R3C7) = {2}
+  495. arc (R3C7, R4C7): no change, D(R3C7) = {2}
+  496. arc (R3C7, R5C7): no change, D(R3C7) = {2}
+  497. arc (R3C7, R6C7): no change, D(R3C7) = {2}
+  498. arc (R3C7, R7C7): no change, D(R3C7) = {2}
+  499. arc (R3C7, R8C7): no change, D(R3C7) = {2}
+  500. arc (R3C7, R9C7): no change, D(R3C7) = {2}
+  501. arc (R3C8, R1C7): no change, D(R3C8) = {8}
+  502. arc (R3C8, R1C8): no change, D(R3C8) = {8}
+  503. arc (R3C8, R1C9): no change, D(R3C8) = {8}
+  504. arc (R3C8, R2C7): no change, D(R3C8) = {8}
+  505. arc (R3C8, R2C8): no change, D(R3C8) = {8}
+  506. arc (R3C8, R2C9): no change, D(R3C8) = {8}
+  507. arc (R3C8, R3C1): no change, D(R3C8) = {8}
+  508. arc (R3C8, R3C2): no change, D(R3C8) = {8}
+  509. arc (R3C8, R3C3): no change, D(R3C8) = {8}
+  510. arc (R3C8, R3C4): no change, D(R3C8) = {8}
+  511. arc (R3C8, R3C5): no change, D(R3C8) = {8}
+  512. arc (R3C8, R3C6): no change, D(R3C8) = {8}
+  513. arc (R3C8, R3C7): no change, D(R3C8) = {8}
+  514. arc (R3C8, R3C9): no change, D(R3C8) = {8}
+  515. arc (R3C8, R4C8): no change, D(R3C8) = {8}
+  516. arc (R3C8, R5C8): no change, D(R3C8) = {8}
+  517. arc (R3C8, R6C8): no change, D(R3C8) = {8}
+  518. arc (R3C8, R7C8): no change, D(R3C8) = {8}
+  519. arc (R3C8, R8C8): no change, D(R3C8) = {8}
+  520. arc (R3C8, R9C8): no change, D(R3C8) = {8}
+  521. arc (R3C9, R1C7): no change, D(R3C9) = {1,2,3,4,5,6,7,8,9}
+  522. arc (R3C9, R1C8): D(R3C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R1C7,R3C9) (R1C9,R3C9) (R2C7,R3C9) (R2C8,R3C9) (R2C9,R3C9) (R3C1,R3C9) (R3C2,R3C9) (R3C3,R3C9) (R3C4,R3C9) (R3C5,R3C9) (R3C6,R3C9) (R3C7,R3C9) (R3C8,R3C9)
+  523. arc (R3C9, R1C9): D(R3C9) {1,2,3,5,6,7,8,9} -> {1,2,3,5,7,8,9}   arcs added: (R1C8,R3C9)
+  524. arc (R3C9, R2C7): D(R3C9) {1,2,3,5,7,8,9} -> {1,2,3,5,8,9}   arcs added: none
+  525. arc (R3C9, R2C8): D(R3C9) {1,2,3,5,8,9} -> {1,2,3,8,9}   arcs added: none
+  526. arc (R3C9, R2C9): D(R3C9) {1,2,3,8,9} -> {1,2,3,8}   arcs added: none
+  527. arc (R3C9, R3C1): D(R3C9) {1,2,3,8} -> {2,3,8}   arcs added: none
+  528. arc (R3C9, R3C2): no change, D(R3C9) = {2,3,8}
+  529. arc (R3C9, R3C3): no change, D(R3C9) = {2,3,8}
+  530. arc (R3C9, R3C4): no change, D(R3C9) = {2,3,8}
+  531. arc (R3C9, R3C5): no change, D(R3C9) = {2,3,8}
+  532. arc (R3C9, R3C6): no change, D(R3C9) = {2,3,8}
+  533. arc (R3C9, R3C7): D(R3C9) {2,3,8} -> {3,8}   arcs added: none
+  534. arc (R3C9, R3C8): D(R3C9) {3,8} -> {3}   arcs added: none
+       R3C9 -> 3  (only one value left)
+  535. arc (R3C9, R4C9): no change, D(R3C9) = {3}
+  536. arc (R3C9, R5C9): no change, D(R3C9) = {3}
+  537. arc (R3C9, R6C9): no change, D(R3C9) = {3}
+  538. arc (R3C9, R7C9): no change, D(R3C9) = {3}
+  539. arc (R3C9, R8C9): no change, D(R3C9) = {3}
+  540. arc (R3C9, R9C9): no change, D(R3C9) = {3}
+  541. arc (R4C1, R1C1): no change, D(R4C1) = {2}
+  542. arc (R4C1, R2C1): no change, D(R4C1) = {2}
+  543. arc (R4C1, R3C1): no change, D(R4C1) = {2}
+  544. arc (R4C1, R4C2): no change, D(R4C1) = {2}
+  545. arc (R4C1, R4C3): no change, D(R4C1) = {2}
+  546. arc (R4C1, R4C4): no change, D(R4C1) = {2}
+  547. arc (R4C1, R4C5): no change, D(R4C1) = {2}
+  548. arc (R4C1, R4C6): no change, D(R4C1) = {2}
+  549. arc (R4C1, R4C7): no change, D(R4C1) = {2}
+  550. arc (R4C1, R4C8): no change, D(R4C1) = {2}
+  551. arc (R4C1, R4C9): no change, D(R4C1) = {2}
+  552. arc (R4C1, R5C1): no change, D(R4C1) = {2}
+  553. arc (R4C1, R5C2): no change, D(R4C1) = {2}
+  554. arc (R4C1, R5C3): no change, D(R4C1) = {2}
+  555. arc (R4C1, R6C1): no change, D(R4C1) = {2}
+  556. arc (R4C1, R6C2): no change, D(R4C1) = {2}
+  557. arc (R4C1, R6C3): no change, D(R4C1) = {2}
+  558. arc (R4C1, R7C1): no change, D(R4C1) = {2}
+  559. arc (R4C1, R8C1): no change, D(R4C1) = {2}
+  560. arc (R4C1, R9C1): no change, D(R4C1) = {2}
+  561. arc (R4C2, R1C2): no change, D(R4C2) = {8}
+  562. arc (R4C2, R2C2): no change, D(R4C2) = {8}
+  563. arc (R4C2, R3C2): no change, D(R4C2) = {8}
+  564. arc (R4C2, R4C1): no change, D(R4C2) = {8}
+  565. arc (R4C2, R4C3): no change, D(R4C2) = {8}
+  566. arc (R4C2, R4C4): no change, D(R4C2) = {8}
+  567. arc (R4C2, R4C5): no change, D(R4C2) = {8}
+  568. arc (R4C2, R4C6): no change, D(R4C2) = {8}
+  569. arc (R4C2, R4C7): no change, D(R4C2) = {8}
+  570. arc (R4C2, R4C8): no change, D(R4C2) = {8}
+  571. arc (R4C2, R4C9): no change, D(R4C2) = {8}
+  572. arc (R4C2, R5C1): no change, D(R4C2) = {8}
+  573. arc (R4C2, R5C2): no change, D(R4C2) = {8}
+  574. arc (R4C2, R5C3): no change, D(R4C2) = {8}
+  575. arc (R4C2, R6C1): no change, D(R4C2) = {8}
+  576. arc (R4C2, R6C2): no change, D(R4C2) = {8}
+  577. arc (R4C2, R6C3): no change, D(R4C2) = {8}
+  578. arc (R4C2, R7C2): no change, D(R4C2) = {8}
+  579. arc (R4C2, R8C2): no change, D(R4C2) = {8}
+  580. arc (R4C2, R9C2): no change, D(R4C2) = {8}
+  581. arc (R4C3, R1C3): D(R4C3) {1,2,3,4,5,6,7,8,9} -> {1,3,4,5,6,7,8,9}   arcs added: (R2C3,R4C3) (R3C3,R4C3) (R4C1,R4C3) (R4C2,R4C3)
+  582. arc (R4C3, R2C3): D(R4C3) {1,3,4,5,6,7,8,9} -> {1,3,4,5,7,8,9}   arcs added: (R1C3,R4C3)
+  583. arc (R4C3, R3C3): D(R4C3) {1,3,4,5,7,8,9} -> {1,3,4,7,8,9}   arcs added: none
+  584. arc (R4C3, R4C1): no change, D(R4C3) = {1,3,4,7,8,9}
+  585. arc (R4C3, R4C2): D(R4C3) {1,3,4,7,8,9} -> {1,3,4,7,9}   arcs added: none
+  586. arc (R4C3, R4C4): D(R4C3) {1,3,4,7,9} -> {3,4,7,9}   arcs added: none
+  587. arc (R4C3, R4C5): no change, D(R4C3) = {3,4,7,9}
+  588. arc (R4C3, R4C6): no change, D(R4C3) = {3,4,7,9}
+  589. arc (R4C3, R4C7): D(R4C3) {3,4,7,9} -> {3,7,9}   arcs added: none
+  590. arc (R4C3, R4C8): D(R4C3) {3,7,9} -> {7,9}   arcs added: none
+  591. arc (R4C3, R4C9): no change, D(R4C3) = {7,9}
+  592. arc (R4C3, R5C1): no change, D(R4C3) = {7,9}
+  593. arc (R4C3, R5C2): no change, D(R4C3) = {7,9}
+  594. arc (R4C3, R5C3): no change, D(R4C3) = {7,9}
+  595. arc (R4C3, R6C1): no change, D(R4C3) = {7,9}
+  596. arc (R4C3, R6C2): no change, D(R4C3) = {7,9}
+  597. arc (R4C3, R6C3): D(R4C3) {7,9} -> {9}   arcs added: none
+       R4C3 -> 9  (only one value left)
+  598. arc (R4C3, R7C3): no change, D(R4C3) = {9}
+  599. arc (R4C3, R8C3): no change, D(R4C3) = {9}
+  600. arc (R4C3, R9C3): no change, D(R4C3) = {9}
+  601. arc (R4C4, R1C4): no change, D(R4C4) = {1}
+  602. arc (R4C4, R2C4): no change, D(R4C4) = {1}
+  603. arc (R4C4, R3C4): no change, D(R4C4) = {1}
+  604. arc (R4C4, R4C1): no change, D(R4C4) = {1}
+  605. arc (R4C4, R4C2): no change, D(R4C4) = {1}
+  606. arc (R4C4, R4C3): no change, D(R4C4) = {1}
+  607. arc (R4C4, R4C5): no change, D(R4C4) = {1}
+  608. arc (R4C4, R4C6): no change, D(R4C4) = {1}
+  609. arc (R4C4, R4C7): no change, D(R4C4) = {1}
+  610. arc (R4C4, R4C8): no change, D(R4C4) = {1}
+  611. arc (R4C4, R4C9): no change, D(R4C4) = {1}
+  612. arc (R4C4, R5C4): no change, D(R4C4) = {1}
+  613. arc (R4C4, R5C5): no change, D(R4C4) = {1}
+  614. arc (R4C4, R5C6): no change, D(R4C4) = {1}
+  615. arc (R4C4, R6C4): no change, D(R4C4) = {1}
+  616. arc (R4C4, R6C5): no change, D(R4C4) = {1}
+  617. arc (R4C4, R6C6): no change, D(R4C4) = {1}
+  618. arc (R4C4, R7C4): no change, D(R4C4) = {1}
+  619. arc (R4C4, R8C4): no change, D(R4C4) = {1}
+  620. arc (R4C4, R9C4): no change, D(R4C4) = {1}
+  621. arc (R4C5, R1C5): D(R4C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,8}   arcs added: (R2C5,R4C5) (R3C5,R4C5) (R4C1,R4C5) (R4C2,R4C5) (R4C3,R4C5) (R4C4,R4C5)
+  622. arc (R4C5, R2C5): D(R4C5) {1,2,3,4,5,6,7,8} -> {1,3,4,5,6,7,8}   arcs added: (R1C5,R4C5)
+  623. arc (R4C5, R3C5): D(R4C5) {1,3,4,5,6,7,8} -> {1,3,4,5,6,8}   arcs added: none
+  624. arc (R4C5, R4C1): no change, D(R4C5) = {1,3,4,5,6,8}
+  625. arc (R4C5, R4C2): D(R4C5) {1,3,4,5,6,8} -> {1,3,4,5,6}   arcs added: none
+  626. arc (R4C5, R4C3): no change, D(R4C5) = {1,3,4,5,6}
+  627. arc (R4C5, R4C4): D(R4C5) {1,3,4,5,6} -> {3,4,5,6}   arcs added: none
+  628. arc (R4C5, R4C6): no change, D(R4C5) = {3,4,5,6}
+  629. arc (R4C5, R4C7): D(R4C5) {3,4,5,6} -> {3,5,6}   arcs added: none
+  630. arc (R4C5, R4C8): D(R4C5) {3,5,6} -> {5,6}   arcs added: none
+  631. arc (R4C5, R4C9): no change, D(R4C5) = {5,6}
+  632. arc (R4C5, R5C4): no change, D(R4C5) = {5,6}
+  633. arc (R4C5, R5C5): no change, D(R4C5) = {5,6}
+  634. arc (R4C5, R5C6): no change, D(R4C5) = {5,6}
+  635. arc (R4C5, R6C4): no change, D(R4C5) = {5,6}
+  636. arc (R4C5, R6C5): no change, D(R4C5) = {5,6}
+  637. arc (R4C5, R6C6): no change, D(R4C5) = {5,6}
+  638. arc (R4C5, R7C5): no change, D(R4C5) = {5,6}
+  639. arc (R4C5, R8C5): no change, D(R4C5) = {5,6}
+  640. arc (R4C5, R9C5): no change, D(R4C5) = {5,6}
+  641. arc (R4C6, R1C6): D(R4C6) {1,2,3,4,5,6,7,8,9} -> {1,2,4,5,6,7,8,9}   arcs added: (R2C6,R4C6) (R3C6,R4C6) (R4C1,R4C6) (R4C2,R4C6) (R4C3,R4C6) (R4C4,R4C6) (R4C5,R4C6)
+  642. arc (R4C6, R2C6): D(R4C6) {1,2,4,5,6,7,8,9} -> {2,4,5,6,7,8,9}   arcs added: (R1C6,R4C6)
+  643. arc (R4C6, R3C6): D(R4C6) {2,4,5,6,7,8,9} -> {2,4,5,7,8,9}   arcs added: none
+  644. arc (R4C6, R4C1): D(R4C6) {2,4,5,7,8,9} -> {4,5,7,8,9}   arcs added: none
+  645. arc (R4C6, R4C2): D(R4C6) {4,5,7,8,9} -> {4,5,7,9}   arcs added: none
+  646. arc (R4C6, R4C3): D(R4C6) {4,5,7,9} -> {4,5,7}   arcs added: none
+  647. arc (R4C6, R4C4): no change, D(R4C6) = {4,5,7}
+  648. arc (R4C6, R4C5): no change, D(R4C6) = {4,5,7}
+  649. arc (R4C6, R4C7): D(R4C6) {4,5,7} -> {5,7}   arcs added: none
+  650. arc (R4C6, R4C8): no change, D(R4C6) = {5,7}
+  651. arc (R4C6, R4C9): no change, D(R4C6) = {5,7}
+  652. arc (R4C6, R5C4): D(R4C6) {5,7} -> {5}   arcs added: none
+       R4C6 -> 5  (only one value left)
+  653. arc (R4C6, R5C5): no change, D(R4C6) = {5}
+  654. arc (R4C6, R5C6): no change, D(R4C6) = {5}
+  655. arc (R4C6, R6C4): no change, D(R4C6) = {5}
+  656. arc (R4C6, R6C5): no change, D(R4C6) = {5}
+  657. arc (R4C6, R6C6): no change, D(R4C6) = {5}
+  658. arc (R4C6, R7C6): no change, D(R4C6) = {5}
+  659. arc (R4C6, R8C6): no change, D(R4C6) = {5}
+  660. arc (R4C6, R9C6): no change, D(R4C6) = {5}
+  661. arc (R4C7, R1C7): no change, D(R4C7) = {4}
+  662. arc (R4C7, R2C7): no change, D(R4C7) = {4}
+  663. arc (R4C7, R3C7): no change, D(R4C7) = {4}
+  664. arc (R4C7, R4C1): no change, D(R4C7) = {4}
+  665. arc (R4C7, R4C2): no change, D(R4C7) = {4}
+  666. arc (R4C7, R4C3): no change, D(R4C7) = {4}
+  667. arc (R4C7, R4C4): no change, D(R4C7) = {4}
+  668. arc (R4C7, R4C5): no change, D(R4C7) = {4}
+  669. arc (R4C7, R4C6): no change, D(R4C7) = {4}
+  670. arc (R4C7, R4C8): no change, D(R4C7) = {4}
+  671. arc (R4C7, R4C9): no change, D(R4C7) = {4}
+  672. arc (R4C7, R5C7): no change, D(R4C7) = {4}
+  673. arc (R4C7, R5C8): no change, D(R4C7) = {4}
+  674. arc (R4C7, R5C9): no change, D(R4C7) = {4}
+  675. arc (R4C7, R6C7): no change, D(R4C7) = {4}
+  676. arc (R4C7, R6C8): no change, D(R4C7) = {4}
+  677. arc (R4C7, R6C9): no change, D(R4C7) = {4}
+  678. arc (R4C7, R7C7): no change, D(R4C7) = {4}
+  679. arc (R4C7, R8C7): no change, D(R4C7) = {4}
+  680. arc (R4C7, R9C7): no change, D(R4C7) = {4}
+  681. arc (R4C8, R1C8): no change, D(R4C8) = {3}
+  682. arc (R4C8, R2C8): no change, D(R4C8) = {3}
+  683. arc (R4C8, R3C8): no change, D(R4C8) = {3}
+  684. arc (R4C8, R4C1): no change, D(R4C8) = {3}
+  685. arc (R4C8, R4C2): no change, D(R4C8) = {3}
+  686. arc (R4C8, R4C3): no change, D(R4C8) = {3}
+  687. arc (R4C8, R4C4): no change, D(R4C8) = {3}
+  688. arc (R4C8, R4C5): no change, D(R4C8) = {3}
+  689. arc (R4C8, R4C6): no change, D(R4C8) = {3}
+  690. arc (R4C8, R4C7): no change, D(R4C8) = {3}
+  691. arc (R4C8, R4C9): no change, D(R4C8) = {3}
+  692. arc (R4C8, R5C7): no change, D(R4C8) = {3}
+  693. arc (R4C8, R5C8): no change, D(R4C8) = {3}
+  694. arc (R4C8, R5C9): no change, D(R4C8) = {3}
+  695. arc (R4C8, R6C7): no change, D(R4C8) = {3}
+  696. arc (R4C8, R6C8): no change, D(R4C8) = {3}
+  697. arc (R4C8, R6C9): no change, D(R4C8) = {3}
+  698. arc (R4C8, R7C8): no change, D(R4C8) = {3}
+  699. arc (R4C8, R8C8): no change, D(R4C8) = {3}
+  700. arc (R4C8, R9C8): no change, D(R4C8) = {3}
+  701. arc (R4C9, R1C9): D(R4C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,7,8,9}   arcs added: (R2C9,R4C9) (R3C9,R4C9) (R4C1,R4C9) (R4C2,R4C9) (R4C3,R4C9) (R4C4,R4C9) (R4C5,R4C9) (R4C6,R4C9) (R4C7,R4C9) (R4C8,R4C9)
+  702. arc (R4C9, R2C9): D(R4C9) {1,2,3,4,5,7,8,9} -> {1,2,3,4,5,7,8}   arcs added: (R1C9,R4C9)
+  703. arc (R4C9, R3C9): D(R4C9) {1,2,3,4,5,7,8} -> {1,2,4,5,7,8}   arcs added: none
+  704. arc (R4C9, R4C1): D(R4C9) {1,2,4,5,7,8} -> {1,4,5,7,8}   arcs added: none
+  705. arc (R4C9, R4C2): D(R4C9) {1,4,5,7,8} -> {1,4,5,7}   arcs added: none
+  706. arc (R4C9, R4C3): no change, D(R4C9) = {1,4,5,7}
+  707. arc (R4C9, R4C4): D(R4C9) {1,4,5,7} -> {4,5,7}   arcs added: none
+  708. arc (R4C9, R4C5): no change, D(R4C9) = {4,5,7}
+  709. arc (R4C9, R4C6): D(R4C9) {4,5,7} -> {4,7}   arcs added: none
+  710. arc (R4C9, R4C7): D(R4C9) {4,7} -> {7}   arcs added: none
+       R4C9 -> 7  (only one value left)
+  711. arc (R4C9, R4C8): no change, D(R4C9) = {7}
+  712. arc (R4C9, R5C7): no change, D(R4C9) = {7}
+  713. arc (R4C9, R5C8): no change, D(R4C9) = {7}
+  714. arc (R4C9, R5C9): no change, D(R4C9) = {7}
+  715. arc (R4C9, R6C7): no change, D(R4C9) = {7}
+  716. arc (R4C9, R6C8): no change, D(R4C9) = {7}
+  717. arc (R4C9, R6C9): no change, D(R4C9) = {7}
+  718. arc (R4C9, R7C9): no change, D(R4C9) = {7}
+  719. arc (R4C9, R8C9): no change, D(R4C9) = {7}
+  720. arc (R4C9, R9C9): no change, D(R4C9) = {7}
+  721. arc (R5C1, R1C1): D(R5C1) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R2C1,R5C1) (R3C1,R5C1) (R4C1,R5C1) (R4C2,R5C1) (R4C3,R5C1)
+  722. arc (R5C1, R2C1): D(R5C1) {1,2,3,4,5,6,7,9} -> {1,2,4,5,6,7,9}   arcs added: (R1C1,R5C1)
+  723. arc (R5C1, R3C1): D(R5C1) {1,2,4,5,6,7,9} -> {2,4,5,6,7,9}   arcs added: none
+  724. arc (R5C1, R4C1): D(R5C1) {2,4,5,6,7,9} -> {4,5,6,7,9}   arcs added: none
+  725. arc (R5C1, R4C2): no change, D(R5C1) = {4,5,6,7,9}
+  726. arc (R5C1, R4C3): D(R5C1) {4,5,6,7,9} -> {4,5,6,7}   arcs added: none
+  727. arc (R5C1, R5C2): no change, D(R5C1) = {4,5,6,7}
+  728. arc (R5C1, R5C3): no change, D(R5C1) = {4,5,6,7}
+  729. arc (R5C1, R5C4): D(R5C1) {4,5,6,7} -> {4,5,6}   arcs added: none
+  730. arc (R5C1, R5C5): no change, D(R5C1) = {4,5,6}
+  731. arc (R5C1, R5C6): no change, D(R5C1) = {4,5,6}
+  732. arc (R5C1, R5C7): D(R5C1) {4,5,6} -> {4,6}   arcs added: none
+  733. arc (R5C1, R5C8): no change, D(R5C1) = {4,6}
+  734. arc (R5C1, R5C9): no change, D(R5C1) = {4,6}
+  735. arc (R5C1, R6C1): D(R5C1) {4,6} -> {6}   arcs added: none
+       R5C1 -> 6  (only one value left)
+  736. arc (R5C1, R6C2): no change, D(R5C1) = {6}
+  737. arc (R5C1, R6C3): no change, D(R5C1) = {6}
+  738. arc (R5C1, R7C1): no change, D(R5C1) = {6}
+  739. arc (R5C1, R8C1): no change, D(R5C1) = {6}
+  740. arc (R5C1, R9C1): no change, D(R5C1) = {6}
+  741. arc (R5C2, R1C2): D(R5C2) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R2C2,R5C2) (R3C2,R5C2) (R4C1,R5C2) (R4C2,R5C2) (R4C3,R5C2) (R5C1,R5C2)
+  742. arc (R5C2, R2C2): no change, D(R5C2) = {1,2,3,4,5,6,8,9}
+  743. arc (R5C2, R3C2): D(R5C2) {1,2,3,4,5,6,8,9} -> {1,2,3,4,5,6,8}   arcs added: (R1C2,R5C2)
+  744. arc (R5C2, R4C1): D(R5C2) {1,2,3,4,5,6,8} -> {1,3,4,5,6,8}   arcs added: none
+  745. arc (R5C2, R4C2): D(R5C2) {1,3,4,5,6,8} -> {1,3,4,5,6}   arcs added: none
+  746. arc (R5C2, R4C3): no change, D(R5C2) = {1,3,4,5,6}
+  747. arc (R5C2, R5C1): D(R5C2) {1,3,4,5,6} -> {1,3,4,5}   arcs added: none
+  748. arc (R5C2, R5C3): D(R5C2) {1,3,4,5} -> {1,4,5}   arcs added: none
+  749. arc (R5C2, R5C4): no change, D(R5C2) = {1,4,5}
+  750. arc (R5C2, R5C5): no change, D(R5C2) = {1,4,5}
+  751. arc (R5C2, R5C6): no change, D(R5C2) = {1,4,5}
+  752. arc (R5C2, R5C7): D(R5C2) {1,4,5} -> {1,4}   arcs added: none
+  753. arc (R5C2, R5C8): no change, D(R5C2) = {1,4}
+  754. arc (R5C2, R5C9): no change, D(R5C2) = {1,4}
+  755. arc (R5C2, R6C1): D(R5C2) {1,4} -> {1}   arcs added: none
+       R5C2 -> 1  (only one value left)
+  756. arc (R5C2, R6C2): no change, D(R5C2) = {1}
+  757. arc (R5C2, R6C3): no change, D(R5C2) = {1}
+  758. arc (R5C2, R7C2): no change, D(R5C2) = {1}
+  759. arc (R5C2, R8C2): no change, D(R5C2) = {1}
+  760. arc (R5C2, R9C2): no change, D(R5C2) = {1}
+  761. arc (R5C3, R1C3): no change, D(R5C3) = {3}
+  762. arc (R5C3, R2C3): no change, D(R5C3) = {3}
+  763. arc (R5C3, R3C3): no change, D(R5C3) = {3}
+  764. arc (R5C3, R4C1): no change, D(R5C3) = {3}
+  765. arc (R5C3, R4C2): no change, D(R5C3) = {3}
+  766. arc (R5C3, R4C3): no change, D(R5C3) = {3}
+  767. arc (R5C3, R5C1): no change, D(R5C3) = {3}
+  768. arc (R5C3, R5C2): no change, D(R5C3) = {3}
+  769. arc (R5C3, R5C4): no change, D(R5C3) = {3}
+  770. arc (R5C3, R5C5): no change, D(R5C3) = {3}
+  771. arc (R5C3, R5C6): no change, D(R5C3) = {3}
+  772. arc (R5C3, R5C7): no change, D(R5C3) = {3}
+  773. arc (R5C3, R5C8): no change, D(R5C3) = {3}
+  774. arc (R5C3, R5C9): no change, D(R5C3) = {3}
+  775. arc (R5C3, R6C1): no change, D(R5C3) = {3}
+  776. arc (R5C3, R6C2): no change, D(R5C3) = {3}
+  777. arc (R5C3, R6C3): no change, D(R5C3) = {3}
+  778. arc (R5C3, R7C3): no change, D(R5C3) = {3}
+  779. arc (R5C3, R8C3): no change, D(R5C3) = {3}
+  780. arc (R5C3, R9C3): no change, D(R5C3) = {3}
+  781. arc (R5C4, R1C4): no change, D(R5C4) = {7}
+  782. arc (R5C4, R2C4): no change, D(R5C4) = {7}
+  783. arc (R5C4, R3C4): no change, D(R5C4) = {7}
+  784. arc (R5C4, R4C4): no change, D(R5C4) = {7}
+  785. arc (R5C4, R4C5): no change, D(R5C4) = {7}
+  786. arc (R5C4, R4C6): no change, D(R5C4) = {7}
+  787. arc (R5C4, R5C1): no change, D(R5C4) = {7}
+  788. arc (R5C4, R5C2): no change, D(R5C4) = {7}
+  789. arc (R5C4, R5C3): no change, D(R5C4) = {7}
+  790. arc (R5C4, R5C5): no change, D(R5C4) = {7}
+  791. arc (R5C4, R5C6): no change, D(R5C4) = {7}
+  792. arc (R5C4, R5C7): no change, D(R5C4) = {7}
+  793. arc (R5C4, R5C8): no change, D(R5C4) = {7}
+  794. arc (R5C4, R5C9): no change, D(R5C4) = {7}
+  795. arc (R5C4, R6C4): no change, D(R5C4) = {7}
+  796. arc (R5C4, R6C5): no change, D(R5C4) = {7}
+  797. arc (R5C4, R6C6): no change, D(R5C4) = {7}
+  798. arc (R5C4, R7C4): no change, D(R5C4) = {7}
+  799. arc (R5C4, R8C4): no change, D(R5C4) = {7}
+  800. arc (R5C4, R9C4): no change, D(R5C4) = {7}
+  801. arc (R5C5, R1C5): D(R5C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,8}   arcs added: (R2C5,R5C5) (R3C5,R5C5) (R4C4,R5C5) (R4C5,R5C5) (R4C6,R5C5) (R5C1,R5C5) (R5C2,R5C5) (R5C3,R5C5) (R5C4,R5C5)
+  802. arc (R5C5, R2C5): D(R5C5) {1,2,3,4,5,6,7,8} -> {1,3,4,5,6,7,8}   arcs added: (R1C5,R5C5)
+  803. arc (R5C5, R3C5): D(R5C5) {1,3,4,5,6,7,8} -> {1,3,4,5,6,8}   arcs added: none
+  804. arc (R5C5, R4C4): D(R5C5) {1,3,4,5,6,8} -> {3,4,5,6,8}   arcs added: none
+  805. arc (R5C5, R4C5): no change, D(R5C5) = {3,4,5,6,8}
+  806. arc (R5C5, R4C6): D(R5C5) {3,4,5,6,8} -> {3,4,6,8}   arcs added: none
+  807. arc (R5C5, R5C1): D(R5C5) {3,4,6,8} -> {3,4,8}   arcs added: none
+  808. arc (R5C5, R5C2): no change, D(R5C5) = {3,4,8}
+  809. arc (R5C5, R5C3): D(R5C5) {3,4,8} -> {4,8}   arcs added: none
+  810. arc (R5C5, R5C4): no change, D(R5C5) = {4,8}
+  811. arc (R5C5, R5C6): no change, D(R5C5) = {4,8}
+  812. arc (R5C5, R5C7): no change, D(R5C5) = {4,8}
+  813. arc (R5C5, R5C8): no change, D(R5C5) = {4,8}
+  814. arc (R5C5, R5C9): no change, D(R5C5) = {4,8}
+  815. arc (R5C5, R6C4): no change, D(R5C5) = {4,8}
+  816. arc (R5C5, R6C5): no change, D(R5C5) = {4,8}
+  817. arc (R5C5, R6C6): no change, D(R5C5) = {4,8}
+  818. arc (R5C5, R7C5): no change, D(R5C5) = {4,8}
+  819. arc (R5C5, R8C5): no change, D(R5C5) = {4,8}
+  820. arc (R5C5, R9C5): no change, D(R5C5) = {4,8}
+  821. arc (R5C6, R1C6): D(R5C6) {1,2,3,4,5,6,7,8,9} -> {1,2,4,5,6,7,8,9}   arcs added: (R2C6,R5C6) (R3C6,R5C6) (R4C4,R5C6) (R4C5,R5C6) (R4C6,R5C6) (R5C1,R5C6) (R5C2,R5C6) (R5C3,R5C6) (R5C4,R5C6) (R5C5,R5C6)
+  822. arc (R5C6, R2C6): D(R5C6) {1,2,4,5,6,7,8,9} -> {2,4,5,6,7,8,9}   arcs added: (R1C6,R5C6)
+  823. arc (R5C6, R3C6): D(R5C6) {2,4,5,6,7,8,9} -> {2,4,5,7,8,9}   arcs added: none
+  824. arc (R5C6, R4C4): no change, D(R5C6) = {2,4,5,7,8,9}
+  825. arc (R5C6, R4C5): no change, D(R5C6) = {2,4,5,7,8,9}
+  826. arc (R5C6, R4C6): D(R5C6) {2,4,5,7,8,9} -> {2,4,7,8,9}   arcs added: none
+  827. arc (R5C6, R5C1): no change, D(R5C6) = {2,4,7,8,9}
+  828. arc (R5C6, R5C2): no change, D(R5C6) = {2,4,7,8,9}
+  829. arc (R5C6, R5C3): no change, D(R5C6) = {2,4,7,8,9}
+  830. arc (R5C6, R5C4): D(R5C6) {2,4,7,8,9} -> {2,4,8,9}   arcs added: none
+  831. arc (R5C6, R5C5): no change, D(R5C6) = {2,4,8,9}
+  832. arc (R5C6, R5C7): no change, D(R5C6) = {2,4,8,9}
+  833. arc (R5C6, R5C8): D(R5C6) {2,4,8,9} -> {2,4,8}   arcs added: none
+  834. arc (R5C6, R5C9): no change, D(R5C6) = {2,4,8}
+  835. arc (R5C6, R6C4): no change, D(R5C6) = {2,4,8}
+  836. arc (R5C6, R6C5): no change, D(R5C6) = {2,4,8}
+  837. arc (R5C6, R6C6): no change, D(R5C6) = {2,4,8}
+  838. arc (R5C6, R7C6): no change, D(R5C6) = {2,4,8}
+  839. arc (R5C6, R8C6): D(R5C6) {2,4,8} -> {2,8}   arcs added: none
+  840. arc (R5C6, R9C6): D(R5C6) {2,8} -> {2}   arcs added: none
+       R5C6 -> 2  (only one value left)
+  841. arc (R5C7, R1C7): no change, D(R5C7) = {5}
+  842. arc (R5C7, R2C7): no change, D(R5C7) = {5}
+  843. arc (R5C7, R3C7): no change, D(R5C7) = {5}
+  844. arc (R5C7, R4C7): no change, D(R5C7) = {5}
+  845. arc (R5C7, R4C8): no change, D(R5C7) = {5}
+  846. arc (R5C7, R4C9): no change, D(R5C7) = {5}
+  847. arc (R5C7, R5C1): no change, D(R5C7) = {5}
+  848. arc (R5C7, R5C2): no change, D(R5C7) = {5}
+  849. arc (R5C7, R5C3): no change, D(R5C7) = {5}
+  850. arc (R5C7, R5C4): no change, D(R5C7) = {5}
+  851. arc (R5C7, R5C5): no change, D(R5C7) = {5}
+  852. arc (R5C7, R5C6): no change, D(R5C7) = {5}
+  853. arc (R5C7, R5C8): no change, D(R5C7) = {5}
+  854. arc (R5C7, R5C9): no change, D(R5C7) = {5}
+  855. arc (R5C7, R6C7): no change, D(R5C7) = {5}
+  856. arc (R5C7, R6C8): no change, D(R5C7) = {5}
+  857. arc (R5C7, R6C9): no change, D(R5C7) = {5}
+  858. arc (R5C7, R7C7): no change, D(R5C7) = {5}
+  859. arc (R5C7, R8C7): no change, D(R5C7) = {5}
+  860. arc (R5C7, R9C7): no change, D(R5C7) = {5}
+  861. arc (R5C8, R1C8): no change, D(R5C8) = {9}
+  862. arc (R5C8, R2C8): no change, D(R5C8) = {9}
+  863. arc (R5C8, R3C8): no change, D(R5C8) = {9}
+  864. arc (R5C8, R4C7): no change, D(R5C8) = {9}
+  865. arc (R5C8, R4C8): no change, D(R5C8) = {9}
+  866. arc (R5C8, R4C9): no change, D(R5C8) = {9}
+  867. arc (R5C8, R5C1): no change, D(R5C8) = {9}
+  868. arc (R5C8, R5C2): no change, D(R5C8) = {9}
+  869. arc (R5C8, R5C3): no change, D(R5C8) = {9}
+  870. arc (R5C8, R5C4): no change, D(R5C8) = {9}
+  871. arc (R5C8, R5C5): no change, D(R5C8) = {9}
+  872. arc (R5C8, R5C6): no change, D(R5C8) = {9}
+  873. arc (R5C8, R5C7): no change, D(R5C8) = {9}
+  874. arc (R5C8, R5C9): no change, D(R5C8) = {9}
+  875. arc (R5C8, R6C7): no change, D(R5C8) = {9}
+  876. arc (R5C8, R6C8): no change, D(R5C8) = {9}
+  877. arc (R5C8, R6C9): no change, D(R5C8) = {9}
+  878. arc (R5C8, R7C8): no change, D(R5C8) = {9}
+  879. arc (R5C8, R8C8): no change, D(R5C8) = {9}
+  880. arc (R5C8, R9C8): no change, D(R5C8) = {9}
+  881. arc (R5C9, R1C9): D(R5C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,7,8,9}   arcs added: (R2C9,R5C9) (R3C9,R5C9) (R4C7,R5C9) (R4C8,R5C9) (R4C9,R5C9) (R5C1,R5C9) (R5C2,R5C9) (R5C3,R5C9) (R5C4,R5C9) (R5C5,R5C9) (R5C6,R5C9) (R5C7,R5C9) (R5C8,R5C9)
+  882. arc (R5C9, R2C9): D(R5C9) {1,2,3,4,5,7,8,9} -> {1,2,3,4,5,7,8}   arcs added: (R1C9,R5C9)
+  883. arc (R5C9, R3C9): D(R5C9) {1,2,3,4,5,7,8} -> {1,2,4,5,7,8}   arcs added: none
+  884. arc (R5C9, R4C7): D(R5C9) {1,2,4,5,7,8} -> {1,2,5,7,8}   arcs added: none
+  885. arc (R5C9, R4C8): no change, D(R5C9) = {1,2,5,7,8}
+  886. arc (R5C9, R4C9): D(R5C9) {1,2,5,7,8} -> {1,2,5,8}   arcs added: none
+  887. arc (R5C9, R5C1): no change, D(R5C9) = {1,2,5,8}
+  888. arc (R5C9, R5C2): D(R5C9) {1,2,5,8} -> {2,5,8}   arcs added: none
+  889. arc (R5C9, R5C3): no change, D(R5C9) = {2,5,8}
+  890. arc (R5C9, R5C4): no change, D(R5C9) = {2,5,8}
+  891. arc (R5C9, R5C5): no change, D(R5C9) = {2,5,8}
+  892. arc (R5C9, R5C6): D(R5C9) {2,5,8} -> {5,8}   arcs added: none
+  893. arc (R5C9, R5C7): D(R5C9) {5,8} -> {8}   arcs added: none
+       R5C9 -> 8  (only one value left)
+  894. arc (R5C9, R5C8): no change, D(R5C9) = {8}
+  895. arc (R5C9, R6C7): no change, D(R5C9) = {8}
+  896. arc (R5C9, R6C8): no change, D(R5C9) = {8}
+  897. arc (R5C9, R6C9): no change, D(R5C9) = {8}
+  898. arc (R5C9, R7C9): no change, D(R5C9) = {8}
+  899. arc (R5C9, R8C9): no change, D(R5C9) = {8}
+  900. arc (R5C9, R9C9): no change, D(R5C9) = {8}
+  901. arc (R6C1, R1C1): no change, D(R6C1) = {4}
+  902. arc (R6C1, R2C1): no change, D(R6C1) = {4}
+  903. arc (R6C1, R3C1): no change, D(R6C1) = {4}
+  904. arc (R6C1, R4C1): no change, D(R6C1) = {4}
+  905. arc (R6C1, R4C2): no change, D(R6C1) = {4}
+  906. arc (R6C1, R4C3): no change, D(R6C1) = {4}
+  907. arc (R6C1, R5C1): no change, D(R6C1) = {4}
+  908. arc (R6C1, R5C2): no change, D(R6C1) = {4}
+  909. arc (R6C1, R5C3): no change, D(R6C1) = {4}
+  910. arc (R6C1, R6C2): no change, D(R6C1) = {4}
+  911. arc (R6C1, R6C3): no change, D(R6C1) = {4}
+  912. arc (R6C1, R6C4): no change, D(R6C1) = {4}
+  913. arc (R6C1, R6C5): no change, D(R6C1) = {4}
+  914. arc (R6C1, R6C6): no change, D(R6C1) = {4}
+  915. arc (R6C1, R6C7): no change, D(R6C1) = {4}
+  916. arc (R6C1, R6C8): no change, D(R6C1) = {4}
+  917. arc (R6C1, R6C9): no change, D(R6C1) = {4}
+  918. arc (R6C1, R7C1): no change, D(R6C1) = {4}
+  919. arc (R6C1, R8C1): no change, D(R6C1) = {4}
+  920. arc (R6C1, R9C1): no change, D(R6C1) = {4}
+  921. arc (R6C2, R1C2): no change, D(R6C2) = {5}
+  922. arc (R6C2, R2C2): no change, D(R6C2) = {5}
+  923. arc (R6C2, R3C2): no change, D(R6C2) = {5}
+  924. arc (R6C2, R4C1): no change, D(R6C2) = {5}
+  925. arc (R6C2, R4C2): no change, D(R6C2) = {5}
+  926. arc (R6C2, R4C3): no change, D(R6C2) = {5}
+  927. arc (R6C2, R5C1): no change, D(R6C2) = {5}
+  928. arc (R6C2, R5C2): no change, D(R6C2) = {5}
+  929. arc (R6C2, R5C3): no change, D(R6C2) = {5}
+  930. arc (R6C2, R6C1): no change, D(R6C2) = {5}
+  931. arc (R6C2, R6C3): no change, D(R6C2) = {5}
+  932. arc (R6C2, R6C4): no change, D(R6C2) = {5}
+  933. arc (R6C2, R6C5): no change, D(R6C2) = {5}
+  934. arc (R6C2, R6C6): no change, D(R6C2) = {5}
+  935. arc (R6C2, R6C7): no change, D(R6C2) = {5}
+  936. arc (R6C2, R6C8): no change, D(R6C2) = {5}
+  937. arc (R6C2, R6C9): no change, D(R6C2) = {5}
+  938. arc (R6C2, R7C2): no change, D(R6C2) = {5}
+  939. arc (R6C2, R8C2): no change, D(R6C2) = {5}
+  940. arc (R6C2, R9C2): no change, D(R6C2) = {5}
+  941. arc (R6C3, R1C3): no change, D(R6C3) = {7}
+  942. arc (R6C3, R2C3): no change, D(R6C3) = {7}
+  943. arc (R6C3, R3C3): no change, D(R6C3) = {7}
+  944. arc (R6C3, R4C1): no change, D(R6C3) = {7}
+  945. arc (R6C3, R4C2): no change, D(R6C3) = {7}
+  946. arc (R6C3, R4C3): no change, D(R6C3) = {7}
+  947. arc (R6C3, R5C1): no change, D(R6C3) = {7}
+  948. arc (R6C3, R5C2): no change, D(R6C3) = {7}
+  949. arc (R6C3, R5C3): no change, D(R6C3) = {7}
+  950. arc (R6C3, R6C1): no change, D(R6C3) = {7}
+  951. arc (R6C3, R6C2): no change, D(R6C3) = {7}
+  952. arc (R6C3, R6C4): no change, D(R6C3) = {7}
+  953. arc (R6C3, R6C5): no change, D(R6C3) = {7}
+  954. arc (R6C3, R6C6): no change, D(R6C3) = {7}
+  955. arc (R6C3, R6C7): no change, D(R6C3) = {7}
+  956. arc (R6C3, R6C8): no change, D(R6C3) = {7}
+  957. arc (R6C3, R6C9): no change, D(R6C3) = {7}
+  958. arc (R6C3, R7C3): no change, D(R6C3) = {7}
+  959. arc (R6C3, R8C3): no change, D(R6C3) = {7}
+  960. arc (R6C3, R9C3): no change, D(R6C3) = {7}
+  961. arc (R6C4, R1C4): D(R6C4) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,6,7,8,9}   arcs added: (R2C4,R6C4) (R3C4,R6C4) (R4C4,R6C4) (R4C5,R6C4) (R4C6,R6C4) (R5C4,R6C4) (R5C5,R6C4) (R5C6,R6C4) (R6C1,R6C4) (R6C2,R6C4) (R6C3,R6C4)
+  962. arc (R6C4, R2C4): D(R6C4) {1,2,3,4,6,7,8,9} -> {1,2,3,4,6,7,9}   arcs added: (R1C4,R6C4)
+  963. arc (R6C4, R3C4): D(R6C4) {1,2,3,4,6,7,9} -> {1,2,3,6,7,9}   arcs added: none
+  964. arc (R6C4, R4C4): D(R6C4) {1,2,3,6,7,9} -> {2,3,6,7,9}   arcs added: none
+  965. arc (R6C4, R4C5): no change, D(R6C4) = {2,3,6,7,9}
+  966. arc (R6C4, R4C6): no change, D(R6C4) = {2,3,6,7,9}
+  967. arc (R6C4, R5C4): D(R6C4) {2,3,6,7,9} -> {2,3,6,9}   arcs added: none
+  968. arc (R6C4, R5C5): no change, D(R6C4) = {2,3,6,9}
+  969. arc (R6C4, R5C6): D(R6C4) {2,3,6,9} -> {3,6,9}   arcs added: none
+  970. arc (R6C4, R6C1): no change, D(R6C4) = {3,6,9}
+  971. arc (R6C4, R6C2): no change, D(R6C4) = {3,6,9}
+  972. arc (R6C4, R6C3): no change, D(R6C4) = {3,6,9}
+  973. arc (R6C4, R6C5): no change, D(R6C4) = {3,6,9}
+  974. arc (R6C4, R6C6): no change, D(R6C4) = {3,6,9}
+  975. arc (R6C4, R6C7): no change, D(R6C4) = {3,6,9}
+  976. arc (R6C4, R6C8): no change, D(R6C4) = {3,6,9}
+  977. arc (R6C4, R6C9): no change, D(R6C4) = {3,6,9}
+  978. arc (R6C4, R7C4): no change, D(R6C4) = {3,6,9}
+  979. arc (R6C4, R8C4): D(R6C4) {3,6,9} -> {3,9}   arcs added: none
+  980. arc (R6C4, R9C4): no change, D(R6C4) = {3,9}
+  981. arc (R6C5, R1C5): D(R6C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,8}   arcs added: (R2C5,R6C5) (R3C5,R6C5) (R4C4,R6C5) (R4C5,R6C5) (R4C6,R6C5) (R5C4,R6C5) (R5C5,R6C5) (R5C6,R6C5) (R6C1,R6C5) (R6C2,R6C5) (R6C3,R6C5) (R6C4,R6C5)
+  982. arc (R6C5, R2C5): D(R6C5) {1,2,3,4,5,6,7,8} -> {1,3,4,5,6,7,8}   arcs added: (R1C5,R6C5)
+  983. arc (R6C5, R3C5): D(R6C5) {1,3,4,5,6,7,8} -> {1,3,4,5,6,8}   arcs added: none
+  984. arc (R6C5, R4C4): D(R6C5) {1,3,4,5,6,8} -> {3,4,5,6,8}   arcs added: none
+  985. arc (R6C5, R4C5): no change, D(R6C5) = {3,4,5,6,8}
+  986. arc (R6C5, R4C6): D(R6C5) {3,4,5,6,8} -> {3,4,6,8}   arcs added: none
+  987. arc (R6C5, R5C4): no change, D(R6C5) = {3,4,6,8}
+  988. arc (R6C5, R5C5): no change, D(R6C5) = {3,4,6,8}
+  989. arc (R6C5, R5C6): no change, D(R6C5) = {3,4,6,8}
+  990. arc (R6C5, R6C1): D(R6C5) {3,4,6,8} -> {3,6,8}   arcs added: none
+  991. arc (R6C5, R6C2): no change, D(R6C5) = {3,6,8}
+  992. arc (R6C5, R6C3): no change, D(R6C5) = {3,6,8}
+  993. arc (R6C5, R6C4): no change, D(R6C5) = {3,6,8}
+  994. arc (R6C5, R6C6): no change, D(R6C5) = {3,6,8}
+  995. arc (R6C5, R6C7): no change, D(R6C5) = {3,6,8}
+  996. arc (R6C5, R6C8): no change, D(R6C5) = {3,6,8}
+  997. arc (R6C5, R6C9): no change, D(R6C5) = {3,6,8}
+  998. arc (R6C5, R7C5): D(R6C5) {3,6,8} -> {6,8}   arcs added: none
+  999. arc (R6C5, R8C5): no change, D(R6C5) = {6,8}
+ 1000. arc (R6C5, R9C5): no change, D(R6C5) = {6,8}
+ 1001. arc (R6C6, R1C6): D(R6C6) {1,2,3,4,5,6,7,8,9} -> {1,2,4,5,6,7,8,9}   arcs added: (R2C6,R6C6) (R3C6,R6C6) (R4C4,R6C6) (R4C5,R6C6) (R4C6,R6C6) (R5C4,R6C6) (R5C5,R6C6) (R5C6,R6C6) (R6C1,R6C6) (R6C2,R6C6) (R6C3,R6C6) (R6C4,R6C6) (R6C5,R6C6)
+ 1002. arc (R6C6, R2C6): D(R6C6) {1,2,4,5,6,7,8,9} -> {2,4,5,6,7,8,9}   arcs added: (R1C6,R6C6)
+ 1003. arc (R6C6, R3C6): D(R6C6) {2,4,5,6,7,8,9} -> {2,4,5,7,8,9}   arcs added: none
+ 1004. arc (R6C6, R4C4): no change, D(R6C6) = {2,4,5,7,8,9}
+ 1005. arc (R6C6, R4C5): no change, D(R6C6) = {2,4,5,7,8,9}
+ 1006. arc (R6C6, R4C6): D(R6C6) {2,4,5,7,8,9} -> {2,4,7,8,9}   arcs added: none
+ 1007. arc (R6C6, R5C4): D(R6C6) {2,4,7,8,9} -> {2,4,8,9}   arcs added: none
+ 1008. arc (R6C6, R5C5): no change, D(R6C6) = {2,4,8,9}
+ 1009. arc (R6C6, R5C6): D(R6C6) {2,4,8,9} -> {4,8,9}   arcs added: none
+ 1010. arc (R6C6, R6C1): D(R6C6) {4,8,9} -> {8,9}   arcs added: none
+ 1011. arc (R6C6, R6C2): no change, D(R6C6) = {8,9}
+ 1012. arc (R6C6, R6C3): no change, D(R6C6) = {8,9}
+ 1013. arc (R6C6, R6C4): no change, D(R6C6) = {8,9}
+ 1014. arc (R6C6, R6C5): no change, D(R6C6) = {8,9}
+ 1015. arc (R6C6, R6C7): no change, D(R6C6) = {8,9}
+ 1016. arc (R6C6, R6C8): no change, D(R6C6) = {8,9}
+ 1017. arc (R6C6, R6C9): no change, D(R6C6) = {8,9}
+ 1018. arc (R6C6, R7C6): no change, D(R6C6) = {8,9}
+ 1019. arc (R6C6, R8C6): no change, D(R6C6) = {8,9}
+ 1020. arc (R6C6, R9C6): D(R6C6) {8,9} -> {9}   arcs added: none
+       R6C6 -> 9  (only one value left)
+ 1021. arc (R6C7, R1C7): no change, D(R6C7) = {1,2,3,4,5,6,7,8,9}
+ 1022. arc (R6C7, R2C7): D(R6C7) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R1C7,R6C7) (R3C7,R6C7) (R4C7,R6C7) (R4C8,R6C7) (R4C9,R6C7) (R5C7,R6C7) (R5C8,R6C7) (R5C9,R6C7) (R6C1,R6C7) (R6C2,R6C7) (R6C3,R6C7) (R6C4,R6C7) (R6C5,R6C7) (R6C6,R6C7)
+ 1023. arc (R6C7, R3C7): D(R6C7) {1,2,3,4,5,6,8,9} -> {1,3,4,5,6,8,9}   arcs added: (R2C7,R6C7)
+ 1024. arc (R6C7, R4C7): D(R6C7) {1,3,4,5,6,8,9} -> {1,3,5,6,8,9}   arcs added: none
+ 1025. arc (R6C7, R4C8): D(R6C7) {1,3,5,6,8,9} -> {1,5,6,8,9}   arcs added: none
+ 1026. arc (R6C7, R4C9): no change, D(R6C7) = {1,5,6,8,9}
+ 1027. arc (R6C7, R5C7): D(R6C7) {1,5,6,8,9} -> {1,6,8,9}   arcs added: none
+ 1028. arc (R6C7, R5C8): D(R6C7) {1,6,8,9} -> {1,6,8}   arcs added: none
+ 1029. arc (R6C7, R5C9): D(R6C7) {1,6,8} -> {1,6}   arcs added: none
+ 1030. arc (R6C7, R6C1): no change, D(R6C7) = {1,6}
+ 1031. arc (R6C7, R6C2): no change, D(R6C7) = {1,6}
+ 1032. arc (R6C7, R6C3): no change, D(R6C7) = {1,6}
+ 1033. arc (R6C7, R6C4): no change, D(R6C7) = {1,6}
+ 1034. arc (R6C7, R6C5): no change, D(R6C7) = {1,6}
+ 1035. arc (R6C7, R6C6): no change, D(R6C7) = {1,6}
+ 1036. arc (R6C7, R6C8): no change, D(R6C7) = {1,6}
+ 1037. arc (R6C7, R6C9): no change, D(R6C7) = {1,6}
+ 1038. arc (R6C7, R7C7): no change, D(R6C7) = {1,6}
+ 1039. arc (R6C7, R8C7): no change, D(R6C7) = {1,6}
+ 1040. arc (R6C7, R9C7): no change, D(R6C7) = {1,6}
+ 1041. arc (R6C8, R1C8): D(R6C8) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R2C8,R6C8) (R3C8,R6C8) (R4C7,R6C8) (R4C8,R6C8) (R4C9,R6C8) (R5C7,R6C8) (R5C8,R6C8) (R5C9,R6C8) (R6C1,R6C8) (R6C2,R6C8) (R6C3,R6C8) (R6C4,R6C8) (R6C5,R6C8) (R6C6,R6C8) (R6C7,R6C8)
+ 1042. arc (R6C8, R2C8): D(R6C8) {1,2,3,5,6,7,8,9} -> {1,2,3,6,7,8,9}   arcs added: (R1C8,R6C8)
+ 1043. arc (R6C8, R3C8): D(R6C8) {1,2,3,6,7,8,9} -> {1,2,3,6,7,9}   arcs added: none
+ 1044. arc (R6C8, R4C7): no change, D(R6C8) = {1,2,3,6,7,9}
+ 1045. arc (R6C8, R4C8): D(R6C8) {1,2,3,6,7,9} -> {1,2,6,7,9}   arcs added: none
+ 1046. arc (R6C8, R4C9): D(R6C8) {1,2,6,7,9} -> {1,2,6,9}   arcs added: none
+ 1047. arc (R6C8, R5C7): no change, D(R6C8) = {1,2,6,9}
+ 1048. arc (R6C8, R5C8): D(R6C8) {1,2,6,9} -> {1,2,6}   arcs added: none
+ 1049. arc (R6C8, R5C9): no change, D(R6C8) = {1,2,6}
+ 1050. arc (R6C8, R6C1): no change, D(R6C8) = {1,2,6}
+ 1051. arc (R6C8, R6C2): no change, D(R6C8) = {1,2,6}
+ 1052. arc (R6C8, R6C3): no change, D(R6C8) = {1,2,6}
+ 1053. arc (R6C8, R6C4): no change, D(R6C8) = {1,2,6}
+ 1054. arc (R6C8, R6C5): no change, D(R6C8) = {1,2,6}
+ 1055. arc (R6C8, R6C6): no change, D(R6C8) = {1,2,6}
+ 1056. arc (R6C8, R6C7): no change, D(R6C8) = {1,2,6}
+ 1057. arc (R6C8, R6C9): D(R6C8) {1,2,6} -> {1,6}   arcs added: none
+ 1058. arc (R6C8, R7C8): no change, D(R6C8) = {1,6}
+ 1059. arc (R6C8, R8C8): no change, D(R6C8) = {1,6}
+ 1060. arc (R6C8, R9C8): no change, D(R6C8) = {1,6}
+ 1061. arc (R6C9, R1C9): no change, D(R6C9) = {2}
+ 1062. arc (R6C9, R2C9): no change, D(R6C9) = {2}
+ 1063. arc (R6C9, R3C9): no change, D(R6C9) = {2}
+ 1064. arc (R6C9, R4C7): no change, D(R6C9) = {2}
+ 1065. arc (R6C9, R4C8): no change, D(R6C9) = {2}
+ 1066. arc (R6C9, R4C9): no change, D(R6C9) = {2}
+ 1067. arc (R6C9, R5C7): no change, D(R6C9) = {2}
+ 1068. arc (R6C9, R5C8): no change, D(R6C9) = {2}
+ 1069. arc (R6C9, R5C9): no change, D(R6C9) = {2}
+ 1070. arc (R6C9, R6C1): no change, D(R6C9) = {2}
+ 1071. arc (R6C9, R6C2): no change, D(R6C9) = {2}
+ 1072. arc (R6C9, R6C3): no change, D(R6C9) = {2}
+ 1073. arc (R6C9, R6C4): no change, D(R6C9) = {2}
+ 1074. arc (R6C9, R6C5): no change, D(R6C9) = {2}
+ 1075. arc (R6C9, R6C6): no change, D(R6C9) = {2}
+ 1076. arc (R6C9, R6C7): no change, D(R6C9) = {2}
+ 1077. arc (R6C9, R6C8): no change, D(R6C9) = {2}
+ 1078. arc (R6C9, R7C9): no change, D(R6C9) = {2}
+ 1079. arc (R6C9, R8C9): no change, D(R6C9) = {2}
+ 1080. arc (R6C9, R9C9): no change, D(R6C9) = {2}
+ 1081. arc (R7C1, R1C1): no change, D(R7C1) = {5}
+ 1082. arc (R7C1, R2C1): no change, D(R7C1) = {5}
+ 1083. arc (R7C1, R3C1): no change, D(R7C1) = {5}
+ 1084. arc (R7C1, R4C1): no change, D(R7C1) = {5}
+ 1085. arc (R7C1, R5C1): no change, D(R7C1) = {5}
+ 1086. arc (R7C1, R6C1): no change, D(R7C1) = {5}
+ 1087. arc (R7C1, R7C2): no change, D(R7C1) = {5}
+ 1088. arc (R7C1, R7C3): no change, D(R7C1) = {5}
+ 1089. arc (R7C1, R7C4): no change, D(R7C1) = {5}
+ 1090. arc (R7C1, R7C5): no change, D(R7C1) = {5}
+ 1091. arc (R7C1, R7C6): no change, D(R7C1) = {5}
+ 1092. arc (R7C1, R7C7): no change, D(R7C1) = {5}
+ 1093. arc (R7C1, R7C8): no change, D(R7C1) = {5}
+ 1094. arc (R7C1, R7C9): no change, D(R7C1) = {5}
+ 1095. arc (R7C1, R8C1): no change, D(R7C1) = {5}
+ 1096. arc (R7C1, R8C2): no change, D(R7C1) = {5}
+ 1097. arc (R7C1, R8C3): no change, D(R7C1) = {5}
+ 1098. arc (R7C1, R9C1): no change, D(R7C1) = {5}
+ 1099. arc (R7C1, R9C2): no change, D(R7C1) = {5}
+ 1100. arc (R7C1, R9C3): no change, D(R7C1) = {5}
+ 1101. arc (R7C2, R1C2): no change, D(R7C2) = {2}
+ 1102. arc (R7C2, R2C2): no change, D(R7C2) = {2}
+ 1103. arc (R7C2, R3C2): no change, D(R7C2) = {2}
+ 1104. arc (R7C2, R4C2): no change, D(R7C2) = {2}
+ 1105. arc (R7C2, R5C2): no change, D(R7C2) = {2}
+ 1106. arc (R7C2, R6C2): no change, D(R7C2) = {2}
+ 1107. arc (R7C2, R7C1): no change, D(R7C2) = {2}
+ 1108. arc (R7C2, R7C3): no change, D(R7C2) = {2}
+ 1109. arc (R7C2, R7C4): no change, D(R7C2) = {2}
+ 1110. arc (R7C2, R7C5): no change, D(R7C2) = {2}
+ 1111. arc (R7C2, R7C6): no change, D(R7C2) = {2}
+ 1112. arc (R7C2, R7C7): no change, D(R7C2) = {2}
+ 1113. arc (R7C2, R7C8): no change, D(R7C2) = {2}
+ 1114. arc (R7C2, R7C9): no change, D(R7C2) = {2}
+ 1115. arc (R7C2, R8C1): no change, D(R7C2) = {2}
+ 1116. arc (R7C2, R8C2): no change, D(R7C2) = {2}
+ 1117. arc (R7C2, R8C3): no change, D(R7C2) = {2}
+ 1118. arc (R7C2, R9C1): no change, D(R7C2) = {2}
+ 1119. arc (R7C2, R9C2): no change, D(R7C2) = {2}
+ 1120. arc (R7C2, R9C3): no change, D(R7C2) = {2}
+ 1121. arc (R7C3, R1C3): D(R7C3) {1,2,3,4,5,6,7,8,9} -> {1,3,4,5,6,7,8,9}   arcs added: (R2C3,R7C3) (R3C3,R7C3) (R4C3,R7C3) (R5C3,R7C3) (R6C3,R7C3) (R7C1,R7C3) (R7C2,R7C3)
+ 1122. arc (R7C3, R2C3): D(R7C3) {1,3,4,5,6,7,8,9} -> {1,3,4,5,7,8,9}   arcs added: (R1C3,R7C3)
+ 1123. arc (R7C3, R3C3): D(R7C3) {1,3,4,5,7,8,9} -> {1,3,4,7,8,9}   arcs added: none
+ 1124. arc (R7C3, R4C3): D(R7C3) {1,3,4,7,8,9} -> {1,3,4,7,8}   arcs added: none
+ 1125. arc (R7C3, R5C3): D(R7C3) {1,3,4,7,8} -> {1,4,7,8}   arcs added: none
+ 1126. arc (R7C3, R6C3): D(R7C3) {1,4,7,8} -> {1,4,8}   arcs added: none
+ 1127. arc (R7C3, R7C1): no change, D(R7C3) = {1,4,8}
+ 1128. arc (R7C3, R7C2): no change, D(R7C3) = {1,4,8}
+ 1129. arc (R7C3, R7C4): no change, D(R7C3) = {1,4,8}
+ 1130. arc (R7C3, R7C5): no change, D(R7C3) = {1,4,8}
+ 1131. arc (R7C3, R7C6): no change, D(R7C3) = {1,4,8}
+ 1132. arc (R7C3, R7C7): no change, D(R7C3) = {1,4,8}
+ 1133. arc (R7C3, R7C8): no change, D(R7C3) = {1,4,8}
+ 1134. arc (R7C3, R7C9): no change, D(R7C3) = {1,4,8}
+ 1135. arc (R7C3, R8C1): no change, D(R7C3) = {1,4,8}
+ 1136. arc (R7C3, R8C2): no change, D(R7C3) = {1,4,8}
+ 1137. arc (R7C3, R8C3): D(R7C3) {1,4,8} -> {1,4}   arcs added: none
+ 1138. arc (R7C3, R9C1): no change, D(R7C3) = {1,4}
+ 1139. arc (R7C3, R9C2): no change, D(R7C3) = {1,4}
+ 1140. arc (R7C3, R9C3): no change, D(R7C3) = {1,4}
+ 1141. arc (R7C4, R1C4): D(R7C4) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,6,7,8,9}   arcs added: (R2C4,R7C4) (R3C4,R7C4) (R4C4,R7C4) (R5C4,R7C4) (R6C4,R7C4) (R7C1,R7C4) (R7C2,R7C4) (R7C3,R7C4)
+ 1142. arc (R7C4, R2C4): D(R7C4) {1,2,3,4,6,7,8,9} -> {1,2,3,4,6,7,9}   arcs added: (R1C4,R7C4)
+ 1143. arc (R7C4, R3C4): D(R7C4) {1,2,3,4,6,7,9} -> {1,2,3,6,7,9}   arcs added: none
+ 1144. arc (R7C4, R4C4): D(R7C4) {1,2,3,6,7,9} -> {2,3,6,7,9}   arcs added: none
+ 1145. arc (R7C4, R5C4): D(R7C4) {2,3,6,7,9} -> {2,3,6,9}   arcs added: none
+ 1146. arc (R7C4, R6C4): no change, D(R7C4) = {2,3,6,9}
+ 1147. arc (R7C4, R7C1): no change, D(R7C4) = {2,3,6,9}
+ 1148. arc (R7C4, R7C2): D(R7C4) {2,3,6,9} -> {3,6,9}   arcs added: none
+ 1149. arc (R7C4, R7C3): no change, D(R7C4) = {3,6,9}
+ 1150. arc (R7C4, R7C5): D(R7C4) {3,6,9} -> {6,9}   arcs added: none
+ 1151. arc (R7C4, R7C6): no change, D(R7C4) = {6,9}
+ 1152. arc (R7C4, R7C7): no change, D(R7C4) = {6,9}
+ 1153. arc (R7C4, R7C8): no change, D(R7C4) = {6,9}
+ 1154. arc (R7C4, R7C9): no change, D(R7C4) = {6,9}
+ 1155. arc (R7C4, R8C4): D(R7C4) {6,9} -> {9}   arcs added: none
+       R7C4 -> 9  (only one value left)
+ 1156. arc (R7C4, R8C5): no change, D(R7C4) = {9}
+ 1157. arc (R7C4, R8C6): no change, D(R7C4) = {9}
+ 1158. arc (R7C4, R9C4): no change, D(R7C4) = {9}
+ 1159. arc (R7C4, R9C5): no change, D(R7C4) = {9}
+ 1160. arc (R7C4, R9C6): no change, D(R7C4) = {9}
+ 1161. arc (R7C5, R1C5): no change, D(R7C5) = {3}
+ 1162. arc (R7C5, R2C5): no change, D(R7C5) = {3}
+ 1163. arc (R7C5, R3C5): no change, D(R7C5) = {3}
+ 1164. arc (R7C5, R4C5): no change, D(R7C5) = {3}
+ 1165. arc (R7C5, R5C5): no change, D(R7C5) = {3}
+ 1166. arc (R7C5, R6C5): no change, D(R7C5) = {3}
+ 1167. arc (R7C5, R7C1): no change, D(R7C5) = {3}
+ 1168. arc (R7C5, R7C2): no change, D(R7C5) = {3}
+ 1169. arc (R7C5, R7C3): no change, D(R7C5) = {3}
+ 1170. arc (R7C5, R7C4): no change, D(R7C5) = {3}
+ 1171. arc (R7C5, R7C6): no change, D(R7C5) = {3}
+ 1172. arc (R7C5, R7C7): no change, D(R7C5) = {3}
+ 1173. arc (R7C5, R7C8): no change, D(R7C5) = {3}
+ 1174. arc (R7C5, R7C9): no change, D(R7C5) = {3}
+ 1175. arc (R7C5, R8C4): no change, D(R7C5) = {3}
+ 1176. arc (R7C5, R8C5): no change, D(R7C5) = {3}
+ 1177. arc (R7C5, R8C6): no change, D(R7C5) = {3}
+ 1178. arc (R7C5, R9C4): no change, D(R7C5) = {3}
+ 1179. arc (R7C5, R9C5): no change, D(R7C5) = {3}
+ 1180. arc (R7C5, R9C6): no change, D(R7C5) = {3}
+ 1181. arc (R7C6, R1C6): D(R7C6) {1,2,3,4,5,6,7,8,9} -> {1,2,4,5,6,7,8,9}   arcs added: (R2C6,R7C6) (R3C6,R7C6) (R4C6,R7C6) (R5C6,R7C6) (R6C6,R7C6) (R7C1,R7C6) (R7C2,R7C6) (R7C3,R7C6) (R7C4,R7C6) (R7C5,R7C6)
+ 1182. arc (R7C6, R2C6): D(R7C6) {1,2,4,5,6,7,8,9} -> {2,4,5,6,7,8,9}   arcs added: (R1C6,R7C6)
+ 1183. arc (R7C6, R3C6): D(R7C6) {2,4,5,6,7,8,9} -> {2,4,5,7,8,9}   arcs added: none
+ 1184. arc (R7C6, R4C6): D(R7C6) {2,4,5,7,8,9} -> {2,4,7,8,9}   arcs added: none
+ 1185. arc (R7C6, R5C6): D(R7C6) {2,4,7,8,9} -> {4,7,8,9}   arcs added: none
+ 1186. arc (R7C6, R6C6): D(R7C6) {4,7,8,9} -> {4,7,8}   arcs added: none
+ 1187. arc (R7C6, R7C1): no change, D(R7C6) = {4,7,8}
+ 1188. arc (R7C6, R7C2): no change, D(R7C6) = {4,7,8}
+ 1189. arc (R7C6, R7C3): no change, D(R7C6) = {4,7,8}
+ 1190. arc (R7C6, R7C4): no change, D(R7C6) = {4,7,8}
+ 1191. arc (R7C6, R7C5): no change, D(R7C6) = {4,7,8}
+ 1192. arc (R7C6, R7C7): no change, D(R7C6) = {4,7,8}
+ 1193. arc (R7C6, R7C8): no change, D(R7C6) = {4,7,8}
+ 1194. arc (R7C6, R7C9): no change, D(R7C6) = {4,7,8}
+ 1195. arc (R7C6, R8C4): no change, D(R7C6) = {4,7,8}
+ 1196. arc (R7C6, R8C5): no change, D(R7C6) = {4,7,8}
+ 1197. arc (R7C6, R8C6): D(R7C6) {4,7,8} -> {7,8}   arcs added: none
+ 1198. arc (R7C6, R9C4): no change, D(R7C6) = {7,8}
+ 1199. arc (R7C6, R9C5): no change, D(R7C6) = {7,8}
+ 1200. arc (R7C6, R9C6): D(R7C6) {7,8} -> {7}   arcs added: none
+       R7C6 -> 7  (only one value left)
+ 1201. arc (R7C7, R1C7): no change, D(R7C7) = {1,2,3,4,5,6,7,8,9}
+ 1202. arc (R7C7, R2C7): D(R7C7) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R1C7,R7C7) (R3C7,R7C7) (R4C7,R7C7) (R5C7,R7C7) (R6C7,R7C7) (R7C1,R7C7) (R7C2,R7C7) (R7C3,R7C7) (R7C4,R7C7) (R7C5,R7C7) (R7C6,R7C7)
+ 1203. arc (R7C7, R3C7): D(R7C7) {1,2,3,4,5,6,8,9} -> {1,3,4,5,6,8,9}   arcs added: (R2C7,R7C7)
+ 1204. arc (R7C7, R4C7): D(R7C7) {1,3,4,5,6,8,9} -> {1,3,5,6,8,9}   arcs added: none
+ 1205. arc (R7C7, R5C7): D(R7C7) {1,3,5,6,8,9} -> {1,3,6,8,9}   arcs added: none
+ 1206. arc (R7C7, R6C7): no change, D(R7C7) = {1,3,6,8,9}
+ 1207. arc (R7C7, R7C1): no change, D(R7C7) = {1,3,6,8,9}
+ 1208. arc (R7C7, R7C2): no change, D(R7C7) = {1,3,6,8,9}
+ 1209. arc (R7C7, R7C3): no change, D(R7C7) = {1,3,6,8,9}
+ 1210. arc (R7C7, R7C4): D(R7C7) {1,3,6,8,9} -> {1,3,6,8}   arcs added: none
+ 1211. arc (R7C7, R7C5): D(R7C7) {1,3,6,8} -> {1,6,8}   arcs added: none
+ 1212. arc (R7C7, R7C6): no change, D(R7C7) = {1,6,8}
+ 1213. arc (R7C7, R7C8): no change, D(R7C7) = {1,6,8}
+ 1214. arc (R7C7, R7C9): no change, D(R7C7) = {1,6,8}
+ 1215. arc (R7C7, R8C7): no change, D(R7C7) = {1,6,8}
+ 1216. arc (R7C7, R8C8): no change, D(R7C7) = {1,6,8}
+ 1217. arc (R7C7, R8C9): D(R7C7) {1,6,8} -> {6,8}   arcs added: none
+ 1218. arc (R7C7, R9C7): no change, D(R7C7) = {6,8}
+ 1219. arc (R7C7, R9C8): no change, D(R7C7) = {6,8}
+ 1220. arc (R7C7, R9C9): no change, D(R7C7) = {6,8}
+ 1221. arc (R7C8, R1C8): D(R7C8) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R2C8,R7C8) (R3C8,R7C8) (R4C8,R7C8) (R5C8,R7C8) (R6C8,R7C8) (R7C1,R7C8) (R7C2,R7C8) (R7C3,R7C8) (R7C4,R7C8) (R7C5,R7C8) (R7C6,R7C8) (R7C7,R7C8)
+ 1222. arc (R7C8, R2C8): D(R7C8) {1,2,3,5,6,7,8,9} -> {1,2,3,6,7,8,9}   arcs added: (R1C8,R7C8)
+ 1223. arc (R7C8, R3C8): D(R7C8) {1,2,3,6,7,8,9} -> {1,2,3,6,7,9}   arcs added: none
+ 1224. arc (R7C8, R4C8): D(R7C8) {1,2,3,6,7,9} -> {1,2,6,7,9}   arcs added: none
+ 1225. arc (R7C8, R5C8): D(R7C8) {1,2,6,7,9} -> {1,2,6,7}   arcs added: none
+ 1226. arc (R7C8, R6C8): no change, D(R7C8) = {1,2,6,7}
+ 1227. arc (R7C8, R7C1): no change, D(R7C8) = {1,2,6,7}
+ 1228. arc (R7C8, R7C2): D(R7C8) {1,2,6,7} -> {1,6,7}   arcs added: none
+ 1229. arc (R7C8, R7C3): no change, D(R7C8) = {1,6,7}
+ 1230. arc (R7C8, R7C4): no change, D(R7C8) = {1,6,7}
+ 1231. arc (R7C8, R7C5): no change, D(R7C8) = {1,6,7}
+ 1232. arc (R7C8, R7C6): D(R7C8) {1,6,7} -> {1,6}   arcs added: none
+ 1233. arc (R7C8, R7C7): no change, D(R7C8) = {1,6}
+ 1234. arc (R7C8, R7C9): no change, D(R7C8) = {1,6}
+ 1235. arc (R7C8, R8C7): no change, D(R7C8) = {1,6}
+ 1236. arc (R7C8, R8C8): no change, D(R7C8) = {1,6}
+ 1237. arc (R7C8, R8C9): D(R7C8) {1,6} -> {6}   arcs added: none
+       R7C8 -> 6  (only one value left)
+ 1238. arc (R7C8, R9C7): no change, D(R7C8) = {6}
+ 1239. arc (R7C8, R9C8): no change, D(R7C8) = {6}
+ 1240. arc (R7C8, R9C9): no change, D(R7C8) = {6}
+ 1241. arc (R7C9, R1C9): D(R7C9) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,7,8,9}   arcs added: (R2C9,R7C9) (R3C9,R7C9) (R4C9,R7C9) (R5C9,R7C9) (R6C9,R7C9) (R7C1,R7C9) (R7C2,R7C9) (R7C3,R7C9) (R7C4,R7C9) (R7C5,R7C9) (R7C6,R7C9) (R7C7,R7C9) (R7C8,R7C9)
+ 1242. arc (R7C9, R2C9): D(R7C9) {1,2,3,4,5,7,8,9} -> {1,2,3,4,5,7,8}   arcs added: (R1C9,R7C9)
+ 1243. arc (R7C9, R3C9): D(R7C9) {1,2,3,4,5,7,8} -> {1,2,4,5,7,8}   arcs added: none
+ 1244. arc (R7C9, R4C9): D(R7C9) {1,2,4,5,7,8} -> {1,2,4,5,8}   arcs added: none
+ 1245. arc (R7C9, R5C9): D(R7C9) {1,2,4,5,8} -> {1,2,4,5}   arcs added: none
+ 1246. arc (R7C9, R6C9): D(R7C9) {1,2,4,5} -> {1,4,5}   arcs added: none
+ 1247. arc (R7C9, R7C1): D(R7C9) {1,4,5} -> {1,4}   arcs added: none
+ 1248. arc (R7C9, R7C2): no change, D(R7C9) = {1,4}
+ 1249. arc (R7C9, R7C3): no change, D(R7C9) = {1,4}
+ 1250. arc (R7C9, R7C4): no change, D(R7C9) = {1,4}
+ 1251. arc (R7C9, R7C5): no change, D(R7C9) = {1,4}
+ 1252. arc (R7C9, R7C6): no change, D(R7C9) = {1,4}
+ 1253. arc (R7C9, R7C7): no change, D(R7C9) = {1,4}
+ 1254. arc (R7C9, R7C8): no change, D(R7C9) = {1,4}
+ 1255. arc (R7C9, R8C7): no change, D(R7C9) = {1,4}
+ 1256. arc (R7C9, R8C8): no change, D(R7C9) = {1,4}
+ 1257. arc (R7C9, R8C9): D(R7C9) {1,4} -> {4}   arcs added: none
+       R7C9 -> 4  (only one value left)
+ 1258. arc (R7C9, R9C7): no change, D(R7C9) = {4}
+ 1259. arc (R7C9, R9C8): no change, D(R7C9) = {4}
+ 1260. arc (R7C9, R9C9): no change, D(R7C9) = {4}
+ 1261. arc (R8C1, R1C1): D(R8C1) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,9}   arcs added: (R2C1,R8C1) (R3C1,R8C1) (R4C1,R8C1) (R5C1,R8C1) (R6C1,R8C1) (R7C1,R8C1) (R7C2,R8C1) (R7C3,R8C1)
+ 1262. arc (R8C1, R2C1): D(R8C1) {1,2,3,4,5,6,7,9} -> {1,2,4,5,6,7,9}   arcs added: (R1C1,R8C1)
+ 1263. arc (R8C1, R3C1): D(R8C1) {1,2,4,5,6,7,9} -> {2,4,5,6,7,9}   arcs added: none
+ 1264. arc (R8C1, R4C1): D(R8C1) {2,4,5,6,7,9} -> {4,5,6,7,9}   arcs added: none
+ 1265. arc (R8C1, R5C1): D(R8C1) {4,5,6,7,9} -> {4,5,7,9}   arcs added: none
+ 1266. arc (R8C1, R6C1): D(R8C1) {4,5,7,9} -> {5,7,9}   arcs added: none
+ 1267. arc (R8C1, R7C1): D(R8C1) {5,7,9} -> {7,9}   arcs added: none
+ 1268. arc (R8C1, R7C2): no change, D(R8C1) = {7,9}
+ 1269. arc (R8C1, R7C3): no change, D(R8C1) = {7,9}
+ 1270. arc (R8C1, R8C2): no change, D(R8C1) = {7,9}
+ 1271. arc (R8C1, R8C3): no change, D(R8C1) = {7,9}
+ 1272. arc (R8C1, R8C4): no change, D(R8C1) = {7,9}
+ 1273. arc (R8C1, R8C5): no change, D(R8C1) = {7,9}
+ 1274. arc (R8C1, R8C6): no change, D(R8C1) = {7,9}
+ 1275. arc (R8C1, R8C7): no change, D(R8C1) = {7,9}
+ 1276. arc (R8C1, R8C8): no change, D(R8C1) = {7,9}
+ 1277. arc (R8C1, R8C9): no change, D(R8C1) = {7,9}
+ 1278. arc (R8C1, R9C1): D(R8C1) {7,9} -> {7}   arcs added: none
+       R8C1 -> 7  (only one value left)
+ 1279. arc (R8C1, R9C2): no change, D(R8C1) = {7}
+ 1280. arc (R8C1, R9C3): no change, D(R8C1) = {7}
+ 1281. arc (R8C2, R1C2): D(R8C2) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R2C2,R8C2) (R3C2,R8C2) (R4C2,R8C2) (R5C2,R8C2) (R6C2,R8C2) (R7C1,R8C2) (R7C2,R8C2) (R7C3,R8C2) (R8C1,R8C2)
+ 1282. arc (R8C2, R2C2): no change, D(R8C2) = {1,2,3,4,5,6,8,9}
+ 1283. arc (R8C2, R3C2): D(R8C2) {1,2,3,4,5,6,8,9} -> {1,2,3,4,5,6,8}   arcs added: (R1C2,R8C2)
+ 1284. arc (R8C2, R4C2): D(R8C2) {1,2,3,4,5,6,8} -> {1,2,3,4,5,6}   arcs added: none
+ 1285. arc (R8C2, R5C2): D(R8C2) {1,2,3,4,5,6} -> {2,3,4,5,6}   arcs added: none
+ 1286. arc (R8C2, R6C2): D(R8C2) {2,3,4,5,6} -> {2,3,4,6}   arcs added: none
+ 1287. arc (R8C2, R7C1): no change, D(R8C2) = {2,3,4,6}
+ 1288. arc (R8C2, R7C2): D(R8C2) {2,3,4,6} -> {3,4,6}   arcs added: none
+ 1289. arc (R8C2, R7C3): no change, D(R8C2) = {3,4,6}
+ 1290. arc (R8C2, R8C1): no change, D(R8C2) = {3,4,6}
+ 1291. arc (R8C2, R8C3): no change, D(R8C2) = {3,4,6}
+ 1292. arc (R8C2, R8C4): D(R8C2) {3,4,6} -> {3,4}   arcs added: none
+ 1293. arc (R8C2, R8C5): no change, D(R8C2) = {3,4}
+ 1294. arc (R8C2, R8C6): D(R8C2) {3,4} -> {3}   arcs added: none
+       R8C2 -> 3  (only one value left)
+ 1295. arc (R8C2, R8C7): no change, D(R8C2) = {3}
+ 1296. arc (R8C2, R8C8): no change, D(R8C2) = {3}
+ 1297. arc (R8C2, R8C9): no change, D(R8C2) = {3}
+ 1298. arc (R8C2, R9C1): no change, D(R8C2) = {3}
+ 1299. arc (R8C2, R9C2): no change, D(R8C2) = {3}
+ 1300. arc (R8C2, R9C3): no change, D(R8C2) = {3}
+ 1301. arc (R8C3, R1C3): no change, D(R8C3) = {8}
+ 1302. arc (R8C3, R2C3): no change, D(R8C3) = {8}
+ 1303. arc (R8C3, R3C3): no change, D(R8C3) = {8}
+ 1304. arc (R8C3, R4C3): no change, D(R8C3) = {8}
+ 1305. arc (R8C3, R5C3): no change, D(R8C3) = {8}
+ 1306. arc (R8C3, R6C3): no change, D(R8C3) = {8}
+ 1307. arc (R8C3, R7C1): no change, D(R8C3) = {8}
+ 1308. arc (R8C3, R7C2): no change, D(R8C3) = {8}
+ 1309. arc (R8C3, R7C3): no change, D(R8C3) = {8}
+ 1310. arc (R8C3, R8C1): no change, D(R8C3) = {8}
+ 1311. arc (R8C3, R8C2): no change, D(R8C3) = {8}
+ 1312. arc (R8C3, R8C4): no change, D(R8C3) = {8}
+ 1313. arc (R8C3, R8C5): no change, D(R8C3) = {8}
+ 1314. arc (R8C3, R8C6): no change, D(R8C3) = {8}
+ 1315. arc (R8C3, R8C7): no change, D(R8C3) = {8}
+ 1316. arc (R8C3, R8C8): no change, D(R8C3) = {8}
+ 1317. arc (R8C3, R8C9): no change, D(R8C3) = {8}
+ 1318. arc (R8C3, R9C1): no change, D(R8C3) = {8}
+ 1319. arc (R8C3, R9C2): no change, D(R8C3) = {8}
+ 1320. arc (R8C3, R9C3): no change, D(R8C3) = {8}
+ 1321. arc (R8C4, R1C4): no change, D(R8C4) = {6}
+ 1322. arc (R8C4, R2C4): no change, D(R8C4) = {6}
+ 1323. arc (R8C4, R3C4): no change, D(R8C4) = {6}
+ 1324. arc (R8C4, R4C4): no change, D(R8C4) = {6}
+ 1325. arc (R8C4, R5C4): no change, D(R8C4) = {6}
+ 1326. arc (R8C4, R6C4): no change, D(R8C4) = {6}
+ 1327. arc (R8C4, R7C4): no change, D(R8C4) = {6}
+ 1328. arc (R8C4, R7C5): no change, D(R8C4) = {6}
+ 1329. arc (R8C4, R7C6): no change, D(R8C4) = {6}
+ 1330. arc (R8C4, R8C1): no change, D(R8C4) = {6}
+ 1331. arc (R8C4, R8C2): no change, D(R8C4) = {6}
+ 1332. arc (R8C4, R8C3): no change, D(R8C4) = {6}
+ 1333. arc (R8C4, R8C5): no change, D(R8C4) = {6}
+ 1334. arc (R8C4, R8C6): no change, D(R8C4) = {6}
+ 1335. arc (R8C4, R8C7): no change, D(R8C4) = {6}
+ 1336. arc (R8C4, R8C8): no change, D(R8C4) = {6}
+ 1337. arc (R8C4, R8C9): no change, D(R8C4) = {6}
+ 1338. arc (R8C4, R9C4): no change, D(R8C4) = {6}
+ 1339. arc (R8C4, R9C5): no change, D(R8C4) = {6}
+ 1340. arc (R8C4, R9C6): no change, D(R8C4) = {6}
+ 1341. arc (R8C5, R1C5): D(R8C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,8}   arcs added: (R2C5,R8C5) (R3C5,R8C5) (R4C5,R8C5) (R5C5,R8C5) (R6C5,R8C5) (R7C4,R8C5) (R7C5,R8C5) (R7C6,R8C5) (R8C1,R8C5) (R8C2,R8C5) (R8C3,R8C5) (R8C4,R8C5)
+ 1342. arc (R8C5, R2C5): D(R8C5) {1,2,3,4,5,6,7,8} -> {1,3,4,5,6,7,8}   arcs added: (R1C5,R8C5)
+ 1343. arc (R8C5, R3C5): D(R8C5) {1,3,4,5,6,7,8} -> {1,3,4,5,6,8}   arcs added: none
+ 1344. arc (R8C5, R4C5): no change, D(R8C5) = {1,3,4,5,6,8}
+ 1345. arc (R8C5, R5C5): no change, D(R8C5) = {1,3,4,5,6,8}
+ 1346. arc (R8C5, R6C5): no change, D(R8C5) = {1,3,4,5,6,8}
+ 1347. arc (R8C5, R7C4): no change, D(R8C5) = {1,3,4,5,6,8}
+ 1348. arc (R8C5, R7C5): D(R8C5) {1,3,4,5,6,8} -> {1,4,5,6,8}   arcs added: none
+ 1349. arc (R8C5, R7C6): no change, D(R8C5) = {1,4,5,6,8}
+ 1350. arc (R8C5, R8C1): no change, D(R8C5) = {1,4,5,6,8}
+ 1351. arc (R8C5, R8C2): no change, D(R8C5) = {1,4,5,6,8}
+ 1352. arc (R8C5, R8C3): D(R8C5) {1,4,5,6,8} -> {1,4,5,6}   arcs added: none
+ 1353. arc (R8C5, R8C4): D(R8C5) {1,4,5,6} -> {1,4,5}   arcs added: none
+ 1354. arc (R8C5, R8C6): D(R8C5) {1,4,5} -> {1,5}   arcs added: none
+ 1355. arc (R8C5, R8C7): no change, D(R8C5) = {1,5}
+ 1356. arc (R8C5, R8C8): no change, D(R8C5) = {1,5}
+ 1357. arc (R8C5, R8C9): D(R8C5) {1,5} -> {5}   arcs added: none
+       R8C5 -> 5  (only one value left)
+ 1358. arc (R8C5, R9C4): no change, D(R8C5) = {5}
+ 1359. arc (R8C5, R9C5): no change, D(R8C5) = {5}
+ 1360. arc (R8C5, R9C6): no change, D(R8C5) = {5}
+ 1361. arc (R8C6, R1C6): no change, D(R8C6) = {4}
+ 1362. arc (R8C6, R2C6): no change, D(R8C6) = {4}
+ 1363. arc (R8C6, R3C6): no change, D(R8C6) = {4}
+ 1364. arc (R8C6, R4C6): no change, D(R8C6) = {4}
+ 1365. arc (R8C6, R5C6): no change, D(R8C6) = {4}
+ 1366. arc (R8C6, R6C6): no change, D(R8C6) = {4}
+ 1367. arc (R8C6, R7C4): no change, D(R8C6) = {4}
+ 1368. arc (R8C6, R7C5): no change, D(R8C6) = {4}
+ 1369. arc (R8C6, R7C6): no change, D(R8C6) = {4}
+ 1370. arc (R8C6, R8C1): no change, D(R8C6) = {4}
+ 1371. arc (R8C6, R8C2): no change, D(R8C6) = {4}
+ 1372. arc (R8C6, R8C3): no change, D(R8C6) = {4}
+ 1373. arc (R8C6, R8C4): no change, D(R8C6) = {4}
+ 1374. arc (R8C6, R8C5): no change, D(R8C6) = {4}
+ 1375. arc (R8C6, R8C7): no change, D(R8C6) = {4}
+ 1376. arc (R8C6, R8C8): no change, D(R8C6) = {4}
+ 1377. arc (R8C6, R8C9): no change, D(R8C6) = {4}
+ 1378. arc (R8C6, R9C4): no change, D(R8C6) = {4}
+ 1379. arc (R8C6, R9C5): no change, D(R8C6) = {4}
+ 1380. arc (R8C6, R9C6): no change, D(R8C6) = {4}
+ 1381. arc (R8C7, R1C7): no change, D(R8C7) = {1,2,3,4,5,6,7,8,9}
+ 1382. arc (R8C7, R2C7): D(R8C7) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R1C7,R8C7) (R3C7,R8C7) (R4C7,R8C7) (R5C7,R8C7) (R6C7,R8C7) (R7C7,R8C7) (R7C8,R8C7) (R7C9,R8C7) (R8C1,R8C7) (R8C2,R8C7) (R8C3,R8C7) (R8C4,R8C7) (R8C5,R8C7) (R8C6,R8C7)
+ 1383. arc (R8C7, R3C7): D(R8C7) {1,2,3,4,5,6,8,9} -> {1,3,4,5,6,8,9}   arcs added: (R2C7,R8C7)
+ 1384. arc (R8C7, R4C7): D(R8C7) {1,3,4,5,6,8,9} -> {1,3,5,6,8,9}   arcs added: none
+ 1385. arc (R8C7, R5C7): D(R8C7) {1,3,5,6,8,9} -> {1,3,6,8,9}   arcs added: none
+ 1386. arc (R8C7, R6C7): no change, D(R8C7) = {1,3,6,8,9}
+ 1387. arc (R8C7, R7C7): no change, D(R8C7) = {1,3,6,8,9}
+ 1388. arc (R8C7, R7C8): D(R8C7) {1,3,6,8,9} -> {1,3,8,9}   arcs added: none
+ 1389. arc (R8C7, R7C9): no change, D(R8C7) = {1,3,8,9}
+ 1390. arc (R8C7, R8C1): no change, D(R8C7) = {1,3,8,9}
+ 1391. arc (R8C7, R8C2): D(R8C7) {1,3,8,9} -> {1,8,9}   arcs added: none
+ 1392. arc (R8C7, R8C3): D(R8C7) {1,8,9} -> {1,9}   arcs added: none
+ 1393. arc (R8C7, R8C4): no change, D(R8C7) = {1,9}
+ 1394. arc (R8C7, R8C5): no change, D(R8C7) = {1,9}
+ 1395. arc (R8C7, R8C6): no change, D(R8C7) = {1,9}
+ 1396. arc (R8C7, R8C8): no change, D(R8C7) = {1,9}
+ 1397. arc (R8C7, R8C9): D(R8C7) {1,9} -> {9}   arcs added: none
+       R8C7 -> 9  (only one value left)
+ 1398. arc (R8C7, R9C7): no change, D(R8C7) = {9}
+ 1399. arc (R8C7, R9C8): no change, D(R8C7) = {9}
+ 1400. arc (R8C7, R9C9): no change, D(R8C7) = {9}
+ 1401. arc (R8C8, R1C8): D(R8C8) {1,2,3,4,5,6,7,8,9} -> {1,2,3,5,6,7,8,9}   arcs added: (R2C8,R8C8) (R3C8,R8C8) (R4C8,R8C8) (R5C8,R8C8) (R6C8,R8C8) (R7C7,R8C8) (R7C8,R8C8) (R7C9,R8C8) (R8C1,R8C8) (R8C2,R8C8) (R8C3,R8C8) (R8C4,R8C8) (R8C5,R8C8) (R8C6,R8C8) (R8C7,R8C8)
+ 1402. arc (R8C8, R2C8): D(R8C8) {1,2,3,5,6,7,8,9} -> {1,2,3,6,7,8,9}   arcs added: (R1C8,R8C8)
+ 1403. arc (R8C8, R3C8): D(R8C8) {1,2,3,6,7,8,9} -> {1,2,3,6,7,9}   arcs added: none
+ 1404. arc (R8C8, R4C8): D(R8C8) {1,2,3,6,7,9} -> {1,2,6,7,9}   arcs added: none
+ 1405. arc (R8C8, R5C8): D(R8C8) {1,2,6,7,9} -> {1,2,6,7}   arcs added: none
+ 1406. arc (R8C8, R6C8): no change, D(R8C8) = {1,2,6,7}
+ 1407. arc (R8C8, R7C7): no change, D(R8C8) = {1,2,6,7}
+ 1408. arc (R8C8, R7C8): D(R8C8) {1,2,6,7} -> {1,2,7}   arcs added: none
+ 1409. arc (R8C8, R7C9): no change, D(R8C8) = {1,2,7}
+ 1410. arc (R8C8, R8C1): D(R8C8) {1,2,7} -> {1,2}   arcs added: none
+ 1411. arc (R8C8, R8C2): no change, D(R8C8) = {1,2}
+ 1412. arc (R8C8, R8C3): no change, D(R8C8) = {1,2}
+ 1413. arc (R8C8, R8C4): no change, D(R8C8) = {1,2}
+ 1414. arc (R8C8, R8C5): no change, D(R8C8) = {1,2}
+ 1415. arc (R8C8, R8C6): no change, D(R8C8) = {1,2}
+ 1416. arc (R8C8, R8C7): no change, D(R8C8) = {1,2}
+ 1417. arc (R8C8, R8C9): D(R8C8) {1,2} -> {2}   arcs added: none
+       R8C8 -> 2  (only one value left)
+ 1418. arc (R8C8, R9C7): no change, D(R8C8) = {2}
+ 1419. arc (R8C8, R9C8): no change, D(R8C8) = {2}
+ 1420. arc (R8C8, R9C9): no change, D(R8C8) = {2}
+ 1421. arc (R8C9, R1C9): no change, D(R8C9) = {1}
+ 1422. arc (R8C9, R2C9): no change, D(R8C9) = {1}
+ 1423. arc (R8C9, R3C9): no change, D(R8C9) = {1}
+ 1424. arc (R8C9, R4C9): no change, D(R8C9) = {1}
+ 1425. arc (R8C9, R5C9): no change, D(R8C9) = {1}
+ 1426. arc (R8C9, R6C9): no change, D(R8C9) = {1}
+ 1427. arc (R8C9, R7C7): no change, D(R8C9) = {1}
+ 1428. arc (R8C9, R7C8): no change, D(R8C9) = {1}
+ 1429. arc (R8C9, R7C9): no change, D(R8C9) = {1}
+ 1430. arc (R8C9, R8C1): no change, D(R8C9) = {1}
+ 1431. arc (R8C9, R8C2): no change, D(R8C9) = {1}
+ 1432. arc (R8C9, R8C3): no change, D(R8C9) = {1}
+ 1433. arc (R8C9, R8C4): no change, D(R8C9) = {1}
+ 1434. arc (R8C9, R8C5): no change, D(R8C9) = {1}
+ 1435. arc (R8C9, R8C6): no change, D(R8C9) = {1}
+ 1436. arc (R8C9, R8C7): no change, D(R8C9) = {1}
+ 1437. arc (R8C9, R8C8): no change, D(R8C9) = {1}
+ 1438. arc (R8C9, R9C7): no change, D(R8C9) = {1}
+ 1439. arc (R8C9, R9C8): no change, D(R8C9) = {1}
+ 1440. arc (R8C9, R9C9): no change, D(R8C9) = {1}
+ 1441. arc (R9C1, R1C1): no change, D(R9C1) = {9}
+ 1442. arc (R9C1, R2C1): no change, D(R9C1) = {9}
+ 1443. arc (R9C1, R3C1): no change, D(R9C1) = {9}
+ 1444. arc (R9C1, R4C1): no change, D(R9C1) = {9}
+ 1445. arc (R9C1, R5C1): no change, D(R9C1) = {9}
+ 1446. arc (R9C1, R6C1): no change, D(R9C1) = {9}
+ 1447. arc (R9C1, R7C1): no change, D(R9C1) = {9}
+ 1448. arc (R9C1, R7C2): no change, D(R9C1) = {9}
+ 1449. arc (R9C1, R7C3): no change, D(R9C1) = {9}
+ 1450. arc (R9C1, R8C1): no change, D(R9C1) = {9}
+ 1451. arc (R9C1, R8C2): no change, D(R9C1) = {9}
+ 1452. arc (R9C1, R8C3): no change, D(R9C1) = {9}
+ 1453. arc (R9C1, R9C2): no change, D(R9C1) = {9}
+ 1454. arc (R9C1, R9C3): no change, D(R9C1) = {9}
+ 1455. arc (R9C1, R9C4): no change, D(R9C1) = {9}
+ 1456. arc (R9C1, R9C5): no change, D(R9C1) = {9}
+ 1457. arc (R9C1, R9C6): no change, D(R9C1) = {9}
+ 1458. arc (R9C1, R9C7): no change, D(R9C1) = {9}
+ 1459. arc (R9C1, R9C8): no change, D(R9C1) = {9}
+ 1460. arc (R9C1, R9C9): no change, D(R9C1) = {9}
+ 1461. arc (R9C2, R1C2): D(R9C2) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R2C2,R9C2) (R3C2,R9C2) (R4C2,R9C2) (R5C2,R9C2) (R6C2,R9C2) (R7C1,R9C2) (R7C2,R9C2) (R7C3,R9C2) (R8C1,R9C2) (R8C2,R9C2) (R8C3,R9C2) (R9C1,R9C2)
+ 1462. arc (R9C2, R2C2): no change, D(R9C2) = {1,2,3,4,5,6,8,9}
+ 1463. arc (R9C2, R3C2): D(R9C2) {1,2,3,4,5,6,8,9} -> {1,2,3,4,5,6,8}   arcs added: (R1C2,R9C2)
+ 1464. arc (R9C2, R4C2): D(R9C2) {1,2,3,4,5,6,8} -> {1,2,3,4,5,6}   arcs added: none
+ 1465. arc (R9C2, R5C2): D(R9C2) {1,2,3,4,5,6} -> {2,3,4,5,6}   arcs added: none
+ 1466. arc (R9C2, R6C2): D(R9C2) {2,3,4,5,6} -> {2,3,4,6}   arcs added: none
+ 1467. arc (R9C2, R7C1): no change, D(R9C2) = {2,3,4,6}
+ 1468. arc (R9C2, R7C2): D(R9C2) {2,3,4,6} -> {3,4,6}   arcs added: none
+ 1469. arc (R9C2, R7C3): no change, D(R9C2) = {3,4,6}
+ 1470. arc (R9C2, R8C1): no change, D(R9C2) = {3,4,6}
+ 1471. arc (R9C2, R8C2): D(R9C2) {3,4,6} -> {4,6}   arcs added: none
+ 1472. arc (R9C2, R8C3): no change, D(R9C2) = {4,6}
+ 1473. arc (R9C2, R9C1): no change, D(R9C2) = {4,6}
+ 1474. arc (R9C2, R9C3): no change, D(R9C2) = {4,6}
+ 1475. arc (R9C2, R9C4): no change, D(R9C2) = {4,6}
+ 1476. arc (R9C2, R9C5): no change, D(R9C2) = {4,6}
+ 1477. arc (R9C2, R9C6): no change, D(R9C2) = {4,6}
+ 1478. arc (R9C2, R9C7): no change, D(R9C2) = {4,6}
+ 1479. arc (R9C2, R9C8): no change, D(R9C2) = {4,6}
+ 1480. arc (R9C2, R9C9): no change, D(R9C2) = {4,6}
+ 1481. arc (R9C3, R1C3): D(R9C3) {1,2,3,4,5,6,7,8,9} -> {1,3,4,5,6,7,8,9}   arcs added: (R2C3,R9C3) (R3C3,R9C3) (R4C3,R9C3) (R5C3,R9C3) (R6C3,R9C3) (R7C1,R9C3) (R7C2,R9C3) (R7C3,R9C3) (R8C1,R9C3) (R8C2,R9C3) (R8C3,R9C3) (R9C1,R9C3) (R9C2,R9C3)
+ 1482. arc (R9C3, R2C3): D(R9C3) {1,3,4,5,6,7,8,9} -> {1,3,4,5,7,8,9}   arcs added: (R1C3,R9C3)
+ 1483. arc (R9C3, R3C3): D(R9C3) {1,3,4,5,7,8,9} -> {1,3,4,7,8,9}   arcs added: none
+ 1484. arc (R9C3, R4C3): D(R9C3) {1,3,4,7,8,9} -> {1,3,4,7,8}   arcs added: none
+ 1485. arc (R9C3, R5C3): D(R9C3) {1,3,4,7,8} -> {1,4,7,8}   arcs added: none
+ 1486. arc (R9C3, R6C3): D(R9C3) {1,4,7,8} -> {1,4,8}   arcs added: none
+ 1487. arc (R9C3, R7C1): no change, D(R9C3) = {1,4,8}
+ 1488. arc (R9C3, R7C2): no change, D(R9C3) = {1,4,8}
+ 1489. arc (R9C3, R7C3): no change, D(R9C3) = {1,4,8}
+ 1490. arc (R9C3, R8C1): no change, D(R9C3) = {1,4,8}
+ 1491. arc (R9C3, R8C2): no change, D(R9C3) = {1,4,8}
+ 1492. arc (R9C3, R8C3): D(R9C3) {1,4,8} -> {1,4}   arcs added: none
+ 1493. arc (R9C3, R9C1): no change, D(R9C3) = {1,4}
+ 1494. arc (R9C3, R9C2): no change, D(R9C3) = {1,4}
+ 1495. arc (R9C3, R9C4): no change, D(R9C3) = {1,4}
+ 1496. arc (R9C3, R9C5): no change, D(R9C3) = {1,4}
+ 1497. arc (R9C3, R9C6): no change, D(R9C3) = {1,4}
+ 1498. arc (R9C3, R9C7): no change, D(R9C3) = {1,4}
+ 1499. arc (R9C3, R9C8): no change, D(R9C3) = {1,4}
+ 1500. arc (R9C3, R9C9): no change, D(R9C3) = {1,4}
+ 1501. arc (R9C4, R1C4): D(R9C4) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,6,7,8,9}   arcs added: (R2C4,R9C4) (R3C4,R9C4) (R4C4,R9C4) (R5C4,R9C4) (R6C4,R9C4) (R7C4,R9C4) (R7C5,R9C4) (R7C6,R9C4) (R8C4,R9C4) (R8C5,R9C4) (R8C6,R9C4) (R9C1,R9C4) (R9C2,R9C4) (R9C3,R9C4)
+ 1502. arc (R9C4, R2C4): D(R9C4) {1,2,3,4,6,7,8,9} -> {1,2,3,4,6,7,9}   arcs added: (R1C4,R9C4)
+ 1503. arc (R9C4, R3C4): D(R9C4) {1,2,3,4,6,7,9} -> {1,2,3,6,7,9}   arcs added: none
+ 1504. arc (R9C4, R4C4): D(R9C4) {1,2,3,6,7,9} -> {2,3,6,7,9}   arcs added: none
+ 1505. arc (R9C4, R5C4): D(R9C4) {2,3,6,7,9} -> {2,3,6,9}   arcs added: none
+ 1506. arc (R9C4, R6C4): no change, D(R9C4) = {2,3,6,9}
+ 1507. arc (R9C4, R7C4): D(R9C4) {2,3,6,9} -> {2,3,6}   arcs added: none
+ 1508. arc (R9C4, R7C5): D(R9C4) {2,3,6} -> {2,6}   arcs added: none
+ 1509. arc (R9C4, R7C6): no change, D(R9C4) = {2,6}
+ 1510. arc (R9C4, R8C4): D(R9C4) {2,6} -> {2}   arcs added: none
+       R9C4 -> 2  (only one value left)
+ 1511. arc (R9C4, R8C5): no change, D(R9C4) = {2}
+ 1512. arc (R9C4, R8C6): no change, D(R9C4) = {2}
+ 1513. arc (R9C4, R9C1): no change, D(R9C4) = {2}
+ 1514. arc (R9C4, R9C2): no change, D(R9C4) = {2}
+ 1515. arc (R9C4, R9C3): no change, D(R9C4) = {2}
+ 1516. arc (R9C4, R9C5): no change, D(R9C4) = {2}
+ 1517. arc (R9C4, R9C6): no change, D(R9C4) = {2}
+ 1518. arc (R9C4, R9C7): no change, D(R9C4) = {2}
+ 1519. arc (R9C4, R9C8): no change, D(R9C4) = {2}
+ 1520. arc (R9C4, R9C9): no change, D(R9C4) = {2}
+ 1521. arc (R9C5, R1C5): D(R9C5) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,7,8}   arcs added: (R2C5,R9C5) (R3C5,R9C5) (R4C5,R9C5) (R5C5,R9C5) (R6C5,R9C5) (R7C4,R9C5) (R7C5,R9C5) (R7C6,R9C5) (R8C4,R9C5) (R8C5,R9C5) (R8C6,R9C5) (R9C1,R9C5) (R9C2,R9C5) (R9C3,R9C5) (R9C4,R9C5)
+ 1522. arc (R9C5, R2C5): D(R9C5) {1,2,3,4,5,6,7,8} -> {1,3,4,5,6,7,8}   arcs added: (R1C5,R9C5)
+ 1523. arc (R9C5, R3C5): D(R9C5) {1,3,4,5,6,7,8} -> {1,3,4,5,6,8}   arcs added: none
+ 1524. arc (R9C5, R4C5): no change, D(R9C5) = {1,3,4,5,6,8}
+ 1525. arc (R9C5, R5C5): no change, D(R9C5) = {1,3,4,5,6,8}
+ 1526. arc (R9C5, R6C5): no change, D(R9C5) = {1,3,4,5,6,8}
+ 1527. arc (R9C5, R7C4): no change, D(R9C5) = {1,3,4,5,6,8}
+ 1528. arc (R9C5, R7C5): D(R9C5) {1,3,4,5,6,8} -> {1,4,5,6,8}   arcs added: none
+ 1529. arc (R9C5, R7C6): no change, D(R9C5) = {1,4,5,6,8}
+ 1530. arc (R9C5, R8C4): D(R9C5) {1,4,5,6,8} -> {1,4,5,8}   arcs added: none
+ 1531. arc (R9C5, R8C5): D(R9C5) {1,4,5,8} -> {1,4,8}   arcs added: none
+ 1532. arc (R9C5, R8C6): D(R9C5) {1,4,8} -> {1,8}   arcs added: none
+ 1533. arc (R9C5, R9C1): no change, D(R9C5) = {1,8}
+ 1534. arc (R9C5, R9C2): no change, D(R9C5) = {1,8}
+ 1535. arc (R9C5, R9C3): no change, D(R9C5) = {1,8}
+ 1536. arc (R9C5, R9C4): no change, D(R9C5) = {1,8}
+ 1537. arc (R9C5, R9C6): D(R9C5) {1,8} -> {1}   arcs added: none
+       R9C5 -> 1  (only one value left)
+ 1538. arc (R9C5, R9C7): no change, D(R9C5) = {1}
+ 1539. arc (R9C5, R9C8): no change, D(R9C5) = {1}
+ 1540. arc (R9C5, R9C9): no change, D(R9C5) = {1}
+ 1541. arc (R9C6, R1C6): no change, D(R9C6) = {8}
+ 1542. arc (R9C6, R2C6): no change, D(R9C6) = {8}
+ 1543. arc (R9C6, R3C6): no change, D(R9C6) = {8}
+ 1544. arc (R9C6, R4C6): no change, D(R9C6) = {8}
+ 1545. arc (R9C6, R5C6): no change, D(R9C6) = {8}
+ 1546. arc (R9C6, R6C6): no change, D(R9C6) = {8}
+ 1547. arc (R9C6, R7C4): no change, D(R9C6) = {8}
+ 1548. arc (R9C6, R7C5): no change, D(R9C6) = {8}
+ 1549. arc (R9C6, R7C6): no change, D(R9C6) = {8}
+ 1550. arc (R9C6, R8C4): no change, D(R9C6) = {8}
+ 1551. arc (R9C6, R8C5): no change, D(R9C6) = {8}
+ 1552. arc (R9C6, R8C6): no change, D(R9C6) = {8}
+ 1553. arc (R9C6, R9C1): no change, D(R9C6) = {8}
+ 1554. arc (R9C6, R9C2): no change, D(R9C6) = {8}
+ 1555. arc (R9C6, R9C3): no change, D(R9C6) = {8}
+ 1556. arc (R9C6, R9C4): no change, D(R9C6) = {8}
+ 1557. arc (R9C6, R9C5): no change, D(R9C6) = {8}
+ 1558. arc (R9C6, R9C7): no change, D(R9C6) = {8}
+ 1559. arc (R9C6, R9C8): no change, D(R9C6) = {8}
+ 1560. arc (R9C6, R9C9): no change, D(R9C6) = {8}
+ 1561. arc (R9C7, R1C7): no change, D(R9C7) = {1,2,3,4,5,6,7,8,9}
+ 1562. arc (R9C7, R2C7): D(R9C7) {1,2,3,4,5,6,7,8,9} -> {1,2,3,4,5,6,8,9}   arcs added: (R1C7,R9C7) (R3C7,R9C7) (R4C7,R9C7) (R5C7,R9C7) (R6C7,R9C7) (R7C7,R9C7) (R7C8,R9C7) (R7C9,R9C7) (R8C7,R9C7) (R8C8,R9C7) (R8C9,R9C7) (R9C1,R9C7) (R9C2,R9C7) (R9C3,R9C7) (R9C4,R9C7) (R9C5,R9C7) (R9C6,R9C7)
+ 1563. arc (R9C7, R3C7): D(R9C7) {1,2,3,4,5,6,8,9} -> {1,3,4,5,6,8,9}   arcs added: (R2C7,R9C7)
+ 1564. arc (R9C7, R4C7): D(R9C7) {1,3,4,5,6,8,9} -> {1,3,5,6,8,9}   arcs added: none
+ 1565. arc (R9C7, R5C7): D(R9C7) {1,3,5,6,8,9} -> {1,3,6,8,9}   arcs added: none
+ 1566. arc (R9C7, R6C7): no change, D(R9C7) = {1,3,6,8,9}
+ 1567. arc (R9C7, R7C7): no change, D(R9C7) = {1,3,6,8,9}
+ 1568. arc (R9C7, R7C8): D(R9C7) {1,3,6,8,9} -> {1,3,8,9}   arcs added: none
+ 1569. arc (R9C7, R7C9): no change, D(R9C7) = {1,3,8,9}
+ 1570. arc (R9C7, R8C7): D(R9C7) {1,3,8,9} -> {1,3,8}   arcs added: none
+ 1571. arc (R9C7, R8C8): no change, D(R9C7) = {1,3,8}
+ 1572. arc (R9C7, R8C9): D(R9C7) {1,3,8} -> {3,8}   arcs added: none
+ 1573. arc (R9C7, R9C1): no change, D(R9C7) = {3,8}
+ 1574. arc (R9C7, R9C2): no change, D(R9C7) = {3,8}
+ 1575. arc (R9C7, R9C3): no change, D(R9C7) = {3,8}
+ 1576. arc (R9C7, R9C4): no change, D(R9C7) = {3,8}
+ 1577. arc (R9C7, R9C5): no change, D(R9C7) = {3,8}
+ 1578. arc (R9C7, R9C6): D(R9C7) {3,8} -> {3}   arcs added: none
+       R9C7 -> 3  (only one value left)
+ 1579. arc (R9C7, R9C8): no change, D(R9C7) = {3}
+ 1580. arc (R9C7, R9C9): no change, D(R9C7) = {3}
+ 1581. arc (R9C8, R1C8): no change, D(R9C8) = {7}
+ 1582. arc (R9C8, R2C8): no change, D(R9C8) = {7}
+ 1583. arc (R9C8, R3C8): no change, D(R9C8) = {7}
+ 1584. arc (R9C8, R4C8): no change, D(R9C8) = {7}
+ 1585. arc (R9C8, R5C8): no change, D(R9C8) = {7}
+ 1586. arc (R9C8, R6C8): no change, D(R9C8) = {7}
+ 1587. arc (R9C8, R7C7): no change, D(R9C8) = {7}
+ 1588. arc (R9C8, R7C8): no change, D(R9C8) = {7}
+ 1589. arc (R9C8, R7C9): no change, D(R9C8) = {7}
+ 1590. arc (R9C8, R8C7): no change, D(R9C8) = {7}
+ 1591. arc (R9C8, R8C8): no change, D(R9C8) = {7}
+ 1592. arc (R9C8, R8C9): no change, D(R9C8) = {7}
+ 1593. arc (R9C8, R9C1): no change, D(R9C8) = {7}
+ 1594. arc (R9C8, R9C2): no change, D(R9C8) = {7}
+ 1595. arc (R9C8, R9C3): no change, D(R9C8) = {7}
+ 1596. arc (R9C8, R9C4): no change, D(R9C8) = {7}
+ 1597. arc (R9C8, R9C5): no change, D(R9C8) = {7}
+ 1598. arc (R9C8, R9C6): no change, D(R9C8) = {7}
+ 1599. arc (R9C8, R9C7): no change, D(R9C8) = {7}
+ 1600. arc (R9C8, R9C9): no change, D(R9C8) = {7}
+ 1601. arc (R9C9, R1C9): no change, D(R9C9) = {5}
+ 1602. arc (R9C9, R2C9): no change, D(R9C9) = {5}
+ 1603. arc (R9C9, R3C9): no change, D(R9C9) = {5}
+ 1604. arc (R9C9, R4C9): no change, D(R9C9) = {5}
+ 1605. arc (R9C9, R5C9): no change, D(R9C9) = {5}
+ 1606. arc (R9C9, R6C9): no change, D(R9C9) = {5}
+ 1607. arc (R9C9, R7C7): no change, D(R9C9) = {5}
+ 1608. arc (R9C9, R7C8): no change, D(R9C9) = {5}
+ 1609. arc (R9C9, R7C9): no change, D(R9C9) = {5}
+ 1610. arc (R9C9, R8C7): no change, D(R9C9) = {5}
+ 1611. arc (R9C9, R8C8): no change, D(R9C9) = {5}
+ 1612. arc (R9C9, R8C9): no change, D(R9C9) = {5}
+ 1613. arc (R9C9, R9C1): no change, D(R9C9) = {5}
+ 1614. arc (R9C9, R9C2): no change, D(R9C9) = {5}
+ 1615. arc (R9C9, R9C3): no change, D(R9C9) = {5}
+ 1616. arc (R9C9, R9C4): no change, D(R9C9) = {5}
+ 1617. arc (R9C9, R9C5): no change, D(R9C9) = {5}
+ 1618. arc (R9C9, R9C6): no change, D(R9C9) = {5}
+ 1619. arc (R9C9, R9C7): no change, D(R9C9) = {5}
+ 1620. arc (R9C9, R9C8): no change, D(R9C9) = {5}
+ 1621. arc (R1C2, R1C5): no change, D(R1C2) = {7}
+ 1622. arc (R1C3, R1C5): no change, D(R1C3) = {2}
+ 1623. arc (R1C4, R1C5): no change, D(R1C4) = {5}
+ 1624. arc (R1C1, R1C5): no change, D(R1C1) = {8}
+ 1625. arc (R1C2, R1C7): no change, D(R1C2) = {7}
+ 1626. arc (R1C3, R1C7): no change, D(R1C3) = {2}
+ 1627. arc (R1C4, R1C7): no change, D(R1C4) = {5}
+ 1628. arc (R1C5, R1C7): no change, D(R1C5) = {9}
+ 1629. arc (R1C6, R1C7): no change, D(R1C6) = {3}
+ 1630. arc (R1C1, R1C7): no change, D(R1C1) = {8}
+ 1631. arc (R1C2, R1C9): no change, D(R1C2) = {7}
+ 1632. arc (R1C3, R1C9): no change, D(R1C3) = {2}
+ 1633. arc (R1C4, R1C9): no change, D(R1C4) = {5}
+ 1634. arc (R1C5, R1C9): no change, D(R1C5) = {9}
+ 1635. arc (R1C6, R1C9): no change, D(R1C6) = {3}
+ 1636. arc (R1C7, R1C9): D(R1C7) {1,6} -> {1}   arcs added: (R1C1,R1C7) (R1C2,R1C7) (R1C3,R1C7) (R1C4,R1C7) (R1C5,R1C7) (R1C6,R1C7) (R1C8,R1C7) (R2C7,R1C7) (R2C8,R1C7) (R2C9,R1C7) (R3C7,R1C7) (R3C8,R1C7) (R3C9,R1C7) (R4C7,R1C7) (R5C7,R1C7) (R6C7,R1C7) (R7C7,R1C7) (R8C7,R1C7) (R9C7,R1C7)
+       R1C7 -> 1  (only one value left)
+ 1637. arc (R1C8, R1C9): no change, D(R1C8) = {4}
+ 1638. arc (R1C1, R1C9): no change, D(R1C1) = {8}
+ 1639. arc (R1C2, R2C2): no change, D(R1C2) = {7}
+ 1640. arc (R1C3, R2C2): no change, D(R1C3) = {2}
+ 1641. arc (R2C1, R2C2): no change, D(R2C1) = {3}
+ 1642. arc (R1C1, R2C2): no change, D(R1C1) = {8}
+ 1643. arc (R1C7, R2C8): no change, D(R1C7) = {1}
+ 1644. arc (R1C9, R2C8): no change, D(R1C9) = {6}
+ 1645. arc (R2C1, R2C8): no change, D(R2C1) = {3}
+ 1646. arc (R2C2, R2C8): no change, D(R2C2) = {4,9}
+ 1647. arc (R2C3, R2C8): no change, D(R2C3) = {6}
+ 1648. arc (R2C4, R2C8): no change, D(R2C4) = {8}
+ 1649. arc (R2C5, R2C8): no change, D(R2C5) = {2}
+ 1650. arc (R2C6, R2C8): no change, D(R2C6) = {1}
+ 1651. arc (R2C7, R2C8): no change, D(R2C7) = {7}
+ 1652. arc (R1C8, R2C8): no change, D(R1C8) = {4}
+ 1653. arc (R1C7, R2C9): no change, D(R1C7) = {1}
+ 1654. arc (R1C9, R2C9): no change, D(R1C9) = {6}
+ 1655. arc (R2C1, R2C9): no change, D(R2C1) = {3}
+ 1656. arc (R2C2, R2C9): D(R2C2) {4,9} -> {4}   arcs added: (R1C1,R2C2) (R1C2,R2C2) (R1C3,R2C2) (R2C1,R2C2) (R2C3,R2C2) (R2C4,R2C2) (R2C5,R2C2) (R2C6,R2C2) (R2C7,R2C2) (R2C8,R2C2) (R3C1,R2C2) (R3C2,R2C2) (R3C3,R2C2) (R4C2,R2C2) (R5C2,R2C2) (R6C2,R2C2) (R7C2,R2C2) (R8C2,R2C2) (R9C2,R2C2)
+       R2C2 -> 4  (only one value left)
+ 1657. arc (R2C3, R2C9): no change, D(R2C3) = {6}
+ 1658. arc (R2C4, R2C9): no change, D(R2C4) = {8}
+ 1659. arc (R2C5, R2C9): no change, D(R2C5) = {2}
+ 1660. arc (R2C6, R2C9): no change, D(R2C6) = {1}
+ 1661. arc (R2C7, R2C9): no change, D(R2C7) = {7}
+ 1662. arc (R2C8, R2C9): no change, D(R2C8) = {5}
+ 1663. arc (R1C8, R2C9): no change, D(R1C8) = {4}
+ 1664. arc (R1C2, R3C2): no change, D(R1C2) = {7}
+ 1665. arc (R1C3, R3C2): no change, D(R1C3) = {2}
+ 1666. arc (R2C1, R3C2): no change, D(R2C1) = {3}
+ 1667. arc (R2C2, R3C2): no change, D(R2C2) = {4}
+ 1668. arc (R2C3, R3C2): no change, D(R2C3) = {6}
+ 1669. arc (R3C1, R3C2): no change, D(R3C1) = {1}
+ 1670. arc (R1C1, R3C2): no change, D(R1C1) = {8}
+ 1671. arc (R1C2, R3C3): no change, D(R1C2) = {7}
+ 1672. arc (R1C3, R3C3): no change, D(R1C3) = {2}
+ 1673. arc (R2C1, R3C3): no change, D(R2C1) = {3}
+ 1674. arc (R2C2, R3C3): no change, D(R2C2) = {4}
+ 1675. arc (R2C3, R3C3): no change, D(R2C3) = {6}
+ 1676. arc (R3C1, R3C3): no change, D(R3C1) = {1}
+ 1677. arc (R3C2, R3C3): no change, D(R3C2) = {9}
+ 1678. arc (R1C1, R3C3): no change, D(R1C1) = {8}
+ 1679. arc (R1C5, R3C5): no change, D(R1C5) = {9}
+ 1680. arc (R1C6, R3C5): no change, D(R1C6) = {3}
+ 1681. arc (R2C4, R3C5): no change, D(R2C4) = {8}
+ 1682. arc (R2C5, R3C5): no change, D(R2C5) = {2}
+ 1683. arc (R2C6, R3C5): no change, D(R2C6) = {1}
+ 1684. arc (R3C1, R3C5): no change, D(R3C1) = {1}
+ 1685. arc (R3C2, R3C5): no change, D(R3C2) = {9}
+ 1686. arc (R3C3, R3C5): no change, D(R3C3) = {5}
+ 1687. arc (R3C4, R3C5): no change, D(R3C4) = {4}
+ 1688. arc (R1C4, R3C5): no change, D(R1C4) = {5}
+ 1689. arc (R1C7, R3C9): no change, D(R1C7) = {1}
+ 1690. arc (R1C9, R3C9): no change, D(R1C9) = {6}
+ 1691. arc (R2C7, R3C9): no change, D(R2C7) = {7}
+ 1692. arc (R2C8, R3C9): no change, D(R2C8) = {5}
+ 1693. arc (R2C9, R3C9): no change, D(R2C9) = {9}
+ 1694. arc (R3C1, R3C9): no change, D(R3C1) = {1}
+ 1695. arc (R3C2, R3C9): no change, D(R3C2) = {9}
+ 1696. arc (R3C3, R3C9): no change, D(R3C3) = {5}
+ 1697. arc (R3C4, R3C9): no change, D(R3C4) = {4}
+ 1698. arc (R3C5, R3C9): no change, D(R3C5) = {7}
+ 1699. arc (R3C6, R3C9): no change, D(R3C6) = {6}
+ 1700. arc (R3C7, R3C9): no change, D(R3C7) = {2}
+ 1701. arc (R3C8, R3C9): no change, D(R3C8) = {8}
+ 1702. arc (R1C8, R3C9): no change, D(R1C8) = {4}
+ 1703. arc (R2C3, R4C3): no change, D(R2C3) = {6}
+ 1704. arc (R3C3, R4C3): no change, D(R3C3) = {5}
+ 1705. arc (R4C1, R4C3): no change, D(R4C1) = {2}
+ 1706. arc (R4C2, R4C3): no change, D(R4C2) = {8}
+ 1707. arc (R1C3, R4C3): no change, D(R1C3) = {2}
+ 1708. arc (R2C5, R4C5): no change, D(R2C5) = {2}
+ 1709. arc (R3C5, R4C5): no change, D(R3C5) = {7}
+ 1710. arc (R4C1, R4C5): no change, D(R4C1) = {2}
+ 1711. arc (R4C2, R4C5): no change, D(R4C2) = {8}
+ 1712. arc (R4C3, R4C5): no change, D(R4C3) = {9}
+ 1713. arc (R4C4, R4C5): no change, D(R4C4) = {1}
+ 1714. arc (R1C5, R4C5): no change, D(R1C5) = {9}
+ 1715. arc (R2C6, R4C6): no change, D(R2C6) = {1}
+ 1716. arc (R3C6, R4C6): no change, D(R3C6) = {6}
+ 1717. arc (R4C1, R4C6): no change, D(R4C1) = {2}
+ 1718. arc (R4C2, R4C6): no change, D(R4C2) = {8}
+ 1719. arc (R4C3, R4C6): no change, D(R4C3) = {9}
+ 1720. arc (R4C4, R4C6): no change, D(R4C4) = {1}
+ 1721. arc (R4C5, R4C6): D(R4C5) {5,6} -> {6}   arcs added: (R1C5,R4C5) (R2C5,R4C5) (R3C5,R4C5) (R4C1,R4C5) (R4C2,R4C5) (R4C3,R4C5) (R4C4,R4C5) (R4C7,R4C5) (R4C8,R4C5) (R4C9,R4C5) (R5C4,R4C5) (R5C5,R4C5) (R5C6,R4C5) (R6C4,R4C5) (R6C5,R4C5) (R6C6,R4C5) (R7C5,R4C5) (R8C5,R4C5) (R9C5,R4C5)
+       R4C5 -> 6  (only one value left)
+ 1722. arc (R1C6, R4C6): no change, D(R1C6) = {3}
+ 1723. arc (R2C9, R4C9): no change, D(R2C9) = {9}
+ 1724. arc (R3C9, R4C9): no change, D(R3C9) = {3}
+ 1725. arc (R4C1, R4C9): no change, D(R4C1) = {2}
+ 1726. arc (R4C2, R4C9): no change, D(R4C2) = {8}
+ 1727. arc (R4C3, R4C9): no change, D(R4C3) = {9}
+ 1728. arc (R4C4, R4C9): no change, D(R4C4) = {1}
+ 1729. arc (R4C5, R4C9): no change, D(R4C5) = {6}
+ 1730. arc (R4C6, R4C9): no change, D(R4C6) = {5}
+ 1731. arc (R4C7, R4C9): no change, D(R4C7) = {4}
+ 1732. arc (R4C8, R4C9): no change, D(R4C8) = {3}
+ 1733. arc (R1C9, R4C9): no change, D(R1C9) = {6}
+ 1734. arc (R2C1, R5C1): no change, D(R2C1) = {3}
+ 1735. arc (R3C1, R5C1): no change, D(R3C1) = {1}
+ 1736. arc (R4C1, R5C1): no change, D(R4C1) = {2}
+ 1737. arc (R4C2, R5C1): no change, D(R4C2) = {8}
+ 1738. arc (R4C3, R5C1): no change, D(R4C3) = {9}
+ 1739. arc (R1C1, R5C1): no change, D(R1C1) = {8}
+ 1740. arc (R2C2, R5C2): no change, D(R2C2) = {4}
+ 1741. arc (R3C2, R5C2): no change, D(R3C2) = {9}
+ 1742. arc (R4C1, R5C2): no change, D(R4C1) = {2}
+ 1743. arc (R4C2, R5C2): no change, D(R4C2) = {8}
+ 1744. arc (R4C3, R5C2): no change, D(R4C3) = {9}
+ 1745. arc (R5C1, R5C2): no change, D(R5C1) = {6}
+ 1746. arc (R1C2, R5C2): no change, D(R1C2) = {7}
+ 1747. arc (R2C5, R5C5): no change, D(R2C5) = {2}
+ 1748. arc (R3C5, R5C5): no change, D(R3C5) = {7}
+ 1749. arc (R4C4, R5C5): no change, D(R4C4) = {1}
+ 1750. arc (R4C5, R5C5): no change, D(R4C5) = {6}
+ 1751. arc (R4C6, R5C5): no change, D(R4C6) = {5}
+ 1752. arc (R5C1, R5C5): no change, D(R5C1) = {6}
+ 1753. arc (R5C2, R5C5): no change, D(R5C2) = {1}
+ 1754. arc (R5C3, R5C5): no change, D(R5C3) = {3}
+ 1755. arc (R5C4, R5C5): no change, D(R5C4) = {7}
+ 1756. arc (R1C5, R5C5): no change, D(R1C5) = {9}
+ 1757. arc (R2C6, R5C6): no change, D(R2C6) = {1}
+ 1758. arc (R3C6, R5C6): no change, D(R3C6) = {6}
+ 1759. arc (R4C4, R5C6): no change, D(R4C4) = {1}
+ 1760. arc (R4C5, R5C6): no change, D(R4C5) = {6}
+ 1761. arc (R4C6, R5C6): no change, D(R4C6) = {5}
+ 1762. arc (R5C1, R5C6): no change, D(R5C1) = {6}
+ 1763. arc (R5C2, R5C6): no change, D(R5C2) = {1}
+ 1764. arc (R5C3, R5C6): no change, D(R5C3) = {3}
+ 1765. arc (R5C4, R5C6): no change, D(R5C4) = {7}
+ 1766. arc (R5C5, R5C6): no change, D(R5C5) = {4,8}
+ 1767. arc (R1C6, R5C6): no change, D(R1C6) = {3}
+ 1768. arc (R2C9, R5C9): no change, D(R2C9) = {9}
+ 1769. arc (R3C9, R5C9): no change, D(R3C9) = {3}
+ 1770. arc (R4C7, R5C9): no change, D(R4C7) = {4}
+ 1771. arc (R4C8, R5C9): no change, D(R4C8) = {3}
+ 1772. arc (R4C9, R5C9): no change, D(R4C9) = {7}
+ 1773. arc (R5C1, R5C9): no change, D(R5C1) = {6}
+ 1774. arc (R5C2, R5C9): no change, D(R5C2) = {1}
+ 1775. arc (R5C3, R5C9): no change, D(R5C3) = {3}
+ 1776. arc (R5C4, R5C9): no change, D(R5C4) = {7}
+ 1777. arc (R5C5, R5C9): D(R5C5) {4,8} -> {4}   arcs added: (R1C5,R5C5) (R2C5,R5C5) (R3C5,R5C5) (R4C4,R5C5) (R4C5,R5C5) (R4C6,R5C5) (R5C1,R5C5) (R5C2,R5C5) (R5C3,R5C5) (R5C4,R5C5) (R5C6,R5C5) (R5C7,R5C5) (R5C8,R5C5) (R6C4,R5C5) (R6C5,R5C5) (R6C6,R5C5) (R7C5,R5C5) (R8C5,R5C5) (R9C5,R5C5)
+       R5C5 -> 4  (only one value left)
+ 1778. arc (R5C6, R5C9): no change, D(R5C6) = {2}
+ 1779. arc (R5C7, R5C9): no change, D(R5C7) = {5}
+ 1780. arc (R5C8, R5C9): no change, D(R5C8) = {9}
+ 1781. arc (R1C9, R5C9): no change, D(R1C9) = {6}
+ 1782. arc (R2C4, R6C4): no change, D(R2C4) = {8}
+ 1783. arc (R3C4, R6C4): no change, D(R3C4) = {4}
+ 1784. arc (R4C4, R6C4): no change, D(R4C4) = {1}
+ 1785. arc (R4C5, R6C4): no change, D(R4C5) = {6}
+ 1786. arc (R4C6, R6C4): no change, D(R4C6) = {5}
+ 1787. arc (R5C4, R6C4): no change, D(R5C4) = {7}
+ 1788. arc (R5C5, R6C4): no change, D(R5C5) = {4}
+ 1789. arc (R5C6, R6C4): no change, D(R5C6) = {2}
+ 1790. arc (R6C1, R6C4): no change, D(R6C1) = {4}
+ 1791. arc (R6C2, R6C4): no change, D(R6C2) = {5}
+ 1792. arc (R6C3, R6C4): no change, D(R6C3) = {7}
+ 1793. arc (R1C4, R6C4): no change, D(R1C4) = {5}
+ 1794. arc (R2C5, R6C5): no change, D(R2C5) = {2}
+ 1795. arc (R3C5, R6C5): no change, D(R3C5) = {7}
+ 1796. arc (R4C4, R6C5): no change, D(R4C4) = {1}
+ 1797. arc (R4C5, R6C5): no change, D(R4C5) = {6}
+ 1798. arc (R4C6, R6C5): no change, D(R4C6) = {5}
+ 1799. arc (R5C4, R6C5): no change, D(R5C4) = {7}
+ 1800. arc (R5C5, R6C5): no change, D(R5C5) = {4}
+ 1801. arc (R5C6, R6C5): no change, D(R5C6) = {2}
+ 1802. arc (R6C1, R6C5): no change, D(R6C1) = {4}
+ 1803. arc (R6C2, R6C5): no change, D(R6C2) = {5}
+ 1804. arc (R6C3, R6C5): no change, D(R6C3) = {7}
+ 1805. arc (R6C4, R6C5): no change, D(R6C4) = {3,9}
+ 1806. arc (R1C5, R6C5): no change, D(R1C5) = {9}
+ 1807. arc (R2C6, R6C6): no change, D(R2C6) = {1}
+ 1808. arc (R3C6, R6C6): no change, D(R3C6) = {6}
+ 1809. arc (R4C4, R6C6): no change, D(R4C4) = {1}
+ 1810. arc (R4C5, R6C6): no change, D(R4C5) = {6}
+ 1811. arc (R4C6, R6C6): no change, D(R4C6) = {5}
+ 1812. arc (R5C4, R6C6): no change, D(R5C4) = {7}
+ 1813. arc (R5C5, R6C6): no change, D(R5C5) = {4}
+ 1814. arc (R5C6, R6C6): no change, D(R5C6) = {2}
+ 1815. arc (R6C1, R6C6): no change, D(R6C1) = {4}
+ 1816. arc (R6C2, R6C6): no change, D(R6C2) = {5}
+ 1817. arc (R6C3, R6C6): no change, D(R6C3) = {7}
+ 1818. arc (R6C4, R6C6): D(R6C4) {3,9} -> {3}   arcs added: (R1C4,R6C4) (R2C4,R6C4) (R3C4,R6C4) (R4C4,R6C4) (R4C5,R6C4) (R4C6,R6C4) (R5C4,R6C4) (R5C5,R6C4) (R5C6,R6C4) (R6C1,R6C4) (R6C2,R6C4) (R6C3,R6C4) (R6C5,R6C4) (R6C7,R6C4) (R6C8,R6C4) (R6C9,R6C4) (R7C4,R6C4) (R8C4,R6C4) (R9C4,R6C4)
+       R6C4 -> 3  (only one value left)
+ 1819. arc (R6C5, R6C6): no change, D(R6C5) = {6,8}
+ 1820. arc (R1C6, R6C6): no change, D(R1C6) = {3}
+ 1821. arc (R1C7, R6C7): no change, D(R1C7) = {1}
+ 1822. arc (R3C7, R6C7): no change, D(R3C7) = {2}
+ 1823. arc (R4C7, R6C7): no change, D(R4C7) = {4}
+ 1824. arc (R4C8, R6C7): no change, D(R4C8) = {3}
+ 1825. arc (R4C9, R6C7): no change, D(R4C9) = {7}
+ 1826. arc (R5C7, R6C7): no change, D(R5C7) = {5}
+ 1827. arc (R5C8, R6C7): no change, D(R5C8) = {9}
+ 1828. arc (R5C9, R6C7): no change, D(R5C9) = {8}
+ 1829. arc (R6C1, R6C7): no change, D(R6C1) = {4}
+ 1830. arc (R6C2, R6C7): no change, D(R6C2) = {5}
+ 1831. arc (R6C3, R6C7): no change, D(R6C3) = {7}
+ 1832. arc (R6C4, R6C7): no change, D(R6C4) = {3}
+ 1833. arc (R6C5, R6C7): no change, D(R6C5) = {6,8}
+ 1834. arc (R6C6, R6C7): no change, D(R6C6) = {9}
+ 1835. arc (R2C7, R6C7): no change, D(R2C7) = {7}
+ 1836. arc (R2C8, R6C8): no change, D(R2C8) = {5}
+ 1837. arc (R3C8, R6C8): no change, D(R3C8) = {8}
+ 1838. arc (R4C7, R6C8): no change, D(R4C7) = {4}
+ 1839. arc (R4C8, R6C8): no change, D(R4C8) = {3}
+ 1840. arc (R4C9, R6C8): no change, D(R4C9) = {7}
+ 1841. arc (R5C7, R6C8): no change, D(R5C7) = {5}
+ 1842. arc (R5C8, R6C8): no change, D(R5C8) = {9}
+ 1843. arc (R5C9, R6C8): no change, D(R5C9) = {8}
+ 1844. arc (R6C1, R6C8): no change, D(R6C1) = {4}
+ 1845. arc (R6C2, R6C8): no change, D(R6C2) = {5}
+ 1846. arc (R6C3, R6C8): no change, D(R6C3) = {7}
+ 1847. arc (R6C4, R6C8): no change, D(R6C4) = {3}
+ 1848. arc (R6C5, R6C8): no change, D(R6C5) = {6,8}
+ 1849. arc (R6C6, R6C8): no change, D(R6C6) = {9}
+ 1850. arc (R6C7, R6C8): no change, D(R6C7) = {1,6}
+ 1851. arc (R1C8, R6C8): no change, D(R1C8) = {4}
+ 1852. arc (R2C3, R7C3): no change, D(R2C3) = {6}
+ 1853. arc (R3C3, R7C3): no change, D(R3C3) = {5}
+ 1854. arc (R4C3, R7C3): no change, D(R4C3) = {9}
+ 1855. arc (R5C3, R7C3): no change, D(R5C3) = {3}
+ 1856. arc (R6C3, R7C3): no change, D(R6C3) = {7}
+ 1857. arc (R7C1, R7C3): no change, D(R7C1) = {5}
+ 1858. arc (R7C2, R7C3): no change, D(R7C2) = {2}
+ 1859. arc (R1C3, R7C3): no change, D(R1C3) = {2}
+ 1860. arc (R2C4, R7C4): no change, D(R2C4) = {8}
+ 1861. arc (R3C4, R7C4): no change, D(R3C4) = {4}
+ 1862. arc (R4C4, R7C4): no change, D(R4C4) = {1}
+ 1863. arc (R5C4, R7C4): no change, D(R5C4) = {7}
+ 1864. arc (R6C4, R7C4): no change, D(R6C4) = {3}
+ 1865. arc (R7C1, R7C4): no change, D(R7C1) = {5}
+ 1866. arc (R7C2, R7C4): no change, D(R7C2) = {2}
+ 1867. arc (R7C3, R7C4): no change, D(R7C3) = {1,4}
+ 1868. arc (R1C4, R7C4): no change, D(R1C4) = {5}
+ 1869. arc (R2C6, R7C6): no change, D(R2C6) = {1}
+ 1870. arc (R3C6, R7C6): no change, D(R3C6) = {6}
+ 1871. arc (R4C6, R7C6): no change, D(R4C6) = {5}
+ 1872. arc (R5C6, R7C6): no change, D(R5C6) = {2}
+ 1873. arc (R6C6, R7C6): no change, D(R6C6) = {9}
+ 1874. arc (R7C1, R7C6): no change, D(R7C1) = {5}
+ 1875. arc (R7C2, R7C6): no change, D(R7C2) = {2}
+ 1876. arc (R7C3, R7C6): no change, D(R7C3) = {1,4}
+ 1877. arc (R7C4, R7C6): no change, D(R7C4) = {9}
+ 1878. arc (R7C5, R7C6): no change, D(R7C5) = {3}
+ 1879. arc (R1C6, R7C6): no change, D(R1C6) = {3}
+ 1880. arc (R1C7, R7C7): no change, D(R1C7) = {1}
+ 1881. arc (R3C7, R7C7): no change, D(R3C7) = {2}
+ 1882. arc (R4C7, R7C7): no change, D(R4C7) = {4}
+ 1883. arc (R5C7, R7C7): no change, D(R5C7) = {5}
+ 1884. arc (R6C7, R7C7): no change, D(R6C7) = {1,6}
+ 1885. arc (R7C1, R7C7): no change, D(R7C1) = {5}
+ 1886. arc (R7C2, R7C7): no change, D(R7C2) = {2}
+ 1887. arc (R7C3, R7C7): no change, D(R7C3) = {1,4}
+ 1888. arc (R7C4, R7C7): no change, D(R7C4) = {9}
+ 1889. arc (R7C5, R7C7): no change, D(R7C5) = {3}
+ 1890. arc (R7C6, R7C7): no change, D(R7C6) = {7}
+ 1891. arc (R2C7, R7C7): no change, D(R2C7) = {7}
+ 1892. arc (R2C8, R7C8): no change, D(R2C8) = {5}
+ 1893. arc (R3C8, R7C8): no change, D(R3C8) = {8}
+ 1894. arc (R4C8, R7C8): no change, D(R4C8) = {3}
+ 1895. arc (R5C8, R7C8): no change, D(R5C8) = {9}
+ 1896. arc (R6C8, R7C8): D(R6C8) {1,6} -> {1}   arcs added: (R1C8,R6C8) (R2C8,R6C8) (R3C8,R6C8) (R4C7,R6C8) (R4C8,R6C8) (R4C9,R6C8) (R5C7,R6C8) (R5C8,R6C8) (R5C9,R6C8) (R6C1,R6C8) (R6C2,R6C8) (R6C3,R6C8) (R6C4,R6C8) (R6C5,R6C8) (R6C6,R6C8) (R6C7,R6C8) (R6C9,R6C8) (R8C8,R6C8) (R9C8,R6C8)
+       R6C8 -> 1  (only one value left)
+ 1897. arc (R7C1, R7C8): no change, D(R7C1) = {5}
+ 1898. arc (R7C2, R7C8): no change, D(R7C2) = {2}
+ 1899. arc (R7C3, R7C8): no change, D(R7C3) = {1,4}
+ 1900. arc (R7C4, R7C8): no change, D(R7C4) = {9}
+ 1901. arc (R7C5, R7C8): no change, D(R7C5) = {3}
+ 1902. arc (R7C6, R7C8): no change, D(R7C6) = {7}
+ 1903. arc (R7C7, R7C8): D(R7C7) {6,8} -> {8}   arcs added: (R1C7,R7C7) (R2C7,R7C7) (R3C7,R7C7) (R4C7,R7C7) (R5C7,R7C7) (R6C7,R7C7) (R7C1,R7C7) (R7C2,R7C7) (R7C3,R7C7) (R7C4,R7C7) (R7C5,R7C7) (R7C6,R7C7) (R7C9,R7C7) (R8C7,R7C7) (R8C8,R7C7) (R8C9,R7C7) (R9C7,R7C7) (R9C8,R7C7) (R9C9,R7C7)
+       R7C7 -> 8  (only one value left)
+ 1904. arc (R1C8, R7C8): no change, D(R1C8) = {4}
+ 1905. arc (R2C9, R7C9): no change, D(R2C9) = {9}
+ 1906. arc (R3C9, R7C9): no change, D(R3C9) = {3}
+ 1907. arc (R4C9, R7C9): no change, D(R4C9) = {7}
+ 1908. arc (R5C9, R7C9): no change, D(R5C9) = {8}
+ 1909. arc (R6C9, R7C9): no change, D(R6C9) = {2}
+ 1910. arc (R7C1, R7C9): no change, D(R7C1) = {5}
+ 1911. arc (R7C2, R7C9): no change, D(R7C2) = {2}
+ 1912. arc (R7C3, R7C9): D(R7C3) {1,4} -> {1}   arcs added: (R1C3,R7C3) (R2C3,R7C3) (R3C3,R7C3) (R4C3,R7C3) (R5C3,R7C3) (R6C3,R7C3) (R7C1,R7C3) (R7C2,R7C3) (R7C4,R7C3) (R7C5,R7C3) (R7C6,R7C3) (R7C7,R7C3) (R7C8,R7C3) (R8C1,R7C3) (R8C2,R7C3) (R8C3,R7C3) (R9C1,R7C3) (R9C2,R7C3) (R9C3,R7C3)
+       R7C3 -> 1  (only one value left)
+ 1913. arc (R7C4, R7C9): no change, D(R7C4) = {9}
+ 1914. arc (R7C5, R7C9): no change, D(R7C5) = {3}
+ 1915. arc (R7C6, R7C9): no change, D(R7C6) = {7}
+ 1916. arc (R7C7, R7C9): no change, D(R7C7) = {8}
+ 1917. arc (R7C8, R7C9): no change, D(R7C8) = {6}
+ 1918. arc (R1C9, R7C9): no change, D(R1C9) = {6}
+ 1919. arc (R2C1, R8C1): no change, D(R2C1) = {3}
+ 1920. arc (R3C1, R8C1): no change, D(R3C1) = {1}
+ 1921. arc (R4C1, R8C1): no change, D(R4C1) = {2}
+ 1922. arc (R5C1, R8C1): no change, D(R5C1) = {6}
+ 1923. arc (R6C1, R8C1): no change, D(R6C1) = {4}
+ 1924. arc (R7C1, R8C1): no change, D(R7C1) = {5}
+ 1925. arc (R7C2, R8C1): no change, D(R7C2) = {2}
+ 1926. arc (R7C3, R8C1): no change, D(R7C3) = {1}
+ 1927. arc (R1C1, R8C1): no change, D(R1C1) = {8}
+ 1928. arc (R2C2, R8C2): no change, D(R2C2) = {4}
+ 1929. arc (R3C2, R8C2): no change, D(R3C2) = {9}
+ 1930. arc (R4C2, R8C2): no change, D(R4C2) = {8}
+ 1931. arc (R5C2, R8C2): no change, D(R5C2) = {1}
+ 1932. arc (R6C2, R8C2): no change, D(R6C2) = {5}
+ 1933. arc (R7C1, R8C2): no change, D(R7C1) = {5}
+ 1934. arc (R7C2, R8C2): no change, D(R7C2) = {2}
+ 1935. arc (R7C3, R8C2): no change, D(R7C3) = {1}
+ 1936. arc (R8C1, R8C2): no change, D(R8C1) = {7}
+ 1937. arc (R1C2, R8C2): no change, D(R1C2) = {7}
+ 1938. arc (R2C5, R8C5): no change, D(R2C5) = {2}
+ 1939. arc (R3C5, R8C5): no change, D(R3C5) = {7}
+ 1940. arc (R4C5, R8C5): no change, D(R4C5) = {6}
+ 1941. arc (R5C5, R8C5): no change, D(R5C5) = {4}
+ 1942. arc (R6C5, R8C5): no change, D(R6C5) = {6,8}
+ 1943. arc (R7C4, R8C5): no change, D(R7C4) = {9}
+ 1944. arc (R7C5, R8C5): no change, D(R7C5) = {3}
+ 1945. arc (R7C6, R8C5): no change, D(R7C6) = {7}
+ 1946. arc (R8C1, R8C5): no change, D(R8C1) = {7}
+ 1947. arc (R8C2, R8C5): no change, D(R8C2) = {3}
+ 1948. arc (R8C3, R8C5): no change, D(R8C3) = {8}
+ 1949. arc (R8C4, R8C5): no change, D(R8C4) = {6}
+ 1950. arc (R1C5, R8C5): no change, D(R1C5) = {9}
+ 1951. arc (R1C7, R8C7): no change, D(R1C7) = {1}
+ 1952. arc (R3C7, R8C7): no change, D(R3C7) = {2}
+ 1953. arc (R4C7, R8C7): no change, D(R4C7) = {4}
+ 1954. arc (R5C7, R8C7): no change, D(R5C7) = {5}
+ 1955. arc (R6C7, R8C7): no change, D(R6C7) = {1,6}
+ 1956. arc (R7C7, R8C7): no change, D(R7C7) = {8}
+ 1957. arc (R7C8, R8C7): no change, D(R7C8) = {6}
+ 1958. arc (R7C9, R8C7): no change, D(R7C9) = {4}
+ 1959. arc (R8C1, R8C7): no change, D(R8C1) = {7}
+ 1960. arc (R8C2, R8C7): no change, D(R8C2) = {3}
+ 1961. arc (R8C3, R8C7): no change, D(R8C3) = {8}
+ 1962. arc (R8C4, R8C7): no change, D(R8C4) = {6}
+ 1963. arc (R8C5, R8C7): no change, D(R8C5) = {5}
+ 1964. arc (R8C6, R8C7): no change, D(R8C6) = {4}
+ 1965. arc (R2C7, R8C7): no change, D(R2C7) = {7}
+ 1966. arc (R2C8, R8C8): no change, D(R2C8) = {5}
+ 1967. arc (R3C8, R8C8): no change, D(R3C8) = {8}
+ 1968. arc (R4C8, R8C8): no change, D(R4C8) = {3}
+ 1969. arc (R5C8, R8C8): no change, D(R5C8) = {9}
+ 1970. arc (R6C8, R8C8): no change, D(R6C8) = {1}
+ 1971. arc (R7C7, R8C8): no change, D(R7C7) = {8}
+ 1972. arc (R7C8, R8C8): no change, D(R7C8) = {6}
+ 1973. arc (R7C9, R8C8): no change, D(R7C9) = {4}
+ 1974. arc (R8C1, R8C8): no change, D(R8C1) = {7}
+ 1975. arc (R8C2, R8C8): no change, D(R8C2) = {3}
+ 1976. arc (R8C3, R8C8): no change, D(R8C3) = {8}
+ 1977. arc (R8C4, R8C8): no change, D(R8C4) = {6}
+ 1978. arc (R8C5, R8C8): no change, D(R8C5) = {5}
+ 1979. arc (R8C6, R8C8): no change, D(R8C6) = {4}
+ 1980. arc (R8C7, R8C8): no change, D(R8C7) = {9}
+ 1981. arc (R1C8, R8C8): no change, D(R1C8) = {4}
+ 1982. arc (R2C2, R9C2): no change, D(R2C2) = {4}
+ 1983. arc (R3C2, R9C2): no change, D(R3C2) = {9}
+ 1984. arc (R4C2, R9C2): no change, D(R4C2) = {8}
+ 1985. arc (R5C2, R9C2): no change, D(R5C2) = {1}
+ 1986. arc (R6C2, R9C2): no change, D(R6C2) = {5}
+ 1987. arc (R7C1, R9C2): no change, D(R7C1) = {5}
+ 1988. arc (R7C2, R9C2): no change, D(R7C2) = {2}
+ 1989. arc (R7C3, R9C2): no change, D(R7C3) = {1}
+ 1990. arc (R8C1, R9C2): no change, D(R8C1) = {7}
+ 1991. arc (R8C2, R9C2): no change, D(R8C2) = {3}
+ 1992. arc (R8C3, R9C2): no change, D(R8C3) = {8}
+ 1993. arc (R9C1, R9C2): no change, D(R9C1) = {9}
+ 1994. arc (R1C2, R9C2): no change, D(R1C2) = {7}
+ 1995. arc (R2C3, R9C3): no change, D(R2C3) = {6}
+ 1996. arc (R3C3, R9C3): no change, D(R3C3) = {5}
+ 1997. arc (R4C3, R9C3): no change, D(R4C3) = {9}
+ 1998. arc (R5C3, R9C3): no change, D(R5C3) = {3}
+ 1999. arc (R6C3, R9C3): no change, D(R6C3) = {7}
+ 2000. arc (R7C1, R9C3): no change, D(R7C1) = {5}
+ 2001. arc (R7C2, R9C3): no change, D(R7C2) = {2}
+ 2002. arc (R7C3, R9C3): no change, D(R7C3) = {1}
+ 2003. arc (R8C1, R9C3): no change, D(R8C1) = {7}
+ 2004. arc (R8C2, R9C3): no change, D(R8C2) = {3}
+ 2005. arc (R8C3, R9C3): no change, D(R8C3) = {8}
+ 2006. arc (R9C1, R9C3): no change, D(R9C1) = {9}
+ 2007. arc (R9C2, R9C3): no change, D(R9C2) = {4,6}
+ 2008. arc (R1C3, R9C3): no change, D(R1C3) = {2}
+ 2009. arc (R2C4, R9C4): no change, D(R2C4) = {8}
+ 2010. arc (R3C4, R9C4): no change, D(R3C4) = {4}
+ 2011. arc (R4C4, R9C4): no change, D(R4C4) = {1}
+ 2012. arc (R5C4, R9C4): no change, D(R5C4) = {7}
+ 2013. arc (R6C4, R9C4): no change, D(R6C4) = {3}
+ 2014. arc (R7C4, R9C4): no change, D(R7C4) = {9}
+ 2015. arc (R7C5, R9C4): no change, D(R7C5) = {3}
+ 2016. arc (R7C6, R9C4): no change, D(R7C6) = {7}
+ 2017. arc (R8C4, R9C4): no change, D(R8C4) = {6}
+ 2018. arc (R8C5, R9C4): no change, D(R8C5) = {5}
+ 2019. arc (R8C6, R9C4): no change, D(R8C6) = {4}
+ 2020. arc (R9C1, R9C4): no change, D(R9C1) = {9}
+ 2021. arc (R9C2, R9C4): no change, D(R9C2) = {4,6}
+ 2022. arc (R9C3, R9C4): no change, D(R9C3) = {1,4}
+ 2023. arc (R1C4, R9C4): no change, D(R1C4) = {5}
+ 2024. arc (R2C5, R9C5): no change, D(R2C5) = {2}
+ 2025. arc (R3C5, R9C5): no change, D(R3C5) = {7}
+ 2026. arc (R4C5, R9C5): no change, D(R4C5) = {6}
+ 2027. arc (R5C5, R9C5): no change, D(R5C5) = {4}
+ 2028. arc (R6C5, R9C5): no change, D(R6C5) = {6,8}
+ 2029. arc (R7C4, R9C5): no change, D(R7C4) = {9}
+ 2030. arc (R7C5, R9C5): no change, D(R7C5) = {3}
+ 2031. arc (R7C6, R9C5): no change, D(R7C6) = {7}
+ 2032. arc (R8C4, R9C5): no change, D(R8C4) = {6}
+ 2033. arc (R8C5, R9C5): no change, D(R8C5) = {5}
+ 2034. arc (R8C6, R9C5): no change, D(R8C6) = {4}
+ 2035. arc (R9C1, R9C5): no change, D(R9C1) = {9}
+ 2036. arc (R9C2, R9C5): no change, D(R9C2) = {4,6}
+ 2037. arc (R9C3, R9C5): D(R9C3) {1,4} -> {4}   arcs added: (R1C3,R9C3) (R2C3,R9C3) (R3C3,R9C3) (R4C3,R9C3) (R5C3,R9C3) (R6C3,R9C3) (R7C1,R9C3) (R7C2,R9C3) (R7C3,R9C3) (R8C1,R9C3) (R8C2,R9C3) (R8C3,R9C3) (R9C1,R9C3) (R9C2,R9C3) (R9C4,R9C3) (R9C6,R9C3) (R9C7,R9C3) (R9C8,R9C3) (R9C9,R9C3)
+       R9C3 -> 4  (only one value left)
+ 2038. arc (R9C4, R9C5): no change, D(R9C4) = {2}
+ 2039. arc (R1C5, R9C5): no change, D(R1C5) = {9}
+ 2040. arc (R1C7, R9C7): no change, D(R1C7) = {1}
+ 2041. arc (R3C7, R9C7): no change, D(R3C7) = {2}
+ 2042. arc (R4C7, R9C7): no change, D(R4C7) = {4}
+ 2043. arc (R5C7, R9C7): no change, D(R5C7) = {5}
+ 2044. arc (R6C7, R9C7): no change, D(R6C7) = {1,6}
+ 2045. arc (R7C7, R9C7): no change, D(R7C7) = {8}
+ 2046. arc (R7C8, R9C7): no change, D(R7C8) = {6}
+ 2047. arc (R7C9, R9C7): no change, D(R7C9) = {4}
+ 2048. arc (R8C7, R9C7): no change, D(R8C7) = {9}
+ 2049. arc (R8C8, R9C7): no change, D(R8C8) = {2}
+ 2050. arc (R8C9, R9C7): no change, D(R8C9) = {1}
+ 2051. arc (R9C1, R9C7): no change, D(R9C1) = {9}
+ 2052. arc (R9C2, R9C7): no change, D(R9C2) = {4,6}
+ 2053. arc (R9C3, R9C7): no change, D(R9C3) = {4}
+ 2054. arc (R9C4, R9C7): no change, D(R9C4) = {2}
+ 2055. arc (R9C5, R9C7): no change, D(R9C5) = {1}
+ 2056. arc (R9C6, R9C7): no change, D(R9C6) = {8}
+ 2057. arc (R2C7, R9C7): no change, D(R2C7) = {7}
+ 2058. arc (R1C1, R1C7): no change, D(R1C1) = {8}
+ 2059. arc (R1C2, R1C7): no change, D(R1C2) = {7}
+ 2060. arc (R1C3, R1C7): no change, D(R1C3) = {2}
+ 2061. arc (R1C4, R1C7): no change, D(R1C4) = {5}
+ 2062. arc (R1C5, R1C7): no change, D(R1C5) = {9}
+ 2063. arc (R1C6, R1C7): no change, D(R1C6) = {3}
+ 2064. arc (R1C8, R1C7): no change, D(R1C8) = {4}
+ 2065. arc (R2C7, R1C7): no change, D(R2C7) = {7}
+ 2066. arc (R2C8, R1C7): no change, D(R2C8) = {5}
+ 2067. arc (R2C9, R1C7): no change, D(R2C9) = {9}
+ 2068. arc (R3C7, R1C7): no change, D(R3C7) = {2}
+ 2069. arc (R3C8, R1C7): no change, D(R3C8) = {8}
+ 2070. arc (R3C9, R1C7): no change, D(R3C9) = {3}
+ 2071. arc (R4C7, R1C7): no change, D(R4C7) = {4}
+ 2072. arc (R5C7, R1C7): no change, D(R5C7) = {5}
+ 2073. arc (R6C7, R1C7): D(R6C7) {1,6} -> {6}   arcs added: (R2C7,R6C7) (R3C7,R6C7) (R4C7,R6C7) (R4C8,R6C7) (R4C9,R6C7) (R5C7,R6C7) (R5C8,R6C7) (R5C9,R6C7) (R6C1,R6C7) (R6C2,R6C7) (R6C3,R6C7) (R6C4,R6C7) (R6C5,R6C7) (R6C6,R6C7) (R6C8,R6C7) (R6C9,R6C7) (R7C7,R6C7) (R8C7,R6C7) (R9C7,R6C7)
+       R6C7 -> 6  (only one value left)
+ 2074. arc (R7C7, R1C7): no change, D(R7C7) = {8}
+ 2075. arc (R8C7, R1C7): no change, D(R8C7) = {9}
+ 2076. arc (R9C7, R1C7): no change, D(R9C7) = {3}
+ 2077. arc (R1C1, R2C2): no change, D(R1C1) = {8}
+ 2078. arc (R1C2, R2C2): no change, D(R1C2) = {7}
+ 2079. arc (R1C3, R2C2): no change, D(R1C3) = {2}
+ 2080. arc (R2C1, R2C2): no change, D(R2C1) = {3}
+ 2081. arc (R2C3, R2C2): no change, D(R2C3) = {6}
+ 2082. arc (R2C4, R2C2): no change, D(R2C4) = {8}
+ 2083. arc (R2C5, R2C2): no change, D(R2C5) = {2}
+ 2084. arc (R2C6, R2C2): no change, D(R2C6) = {1}
+ 2085. arc (R2C7, R2C2): no change, D(R2C7) = {7}
+ 2086. arc (R2C8, R2C2): no change, D(R2C8) = {5}
+ 2087. arc (R3C1, R2C2): no change, D(R3C1) = {1}
+ 2088. arc (R3C2, R2C2): no change, D(R3C2) = {9}
+ 2089. arc (R3C3, R2C2): no change, D(R3C3) = {5}
+ 2090. arc (R4C2, R2C2): no change, D(R4C2) = {8}
+ 2091. arc (R5C2, R2C2): no change, D(R5C2) = {1}
+ 2092. arc (R6C2, R2C2): no change, D(R6C2) = {5}
+ 2093. arc (R7C2, R2C2): no change, D(R7C2) = {2}
+ 2094. arc (R8C2, R2C2): no change, D(R8C2) = {3}
+ 2095. arc (R9C2, R2C2): D(R9C2) {4,6} -> {6}   arcs added: (R1C2,R9C2) (R3C2,R9C2) (R4C2,R9C2) (R5C2,R9C2) (R6C2,R9C2) (R7C1,R9C2) (R7C2,R9C2) (R7C3,R9C2) (R8C1,R9C2) (R8C2,R9C2) (R8C3,R9C2) (R9C1,R9C2) (R9C3,R9C2) (R9C4,R9C2) (R9C5,R9C2) (R9C6,R9C2) (R9C7,R9C2) (R9C8,R9C2) (R9C9,R9C2)
+       R9C2 -> 6  (only one value left)
+ 2096. arc (R1C5, R4C5): no change, D(R1C5) = {9}
+ 2097. arc (R2C5, R4C5): no change, D(R2C5) = {2}
+ 2098. arc (R3C5, R4C5): no change, D(R3C5) = {7}
+ 2099. arc (R4C1, R4C5): no change, D(R4C1) = {2}
+ 2100. arc (R4C2, R4C5): no change, D(R4C2) = {8}
+ 2101. arc (R4C3, R4C5): no change, D(R4C3) = {9}
+ 2102. arc (R4C4, R4C5): no change, D(R4C4) = {1}
+ 2103. arc (R4C7, R4C5): no change, D(R4C7) = {4}
+ 2104. arc (R4C8, R4C5): no change, D(R4C8) = {3}
+ 2105. arc (R4C9, R4C5): no change, D(R4C9) = {7}
+ 2106. arc (R5C4, R4C5): no change, D(R5C4) = {7}
+ 2107. arc (R5C5, R4C5): no change, D(R5C5) = {4}
+ 2108. arc (R5C6, R4C5): no change, D(R5C6) = {2}
+ 2109. arc (R6C4, R4C5): no change, D(R6C4) = {3}
+ 2110. arc (R6C5, R4C5): D(R6C5) {6,8} -> {8}   arcs added: (R1C5,R6C5) (R2C5,R6C5) (R3C5,R6C5) (R4C4,R6C5) (R4C6,R6C5) (R5C4,R6C5) (R5C5,R6C5) (R5C6,R6C5) (R6C1,R6C5) (R6C2,R6C5) (R6C3,R6C5) (R6C4,R6C5) (R6C6,R6C5) (R6C7,R6C5) (R6C8,R6C5) (R6C9,R6C5) (R7C5,R6C5) (R8C5,R6C5) (R9C5,R6C5)
+       R6C5 -> 8  (only one value left)
+ 2111. arc (R6C6, R4C5): no change, D(R6C6) = {9}
+ 2112. arc (R7C5, R4C5): no change, D(R7C5) = {3}
+ 2113. arc (R8C5, R4C5): no change, D(R8C5) = {5}
+ 2114. arc (R9C5, R4C5): no change, D(R9C5) = {1}
+ 2115. arc (R1C5, R5C5): no change, D(R1C5) = {9}
+ 2116. arc (R2C5, R5C5): no change, D(R2C5) = {2}
+ 2117. arc (R3C5, R5C5): no change, D(R3C5) = {7}
+ 2118. arc (R4C4, R5C5): no change, D(R4C4) = {1}
+ 2119. arc (R4C5, R5C5): no change, D(R4C5) = {6}
+ 2120. arc (R4C6, R5C5): no change, D(R4C6) = {5}
+ 2121. arc (R5C1, R5C5): no change, D(R5C1) = {6}
+ 2122. arc (R5C2, R5C5): no change, D(R5C2) = {1}
+ 2123. arc (R5C3, R5C5): no change, D(R5C3) = {3}
+ 2124. arc (R5C4, R5C5): no change, D(R5C4) = {7}
+ 2125. arc (R5C6, R5C5): no change, D(R5C6) = {2}
+ 2126. arc (R5C7, R5C5): no change, D(R5C7) = {5}
+ 2127. arc (R5C8, R5C5): no change, D(R5C8) = {9}
+ 2128. arc (R6C4, R5C5): no change, D(R6C4) = {3}
+ 2129. arc (R6C5, R5C5): no change, D(R6C5) = {8}
+ 2130. arc (R6C6, R5C5): no change, D(R6C6) = {9}
+ 2131. arc (R7C5, R5C5): no change, D(R7C5) = {3}
+ 2132. arc (R8C5, R5C5): no change, D(R8C5) = {5}
+ 2133. arc (R9C5, R5C5): no change, D(R9C5) = {1}
+ 2134. arc (R1C4, R6C4): no change, D(R1C4) = {5}
+ 2135. arc (R2C4, R6C4): no change, D(R2C4) = {8}
+ 2136. arc (R3C4, R6C4): no change, D(R3C4) = {4}
+ 2137. arc (R4C4, R6C4): no change, D(R4C4) = {1}
+ 2138. arc (R4C5, R6C4): no change, D(R4C5) = {6}
+ 2139. arc (R4C6, R6C4): no change, D(R4C6) = {5}
+ 2140. arc (R5C4, R6C4): no change, D(R5C4) = {7}
+ 2141. arc (R5C5, R6C4): no change, D(R5C5) = {4}
+ 2142. arc (R5C6, R6C4): no change, D(R5C6) = {2}
+ 2143. arc (R6C1, R6C4): no change, D(R6C1) = {4}
+ 2144. arc (R6C2, R6C4): no change, D(R6C2) = {5}
+ 2145. arc (R6C3, R6C4): no change, D(R6C3) = {7}
+ 2146. arc (R6C5, R6C4): no change, D(R6C5) = {8}
+ 2147. arc (R6C7, R6C4): no change, D(R6C7) = {6}
+ 2148. arc (R6C8, R6C4): no change, D(R6C8) = {1}
+ 2149. arc (R6C9, R6C4): no change, D(R6C9) = {2}
+ 2150. arc (R7C4, R6C4): no change, D(R7C4) = {9}
+ 2151. arc (R8C4, R6C4): no change, D(R8C4) = {6}
+ 2152. arc (R9C4, R6C4): no change, D(R9C4) = {2}
+ 2153. arc (R1C8, R6C8): no change, D(R1C8) = {4}
+ 2154. arc (R2C8, R6C8): no change, D(R2C8) = {5}
+ 2155. arc (R3C8, R6C8): no change, D(R3C8) = {8}
+ 2156. arc (R4C7, R6C8): no change, D(R4C7) = {4}
+ 2157. arc (R4C8, R6C8): no change, D(R4C8) = {3}
+ 2158. arc (R4C9, R6C8): no change, D(R4C9) = {7}
+ 2159. arc (R5C7, R6C8): no change, D(R5C7) = {5}
+ 2160. arc (R5C8, R6C8): no change, D(R5C8) = {9}
+ 2161. arc (R5C9, R6C8): no change, D(R5C9) = {8}
+ 2162. arc (R6C1, R6C8): no change, D(R6C1) = {4}
+ 2163. arc (R6C2, R6C8): no change, D(R6C2) = {5}
+ 2164. arc (R6C3, R6C8): no change, D(R6C3) = {7}
+ 2165. arc (R6C4, R6C8): no change, D(R6C4) = {3}
+ 2166. arc (R6C5, R6C8): no change, D(R6C5) = {8}
+ 2167. arc (R6C6, R6C8): no change, D(R6C6) = {9}
+ 2168. arc (R6C7, R6C8): no change, D(R6C7) = {6}
+ 2169. arc (R6C9, R6C8): no change, D(R6C9) = {2}
+ 2170. arc (R8C8, R6C8): no change, D(R8C8) = {2}
+ 2171. arc (R9C8, R6C8): no change, D(R9C8) = {7}
+ 2172. arc (R1C7, R7C7): no change, D(R1C7) = {1}
+ 2173. arc (R2C7, R7C7): no change, D(R2C7) = {7}
+ 2174. arc (R3C7, R7C7): no change, D(R3C7) = {2}
+ 2175. arc (R4C7, R7C7): no change, D(R4C7) = {4}
+ 2176. arc (R5C7, R7C7): no change, D(R5C7) = {5}
+ 2177. arc (R6C7, R7C7): no change, D(R6C7) = {6}
+ 2178. arc (R7C1, R7C7): no change, D(R7C1) = {5}
+ 2179. arc (R7C2, R7C7): no change, D(R7C2) = {2}
+ 2180. arc (R7C3, R7C7): no change, D(R7C3) = {1}
+ 2181. arc (R7C4, R7C7): no change, D(R7C4) = {9}
+ 2182. arc (R7C5, R7C7): no change, D(R7C5) = {3}
+ 2183. arc (R7C6, R7C7): no change, D(R7C6) = {7}
+ 2184. arc (R7C9, R7C7): no change, D(R7C9) = {4}
+ 2185. arc (R8C7, R7C7): no change, D(R8C7) = {9}
+ 2186. arc (R8C8, R7C7): no change, D(R8C8) = {2}
+ 2187. arc (R8C9, R7C7): no change, D(R8C9) = {1}
+ 2188. arc (R9C7, R7C7): no change, D(R9C7) = {3}
+ 2189. arc (R9C8, R7C7): no change, D(R9C8) = {7}
+ 2190. arc (R9C9, R7C7): no change, D(R9C9) = {5}
+ 2191. arc (R1C3, R7C3): no change, D(R1C3) = {2}
+ 2192. arc (R2C3, R7C3): no change, D(R2C3) = {6}
+ 2193. arc (R3C3, R7C3): no change, D(R3C3) = {5}
+ 2194. arc (R4C3, R7C3): no change, D(R4C3) = {9}
+ 2195. arc (R5C3, R7C3): no change, D(R5C3) = {3}
+ 2196. arc (R6C3, R7C3): no change, D(R6C3) = {7}
+ 2197. arc (R7C1, R7C3): no change, D(R7C1) = {5}
+ 2198. arc (R7C2, R7C3): no change, D(R7C2) = {2}
+ 2199. arc (R7C4, R7C3): no change, D(R7C4) = {9}
+ 2200. arc (R7C5, R7C3): no change, D(R7C5) = {3}
+ 2201. arc (R7C6, R7C3): no change, D(R7C6) = {7}
+ 2202. arc (R7C7, R7C3): no change, D(R7C7) = {8}
+ 2203. arc (R7C8, R7C3): no change, D(R7C8) = {6}
+ 2204. arc (R8C1, R7C3): no change, D(R8C1) = {7}
+ 2205. arc (R8C2, R7C3): no change, D(R8C2) = {3}
+ 2206. arc (R8C3, R7C3): no change, D(R8C3) = {8}
+ 2207. arc (R9C1, R7C3): no change, D(R9C1) = {9}
+ 2208. arc (R9C2, R7C3): no change, D(R9C2) = {6}
+ 2209. arc (R9C3, R7C3): no change, D(R9C3) = {4}
+ 2210. arc (R1C3, R9C3): no change, D(R1C3) = {2}
+ 2211. arc (R2C3, R9C3): no change, D(R2C3) = {6}
+ 2212. arc (R3C3, R9C3): no change, D(R3C3) = {5}
+ 2213. arc (R4C3, R9C3): no change, D(R4C3) = {9}
+ 2214. arc (R5C3, R9C3): no change, D(R5C3) = {3}
+ 2215. arc (R6C3, R9C3): no change, D(R6C3) = {7}
+ 2216. arc (R7C1, R9C3): no change, D(R7C1) = {5}
+ 2217. arc (R7C2, R9C3): no change, D(R7C2) = {2}
+ 2218. arc (R7C3, R9C3): no change, D(R7C3) = {1}
+ 2219. arc (R8C1, R9C3): no change, D(R8C1) = {7}
+ 2220. arc (R8C2, R9C3): no change, D(R8C2) = {3}
+ 2221. arc (R8C3, R9C3): no change, D(R8C3) = {8}
+ 2222. arc (R9C1, R9C3): no change, D(R9C1) = {9}
+ 2223. arc (R9C2, R9C3): no change, D(R9C2) = {6}
+ 2224. arc (R9C4, R9C3): no change, D(R9C4) = {2}
+ 2225. arc (R9C6, R9C3): no change, D(R9C6) = {8}
+ 2226. arc (R9C7, R9C3): no change, D(R9C7) = {3}
+ 2227. arc (R9C8, R9C3): no change, D(R9C8) = {7}
+ 2228. arc (R9C9, R9C3): no change, D(R9C9) = {5}
+ 2229. arc (R2C7, R6C7): no change, D(R2C7) = {7}
+ 2230. arc (R3C7, R6C7): no change, D(R3C7) = {2}
+ 2231. arc (R4C7, R6C7): no change, D(R4C7) = {4}
+ 2232. arc (R4C8, R6C7): no change, D(R4C8) = {3}
+ 2233. arc (R4C9, R6C7): no change, D(R4C9) = {7}
+ 2234. arc (R5C7, R6C7): no change, D(R5C7) = {5}
+ 2235. arc (R5C8, R6C7): no change, D(R5C8) = {9}
+ 2236. arc (R5C9, R6C7): no change, D(R5C9) = {8}
+ 2237. arc (R6C1, R6C7): no change, D(R6C1) = {4}
+ 2238. arc (R6C2, R6C7): no change, D(R6C2) = {5}
+ 2239. arc (R6C3, R6C7): no change, D(R6C3) = {7}
+ 2240. arc (R6C4, R6C7): no change, D(R6C4) = {3}
+ 2241. arc (R6C5, R6C7): no change, D(R6C5) = {8}
+ 2242. arc (R6C6, R6C7): no change, D(R6C6) = {9}
+ 2243. arc (R6C8, R6C7): no change, D(R6C8) = {1}
+ 2244. arc (R6C9, R6C7): no change, D(R6C9) = {2}
+ 2245. arc (R7C7, R6C7): no change, D(R7C7) = {8}
+ 2246. arc (R8C7, R6C7): no change, D(R8C7) = {9}
+ 2247. arc (R9C7, R6C7): no change, D(R9C7) = {3}
+ 2248. arc (R1C2, R9C2): no change, D(R1C2) = {7}
+ 2249. arc (R3C2, R9C2): no change, D(R3C2) = {9}
+ 2250. arc (R4C2, R9C2): no change, D(R4C2) = {8}
+ 2251. arc (R5C2, R9C2): no change, D(R5C2) = {1}
+ 2252. arc (R6C2, R9C2): no change, D(R6C2) = {5}
+ 2253. arc (R7C1, R9C2): no change, D(R7C1) = {5}
+ 2254. arc (R7C2, R9C2): no change, D(R7C2) = {2}
+ 2255. arc (R7C3, R9C2): no change, D(R7C3) = {1}
+ 2256. arc (R8C1, R9C2): no change, D(R8C1) = {7}
+ 2257. arc (R8C2, R9C2): no change, D(R8C2) = {3}
+ 2258. arc (R8C3, R9C2): no change, D(R8C3) = {8}
+ 2259. arc (R9C1, R9C2): no change, D(R9C1) = {9}
+ 2260. arc (R9C3, R9C2): no change, D(R9C3) = {4}
+ 2261. arc (R9C4, R9C2): no change, D(R9C4) = {2}
+ 2262. arc (R9C5, R9C2): no change, D(R9C5) = {1}
+ 2263. arc (R9C6, R9C2): no change, D(R9C6) = {8}
+ 2264. arc (R9C7, R9C2): no change, D(R9C7) = {3}
+ 2265. arc (R9C8, R9C2): no change, D(R9C8) = {7}
+ 2266. arc (R9C9, R9C2): no change, D(R9C9) = {5}
+ 2267. arc (R1C5, R6C5): no change, D(R1C5) = {9}
+ 2268. arc (R2C5, R6C5): no change, D(R2C5) = {2}
+ 2269. arc (R3C5, R6C5): no change, D(R3C5) = {7}
+ 2270. arc (R4C4, R6C5): no change, D(R4C4) = {1}
+ 2271. arc (R4C6, R6C5): no change, D(R4C6) = {5}
+ 2272. arc (R5C4, R6C5): no change, D(R5C4) = {7}
+ 2273. arc (R5C5, R6C5): no change, D(R5C5) = {4}
+ 2274. arc (R5C6, R6C5): no change, D(R5C6) = {2}
+ 2275. arc (R6C1, R6C5): no change, D(R6C1) = {4}
+ 2276. arc (R6C2, R6C5): no change, D(R6C2) = {5}
+ 2277. arc (R6C3, R6C5): no change, D(R6C3) = {7}
+ 2278. arc (R6C4, R6C5): no change, D(R6C4) = {3}
+ 2279. arc (R6C6, R6C5): no change, D(R6C6) = {9}
+ 2280. arc (R6C7, R6C5): no change, D(R6C7) = {6}
+ 2281. arc (R6C8, R6C5): no change, D(R6C8) = {1}
+ 2282. arc (R6C9, R6C5): no change, D(R6C9) = {2}
+ 2283. arc (R7C5, R6C5): no change, D(R7C5) = {3}
+ 2284. arc (R8C5, R6C5): no change, D(R8C5) = {5}
+ 2285. arc (R9C5, R6C5): no change, D(R9C5) = {1}
 
 SEARCH PHASE
-not needed: arc consistency filled the board
+not needed, arc consistency filled the board
