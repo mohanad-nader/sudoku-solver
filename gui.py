@@ -16,10 +16,15 @@ import pygame
 import core
 import generator
 
-# ---------- sizes ----------
-W, H = 1180, 700
-BX, BY, CELL = 44, 98, 56                  # board top-left corner and cell size (labels sit outside it)
-PX, PW = 592, 556                          # right column
+# ---------- layout ----------
+W, H = 1180, 720
+HEAD = 60                                  # height of the dark top bar
+BX, BY, CELL = 50, 102, 56                 # board top-left corner and cell size
+PANEL = (20, 72, 548, 548)                 # white panel behind the board and its labels
+STATUS = (20, 632, 548, 60)                # message box under the board
+PX, PW = 588, 572                          # right column
+# vertical position and height of each card in the right column
+CARD_PUZZLE, CARD_SOLVER, CARD_INFO, CARD_LOG = (72, 128), (212, 140), (364, 112), (488, 204)
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "results")
 
@@ -30,13 +35,15 @@ SPEEDS = [1, 3, 10, 30, 100, 300, 1000, 5000, 0]       # steps per second, 0 mea
 GIVEN, SINGLE, GUESS = 1, 2, 3                          # what kind of digit a cell shows in the replay
 
 # ---------- colors ----------
-C = dict(bg=(243, 245, 248), card=(255, 255, 255), line=(218, 222, 229),
+C = dict(bg=(240, 243, 248), card=(255, 255, 255), line=(218, 222, 229), shadow=(224, 228, 236),
+         head=(22, 30, 54), head_track=(40, 50, 80), head_text=(186, 196, 218),
          ink=(28, 32, 38), sub=(112, 120, 132),
          thin=(206, 211, 219), thick=(30, 34, 40), cell=(255, 255, 255),
          peer=(238, 242, 250), sel=(255, 233, 160), same=(214, 227, 255),
          given=(28, 32, 38), user=(36, 99, 235), single=(20, 140, 80), guess=(140, 66, 200),
          bad=(214, 48, 48), bad_bg=(255, 222, 222), cur=(255, 226, 120), via=(255, 192, 140), now=(234, 241, 255),
-         btn=(232, 236, 242), hover=(220, 226, 235), accent=(36, 99, 235), on_accent=(255, 255, 255),
+         btn=(255, 255, 255), btn_off=(246, 247, 250), track=(230, 234, 241), hover=(243, 246, 251),
+         accent=(36, 99, 235), accent_dark=(24, 70, 175), on_accent=(255, 255, 255),
          ok=(20, 140, 80), warn=(206, 112, 16))
 
 
@@ -129,15 +136,23 @@ class Replay:
 # ---------- button ----------
 
 class Button:
-    def __init__(self, rect, label, fn, show=None, active=None, enabled=None, primary=False):
+    """
+    style: normal, primary, seg (inside a segmented control), tab (header), toggle (switch)
+    label and icon can be functions when they change while the app runs.
+    """
+
+    def __init__(self, rect, label, fn, show=None, active=None, enabled=None, style="normal", icon=None):
         self.rect, self.label, self.fn = rect, label, fn
         self.show = show or (lambda: True)
         self.active = active or (lambda: False)
         self.enabled = enabled or (lambda: True)
-        self.primary = primary
+        self.style, self.icon = style, icon
 
     def text(self):
         return self.label() if callable(self.label) else self.label
+
+    def icon_name(self):
+        return self.icon() if callable(self.icon) else self.icon
 
 
 # ---------- the app ----------
@@ -199,45 +214,89 @@ class App:
 
     def make_buttons(self):
         self.buttons = []
+        self.tracks = []                                # (rect, color, show) grey/dark strips behind segmented controls
         m1, m2 = (lambda: self.mode == 1), (lambda: self.mode == 2)
         x0, inner = PX + 14, PW - 28                    # left edge and width inside a card
 
-        def row(x, y, w, h, specs):
-            """Puts the buttons side by side, all the same width, inside w."""
-            gap = 8
-            bw = (w - gap * (len(specs) - 1)) // len(specs)
-            for k, (label, fn, kw) in enumerate(specs):
-                self.buttons.append(Button(pygame.Rect(x + k * (bw + gap), y, bw, h), label, fn, **kw))
+        def add(rect, label, fn, **kw):
+            self.buttons.append(Button(pygame.Rect(rect), label, fn, **kw))
 
-        # mode tabs
-        row(PX, 24, PW, 40, [("1   Generate and watch", lambda: self.set_mode(1), dict(active=m1)),
-                             ("2   Enter your own board", lambda: self.set_mode(2), dict(active=m2))])
+        def row(y, h, specs, weights=None, gap=8):
+            """Buttons side by side across the card. weights decide how wide each one is."""
+            weights = weights or [1] * len(specs)
+            usable = inner - gap * (len(specs) - 1)
+            x = x0
+            for (label, fn, kw), wt in zip(specs, weights):
+                w = int(usable * wt / sum(weights))
+                add((x, y, w, h), label, fn, **kw)
+                x += w + gap
 
-        # puzzle card (first row depends on the mode, both rows sit at the same place)
-        y = 76 + 32
-        row(x0, y, inner, 34, [("Easy", lambda: self.set_level("easy"), dict(show=m1, active=lambda: self.level == "easy")),
-                               ("Medium", lambda: self.set_level("medium"), dict(show=m1, active=lambda: self.level == "medium")),
-                               ("Hard", lambda: self.set_level("hard"), dict(show=m1, active=lambda: self.level == "hard")),
-                               ("New puzzle", self.new_puzzle, dict(show=m1, primary=True))])
-        row(x0, y, inner, 34, [("Clear", self.clear_board, dict(show=m2)),
-                               ("PDF sample", self.load_sample, dict(show=m2)),
-                               ("Validate", self.do_validate, dict(show=m2)),
-                               ("Lock and play", self.lock_play, dict(show=m2))])
-        row(x0, y + 42, inner, 34, [("Hint", self.hint, {}),
-                                    (lambda: "Candidates: " + ("on" if self.show_cands else "off"),
-                                     self.toggle_cands, {})])
+        # mode tabs live in the dark header
+        tabs = pygame.Rect(W - 20 - 500, 10, 500, 40)
+        self.tracks.append((tabs, C["head_track"], lambda: True))
+        add((tabs.x + 4, tabs.y + 4, 244, 32), "1   Generate and watch", lambda: self.set_mode(1), style="tab", active=m1)
+        add((tabs.x + 252, tabs.y + 4, 244, 32), "2   Enter your own board", lambda: self.set_mode(2), style="tab", active=m2)
 
-        # solver card
-        y = 208 + 32
-        row(x0, y, inner, 34, [("Solve (AI)", self.start_solve, dict(primary=True)),
-                               (lambda: "Pause" if self.ai and self.ai.playing else "Play", self.toggle_play,
-                                dict(enabled=lambda: self.ai is not None and not self.ai.done)),
-                               ("Step", self.step, {}),
-                               ("Reset", self.reset_view, dict(enabled=lambda: self.ai is not None))])
-        y += 42
-        self.buttons.append(Button(pygame.Rect(x0, y, 84, 34), "Slower", lambda: self.speed(-1)))
-        self.buttons.append(Button(pygame.Rect(x0 + 92, y, 84, 34), "Faster", lambda: self.speed(1)))
-        self.buttons.append(Button(pygame.Rect(x0 + inner - 140, y, 140, 34), "Export steps", self.export))
+        # puzzle card
+        y = CARD_PUZZLE[0] + 32
+        seg = pygame.Rect(x0, y, 336, 36)               # Easy / Medium / Hard share one strip
+        self.tracks.append((seg, C["track"], m1))
+        sw = (seg.w - 8 - 4) // 3
+        for k, lv in enumerate(("easy", "medium", "hard")):
+            add((seg.x + 4 + k * (sw + 2), seg.y + 4, sw, 28), lv.capitalize(), lambda lv=lv: self.set_level(lv),
+                style="seg", show=m1, active=lambda lv=lv: self.level == lv)
+        add((x0 + 344, y, inner - 344, 36), "New puzzle", self.new_puzzle, style="primary", icon="plus", show=m1)
+        row(y, 36, [("Clear", self.clear_board, dict(show=m2)),
+                    ("PDF sample", self.load_sample, dict(show=m2)),
+                    ("Validate", self.do_validate, dict(show=m2)),
+                    ("Lock and play", self.lock_play, dict(show=m2, style="primary"))])
+        row(y + 46, 36, [("Hint", self.hint, dict(icon="bulb")),
+                         ("Show candidates", self.toggle_cands, dict(style="toggle", active=lambda: self.show_cands))])
+
+        # solver card: main buttons, then speed and export
+        y = CARD_SOLVER[0] + 32
+        row(y, 40, [("Solve (AI)", self.start_solve, dict(style="primary", icon="bolt")),
+                    (lambda: "Pause" if self.ai and self.ai.playing else "Play", self.toggle_play,
+                     dict(icon=lambda: "pause" if self.ai and self.ai.playing else "play",
+                          enabled=lambda: self.ai is not None and not self.ai.done)),
+                    ("Step", self.step, dict(icon="step")),
+                    ("Reset", self.reset_view, dict(icon="reset", enabled=lambda: self.ai is not None))],
+            weights=[30, 25, 22, 23])
+        y += 50
+        add((x0 + 58, y, 36, 36), "-", lambda: self.speed(-1), icon="minus")
+        add((x0 + 58 + 36 + 8 + 9 * 14 + 8, y, 36, 36), "+", lambda: self.speed(1), icon="plus")
+        add((x0 + inner - 140, y, 140, 36), "Export steps", self.export, icon="export")
+
+    # ---------- icons ----------
+
+    def draw_icon(self, name, cx, cy, col):
+        s, d = self.screen, pygame.draw
+        if name == "play":
+            d.polygon(s, col, [(cx - 5, cy - 7), (cx - 5, cy + 7), (cx + 7, cy)])
+        elif name == "pause":
+            d.rect(s, col, (cx - 6, cy - 7, 4, 14))
+            d.rect(s, col, (cx + 2, cy - 7, 4, 14))
+        elif name == "step":
+            d.polygon(s, col, [(cx - 7, cy - 7), (cx - 7, cy + 7), (cx + 3, cy)])
+            d.rect(s, col, (cx + 5, cy - 7, 3, 14))
+        elif name == "reset":
+            d.arc(s, col, (cx - 7, cy - 7, 14, 14), 0.5, 5.6, 2)
+            d.polygon(s, col, [(cx + 4, cy - 9), (cx + 10, cy - 3), (cx + 2, cy - 2)])
+        elif name == "bolt":
+            d.polygon(s, col, [(cx + 3, cy - 9), (cx - 6, cy + 1), (cx - 1, cy + 1), (cx - 3, cy + 9),
+                               (cx + 6, cy - 2), (cx + 1, cy - 2)])
+        elif name == "plus":
+            d.rect(s, col, (cx - 6, cy - 1, 12, 3))
+            d.rect(s, col, (cx - 1, cy - 6, 3, 12))
+        elif name == "minus":
+            d.rect(s, col, (cx - 6, cy - 1, 12, 3))
+        elif name == "export":
+            d.rect(s, col, (cx - 1, cy - 8, 3, 10))
+            d.polygon(s, col, [(cx - 6, cy - 1), (cx + 6, cy - 1), (cx, cy + 6)])
+            d.rect(s, col, (cx - 8, cy + 8, 16, 2))
+        elif name == "bulb":
+            d.circle(s, col, (cx, cy - 2), 6, 2)
+            d.rect(s, col, (cx - 3, cy + 5, 6, 3))
 
     # ---------- state changes ----------
 
@@ -491,36 +550,116 @@ class App:
     def draw(self):
         s = self.screen
         s.fill(C["bg"])
-        self.text("Sudoku CSP Solver", 28, C["ink"], BX, 14, bold=True)
-        self.text("Mode %d: %s" % (self.mode, "generate and watch" if self.mode == 1 else "enter your own board"),
-                  16, C["accent"], BX, 48)
+        self.draw_header()
+        self.panel(pygame.Rect(PANEL))
         self.draw_board()
         self.draw_labels()
         self.draw_status()
         self.draw_cards()
+        for rect, col, show in self.tracks:
+            if show():
+                pygame.draw.rect(s, col, rect, border_radius=rect.h // 2 if rect.h < 30 else 12)
         mouse = pygame.mouse.get_pos()
         for b in self.buttons:
             if b.show():
                 self.draw_button(b, mouse)
+        self.draw_speed()
+
+    def draw_header(self):
+        s = self.screen
+        pygame.draw.rect(s, C["head"], (0, 0, W, HEAD))
+        # small logo: a 3x3 grid of squares
+        for r in range(3):
+            for c in range(3):
+                col = C["accent"] if (r + c) % 2 == 0 else (92, 112, 170)
+                pygame.draw.rect(s, col, (24 + c * 11, 14 + r * 11, 9, 9), border_radius=2)
+        self.text("Sudoku CSP Solver", 22, (255, 255, 255), 68, 9, bold=True)
+        self.text("arc consistency (AC-3) + backtracking", 13, C["head_text"], 68, 36)
+
+    def panel(self, rect):
+        """White rounded box with a thin shadow under it."""
+        pygame.draw.rect(self.screen, C["shadow"], (rect.x, rect.y + 2, rect.w, rect.h), border_radius=12)
+        pygame.draw.rect(self.screen, C["card"], rect, border_radius=12)
+        pygame.draw.rect(self.screen, C["line"], rect, 1, border_radius=12)
 
     def card(self, rect, title):
-        pygame.draw.rect(self.screen, C["card"], rect, border_radius=10)
-        pygame.draw.rect(self.screen, C["line"], rect, 1, border_radius=10)
-        self.text(title, 14, C["sub"], rect.x + 14, rect.y + 10, bold=True)
+        self.panel(rect)
+        self.text(title, 13, C["sub"], rect.x + 16, rect.y + 10, bold=True)
 
     def draw_button(self, b, mouse):
+        s, r = self.screen, b.rect
         en = b.enabled()
-        col = C["btn"]
-        txt = C["ink"] if en else C["sub"]
-        if b.active() or b.primary:
-            col, txt = C["accent"], C["on_accent"]
-            if not b.active() and b.primary and b.rect.collidepoint(mouse) and en:
-                col = tuple(min(255, c + 22) for c in col)
-        elif b.rect.collidepoint(mouse) and en:
-            col = C["hover"]
-        pygame.draw.rect(self.screen, col, b.rect, border_radius=8)
-        self.text(b.text(), 16, txt, b.rect.centerx, b.rect.centery, bold=b.active() or b.primary,
-                  center=True, maxw=b.rect.w - 8)
+        hover = en and r.collidepoint(mouse)
+        on = b.active()
+        label, icon = b.text(), b.icon_name()
+        bold = b.style == "primary" or on
+
+        if b.style == "tab":
+            if on:
+                pygame.draw.rect(s, (255, 255, 255), r, border_radius=9)
+                txt = C["head"]
+            else:
+                if hover:
+                    pygame.draw.rect(s, (56, 68, 102), r, border_radius=9)
+                txt = C["head_text"]
+        elif b.style == "seg":
+            if on:
+                pygame.draw.rect(s, C["accent"], r, border_radius=8)
+                txt = C["on_accent"]
+            else:
+                if hover:
+                    pygame.draw.rect(s, C["hover"], r, border_radius=8)
+                txt = C["ink"]
+        elif b.style == "primary":
+            shade = C["accent_dark"]
+            fill = tuple(min(255, c + 18) for c in C["accent"]) if hover else C["accent"]
+            pygame.draw.rect(s, shade, (r.x, r.y + 2, r.w, r.h), border_radius=9)
+            pygame.draw.rect(s, fill, (r.x, r.y, r.w, r.h - 1), border_radius=9)
+            txt = C["on_accent"]
+        else:                                            # normal and toggle
+            if en:
+                pygame.draw.rect(s, C["shadow"], (r.x, r.y + 2, r.w, r.h), border_radius=9)
+                pygame.draw.rect(s, C["hover"] if hover else C["btn"], (r.x, r.y, r.w, r.h - 1), border_radius=9)
+                pygame.draw.rect(s, C["accent"] if hover else C["thin"], (r.x, r.y, r.w, r.h - 1), 1, border_radius=9)
+                txt = C["ink"]
+            else:
+                pygame.draw.rect(s, C["btn_off"], r, border_radius=9)
+                txt = C["sub"]
+
+        # icon / switch on the left, label next to it, the whole group centered
+        size = 15 if b.style in ("tab", "seg") else 16
+        tw = self.font(size, bold).size(label)[0] if label and label not in ("-", "+") else 0
+        cy = r.centery - (1 if b.style == "primary" else 0)
+        lead = 0
+        if b.style == "toggle":
+            lead = 36
+        elif icon:
+            lead = 16
+        gap = 8 if tw and lead else 0
+        x = r.centerx - (lead + gap + tw) // 2
+        if b.style == "toggle":
+            track = pygame.Rect(x, cy - 10, 36, 20)
+            pygame.draw.rect(s, C["accent"] if on else (188, 195, 207), track, border_radius=10)
+            kx = track.right - 10 if on else track.x + 10
+            pygame.draw.circle(s, (255, 255, 255), (kx, track.centery), 7)
+        elif icon:
+            self.draw_icon(icon, x + 8, cy, txt)
+        if tw:
+            self.text(label, size, txt, x + lead + gap + tw // 2, cy, bold=bold, center=True, maxw=r.w - 8)
+
+    def draw_speed(self):
+        """Speed row of the solver card: label, a 9 step meter and the value."""
+        s = self.screen
+        x0 = PX + 14
+        y = CARD_SOLVER[0] + 32 + 50
+        self.text("Speed", 15, C["sub"], x0, y + 9, bold=True)
+        mx = x0 + 58 + 36 + 8
+        for k in range(9):
+            h = 8 + k * 2
+            col = C["accent"] if k <= self.speed_i else C["thin"]
+            pygame.draw.rect(s, col, (mx + k * 14, y + 29 - h, 10, h), border_radius=2)
+        lv = SPEEDS[self.speed_i]
+        self.text("instant" if lv == 0 else f"{lv} steps/s", 15, C["ink"], mx + 9 * 14 + 8 + 36 + 10, y + 9, bold=True)
 
     def draw_board(self):
         s = self.screen
@@ -568,7 +707,7 @@ class App:
                     k = a.kind[i]
                     col = C["given"] if k == GIVEN else C["guess"] if k == GUESS else C["single"]
                     self.blit_big(core.VAL[d], x, y, col, k == GIVEN)
-                else:
+                elif self.show_cands:
                     self.blit_cands(d, x, y, a.cur == i)
             else:
                 v = g[i]
@@ -609,12 +748,10 @@ class App:
                 self.screen.blit(img, img.get_rect(center=(cx, cy)))
 
     def draw_status(self):
-        s = self.screen
         msg, kind = self.status
         col = {"ok": C["ok"], "bad": C["bad"], "warn": C["warn"]}.get(kind, C["ink"])
-        r = pygame.Rect(BX, 616, 9 * CELL, 60)
-        pygame.draw.rect(s, C["card"], r, border_radius=10)
-        pygame.draw.rect(s, C["line"], r, 1, border_radius=10)
+        r = pygame.Rect(STATUS)
+        self.panel(r)
         # wrap the message into at most two lines
         f, lines, cur = self.font(15, True), [], ""
         for word in msg.split():
@@ -630,16 +767,12 @@ class App:
     def draw_cards(self):
         s = self.screen
         a = self.ai
-        self.card(pygame.Rect(PX, 76, PW, 120), "PUZZLE")
-        self.card(pygame.Rect(PX, 208, PW, 120), "AI SOLVER")
-
-        # speed label sits between the Faster and Export buttons
-        lv = SPEEDS[self.speed_i]
-        self.text("instant" if lv == 0 else f"{lv} steps/s", 15, C["ink"], PX + 14 + 192, 208 + 32 + 42 + 8, bold=True)
+        self.card(pygame.Rect(PX, CARD_PUZZLE[0], PW, CARD_PUZZLE[1]), "PUZZLE")
+        self.card(pygame.Rect(PX, CARD_SOLVER[0], PW, CARD_SOLVER[1]), "AI SOLVER")
 
         # info card
-        box = pygame.Rect(PX, 340, PW, 116)
-        x, y = box.x + 14, box.y + 10
+        box = pygame.Rect(PX, CARD_INFO[0], PW, CARD_INFO[1])
+        x, y = box.x + 16, box.y + 10
         if a:
             T = a.T
             self.card(box, "SOLVER  -  " + a.phase().upper())
@@ -648,10 +781,10 @@ class App:
                     ("Guesses", f"{a.cnt['guess']} / {T.guesses}"),
                     ("Backtracks", f"{a.cnt['backtrack']} / {T.backtracks}"),
                     ("Solver time", f"{T.seconds * 1000:.2f} ms")]
-            self.draw_rows(rows, x, y + 26)
+            self.draw_rows(rows, x, y + 22)
             frac = a.idx / max(1, len(T.events))
-            bar = pygame.Rect(x, box.bottom - 18, PW - 28, 6)
-            pygame.draw.rect(s, C["btn"], bar, border_radius=3)
+            bar = pygame.Rect(x, box.bottom - 12, PW - 32, 6)
+            pygame.draw.rect(s, C["track"], bar, border_radius=3)
             pygame.draw.rect(s, C["accent"], (bar.x, bar.y, int(bar.w * frac), bar.h), border_radius=3)
         else:
             g = self.grid()
@@ -662,10 +795,10 @@ class App:
             rows = [("Givens", str(given)), ("Your entries", str(filled)),
                     ("Empty", str(81 - sum(1 for v in g if v))), ("Violations", str(len(self.conflicts))),
                     ("Play time", "-" if self.editing else f"{el // 60}:{el % 60:02d}")]
-            self.draw_rows(rows, x, y + 26)
+            self.draw_rows(rows, x, y + 22)
 
         # step log card
-        log = pygame.Rect(PX, 468, PW, 208)
+        log = pygame.Rect(PX, CARD_LOG[0], PW, CARD_LOG[1])
         self.card(log, "AC-3 STEPS")
         if a:
             self.draw_steps(log, a)
