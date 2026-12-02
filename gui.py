@@ -18,7 +18,7 @@ import generator
 
 # ---------- sizes ----------
 W, H = 1180, 700
-BX, BY, CELL = 32, 96, 56                  # board top-left corner and cell size
+BX, BY, CELL = 44, 98, 56                  # board top-left corner and cell size (labels sit outside it)
 PX, PW = 592, 556                          # right column
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "results")
@@ -35,7 +35,7 @@ C = dict(bg=(243, 245, 248), card=(255, 255, 255), line=(218, 222, 229),
          thin=(206, 211, 219), thick=(30, 34, 40), cell=(255, 255, 255),
          peer=(238, 242, 250), sel=(255, 233, 160), same=(214, 227, 255),
          given=(28, 32, 38), user=(36, 99, 235), single=(20, 140, 80), guess=(140, 66, 200),
-         bad=(214, 48, 48), bad_bg=(255, 222, 222), cur=(255, 226, 120), via=(255, 192, 140),
+         bad=(214, 48, 48), bad_bg=(255, 222, 222), cur=(255, 226, 120), via=(255, 192, 140), now=(234, 241, 255),
          btn=(232, 236, 242), hover=(220, 226, 235), accent=(36, 99, 235), on_accent=(255, 255, 255),
          ok=(20, 140, 80), warn=(206, 112, 16))
 
@@ -55,7 +55,8 @@ class Replay:
         self.wipe = False
         self.depth = 0
         self.cnt = {"arc": 0, "remove": 0, "guess": 0, "backtrack": 0}
-        self.log = deque(maxlen=30)            # (step number or None, event)
+        self.queue = core.NUM_ARCS             # arcs still waiting in the AC-3 queue
+        self.log = deque(maxlen=30)            # [step number or None, event, single/wipe event of that arc]
         self.playing = False
         self.budget = 0.0                      # leftover steps between frames
         self.searching = False
@@ -87,6 +88,7 @@ class Replay:
         elif t == "arc":
             self.cur, self.via = ev[1], ev[2]
             self.cnt["arc"] += 1
+            self.queue += len(ev[5]) - 1
         elif t == "remove":
             self.dom[ev[1]] &= ~(1 << (ev[2] - 1))
             self.cur, self.via = ev[1], ev[3]
@@ -108,10 +110,13 @@ class Replay:
             self.cnt["backtrack"] += 1
         else:
             self.cur = self.via = None
-        # givens are not logged, and a removal that belongs to an arc is already in that arc's line
+        # givens are not logged, and what an arc caused is written on that arc's own entry
         if t == "given" or (t == "remove" and grouped):
             return
-        self.log.append((self.cnt["arc"] if t == "arc" else None, ev))
+        if grouped:
+            self.log[-1][2] = ev
+            return
+        self.log.append([self.cnt["arc"] if t == "arc" else None, ev, None])
 
     def phase(self):
         if self.done:
@@ -486,10 +491,11 @@ class App:
     def draw(self):
         s = self.screen
         s.fill(C["bg"])
-        self.text("Sudoku CSP Solver", 28, C["ink"], BX, 20, bold=True)
+        self.text("Sudoku CSP Solver", 28, C["ink"], BX, 14, bold=True)
         self.text("Mode %d: %s" % (self.mode, "generate and watch" if self.mode == 1 else "enter your own board"),
-                  16, C["accent"], BX, 58)
+                  16, C["accent"], BX, 48)
         self.draw_board()
+        self.draw_labels()
         self.draw_status()
         self.draw_cards()
         mouse = pygame.mouse.get_pos()
@@ -576,6 +582,18 @@ class App:
                 elif self.cdom is not None:
                     self.blit_cands(self.cdom[i], x, y, False)
 
+    def draw_labels(self):
+        """C1..C9 above the board and R1..R9 on its left, same names the step log uses (R3C7)."""
+        a = self.ai
+        focus = a.cur if a is not None else self.sel          # cell whose row and column get highlighted
+        fr, fc = divmod(focus, 9) if focus is not None else (None, None)
+        for k in range(9):
+            hot_c, hot_r = k == fc, k == fr
+            self.text(f"C{k + 1}", 13, C["accent"] if hot_c else C["sub"], BX + k * CELL + CELL // 2, BY - 12,
+                      bold=hot_c, center=True)
+            self.text(f"R{k + 1}", 13, C["accent"] if hot_r else C["sub"], BX - 17, BY + k * CELL + CELL // 2,
+                      bold=hot_r, center=True)
+
     def blit_big(self, d, x, y, color, bold):
         img = self.glyph(d, 34, color, bold)
         self.screen.blit(img, img.get_rect(center=(x + CELL // 2, y + CELL // 2 + 1)))
@@ -597,18 +615,17 @@ class App:
         r = pygame.Rect(BX, 616, 9 * CELL, 60)
         pygame.draw.rect(s, C["card"], r, border_radius=10)
         pygame.draw.rect(s, C["line"], r, 1, border_radius=10)
-        pygame.draw.rect(s, col, (r.x, r.y + 6, 4, r.h - 12), border_radius=2)
         # wrap the message into at most two lines
         f, lines, cur = self.font(15, True), [], ""
         for word in msg.split():
-            if f.size((cur + " " + word).strip())[0] > r.w - 36 and cur:
+            if f.size((cur + " " + word).strip())[0] > r.w - 32 and cur:
                 lines.append(cur)
                 cur = word
             else:
                 cur = (cur + " " + word).strip()
         lines.append(cur)
         for k, ln in enumerate(lines[:2]):
-            self.text(ln, 15, col, r.x + 18, r.y + 10 + k * 22, bold=True, maxw=r.w - 32)
+            self.text(ln, 15, col, r.x + 16, r.y + 10 + k * 22, bold=True, maxw=r.w - 32)
 
     def draw_cards(self):
         s = self.screen
@@ -651,18 +668,61 @@ class App:
         log = pygame.Rect(PX, 468, PW, 208)
         self.card(log, "AC-3 STEPS")
         if a:
-            col = {"given": C["given"], "single": C["single"], "wipe": C["bad"], "guess": C["guess"],
-                   "backtrack": C["warn"], "solved": C["ok"], "unsolvable": C["bad"]}
-            for k, (n, ev) in enumerate(list(a.log)[-9:]):
-                if ev[0] == "arc":
-                    line = f"{n}. " + core.event_text(ev, short=True)
-                    c = C["ink"] if ev[3] != ev[4] else C["sub"]
-                else:
-                    line = core.event_text(ev, short=True)
-                    c = col.get(ev[0], C["ink"])
-                self.text(line, 15, c, log.x + 14, log.y + 34 + k * 18, maxw=log.w - 28)
+            self.draw_steps(log, a)
         else:
             self.draw_legend(log)
+
+    def draw_steps(self, log, a):
+        """Top: the step being shown, explained. Below: the steps before it."""
+        s = self.screen
+        box = pygame.Rect(log.x + 10, log.y + 30, log.w - 20, 96)
+        pygame.draw.rect(s, C["now"], box, border_radius=8)
+        x, y, w = box.x + 12, box.y + 7, box.w - 24
+        if not a.log:
+            self.text("Press Play or Step to start.", 15, C["sub"], x, y)
+            return
+        n, ev, extra = a.log[-1]
+        if ev[0] == "arc":
+            i, j, old, new, added = ev[1:]
+            ci, cj = core.name(i), core.name(j)
+            dj = a.dom[j]
+            self.text(f"Step {n}:  arc ({ci}, {cj})   revise D({ci}) using {cj}", 15, C["accent"], x, y, bold=True, maxw=w)
+            if old != new:
+                v = core.VAL[dj]
+                self.text(f"{cj} has only {v} left, so {v} is removed from {ci}", 15, C["ink"], x, y + 22, maxw=w)
+                result = f"D({ci}):  {core.dom_text(old)} -> {core.dom_text(new)}"
+                if extra and extra[0] == "single":
+                    result += f"    =>  {ci} = {extra[2]}"
+                elif extra and extra[0] == "wipe":
+                    result += "    =>  WIPE-OUT"
+                self.text(result, 15, C["ink"], x, y + 44, bold=True, maxw=w)
+                listed = " ".join(f"({core.name(k)},{ci})" for k in added)
+                if added:
+                    tail = f"Added {len(added)}: {listed}"
+                else:
+                    tail = "Nothing new added (already waiting)"
+                self.text(f"Queue: {a.queue} arcs left.  {tail}", 15, C["sub"], x, y + 66, maxw=w)
+            else:
+                if core.POP[dj] == 1:
+                    why = f"{cj} is {core.VAL[dj]}, which is not in D({ci}), nothing to remove"
+                else:
+                    why = f"{cj} still has {core.dom_text(dj)}, nothing to remove"
+                self.text(why, 15, C["ink"], x, y + 22, maxw=w)
+                self.text(f"D({ci}) stays {core.dom_text(old)}", 15, C["ink"], x, y + 44, maxw=w)
+                self.text(f"Queue: {a.queue} arcs left.  Nothing added.", 15, C["sub"], x, y + 66, maxw=w)
+        else:
+            self.text(core.event_text(ev, short=True), 15, C["accent"], x, y, bold=True, maxw=w)
+        # earlier steps, oldest first
+        colors = {"given": C["given"], "single": C["single"], "wipe": C["bad"], "guess": C["guess"],
+                  "backtrack": C["warn"], "solved": C["ok"], "unsolvable": C["bad"]}
+        for k, (m, e, ex) in enumerate(list(a.log)[-5:-1]):
+            line = core.event_text(e, short=True)
+            if m is not None:
+                line = f"{m}.  " + line
+            c = colors.get(e[0], C["ink"] if e[0] != "arc" or e[3] != e[4] else C["sub"])
+            if ex is not None and ex[0] == "single":
+                line += f"   => {core.name(ex[1])} = {ex[2]}"
+            self.text(line, 14, c, log.x + 14, log.y + 134 + k * 17, maxw=log.w - 28)
 
     def draw_rows(self, rows, x, y):
         """Label / value pairs in two columns."""
